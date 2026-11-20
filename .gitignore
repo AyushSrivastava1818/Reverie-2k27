@@ -34,3 +34,7 @@ desktop_check_*.png
 
 # Large media files exceeding GitHub 100MB limit
 *.pdf
+!public/Reverie-Brochure2k27.pdf
+
+# Fixes and audit documents
+fixes.md

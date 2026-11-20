@@ -94,11 +94,12 @@ export class BaseKingdomScene extends Phaser.Scene {
 
     // Direct scene switch request (from fast travel navigation)
     this.unbindSwitchZone = eventBus.on('switch-zone', (zoneKey) => {
-      if (zoneKey !== this.sceneKey && !this.isTransitioning) {
+      const targetKey = typeof zoneKey === 'object' && zoneKey !== null ? zoneKey.zoneKey : zoneKey;
+      if (targetKey && targetKey !== this.sceneKey && !this.isTransitioning) {
         this.isTransitioning = true;
         this.cameras.main.fade(300, 10, 6, 20, false, (cam, progress) => {
           if (progress === 1) {
-            this.scene.start(zoneKey, {
+            this.scene.start(targetKey, {
               fromPipe: false,
               spawnPoint: { x: 140, y: this.groundY - 60 }
             });

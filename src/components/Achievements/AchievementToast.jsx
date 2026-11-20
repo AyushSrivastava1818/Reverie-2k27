@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { Award, Sparkles, X } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Sparkles, X } from 'lucide-react';
 import { eventBus } from '../../game/EventBus';
 import confetti from 'canvas-confetti';
 
 export function AchievementToast() {
   const [activeAchievement, setActiveAchievement] = useState(null);
+  const timerRef = useRef(null);
 
   useEffect(() => {
     const unbind = eventBus.on('achievement-unlocked', (ach) => {
@@ -19,14 +20,20 @@ export function AchievementToast() {
         });
       } catch (e) {}
 
-      const timer = setTimeout(() => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+      timerRef.current = setTimeout(() => {
         setActiveAchievement(null);
       }, 4500);
-
-      return () => clearTimeout(timer);
     });
 
-    return () => unbind();
+    return () => {
+      unbind();
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
   }, []);
 
   if (!activeAchievement) return null;

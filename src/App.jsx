@@ -265,7 +265,7 @@ export function App() {
             onStart={() => setGameStarted(true)} 
             onSelectKingdom={(sceneKey) => {
               setGameStarted(true);
-              eventBus.emit('switch-zone', { zoneKey: sceneKey });
+              eventBus.emit('switch-zone', sceneKey);
             }}
             onOpenDirectory={() => handleOpenDirectory('all')}
             onOpenMap={() => setMapOpen(true)}

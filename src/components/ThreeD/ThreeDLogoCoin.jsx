@@ -236,6 +236,8 @@ export function ThreeDLogoCoin({
       backMaterial.dispose();
       ringMat.dispose();
       ring2Mat.dispose();
+      frontTex.dispose();
+      backTex.dispose();
     };
   }, [interactive, autoRotate, onClickCoin]);
 

@@ -160,6 +160,11 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, onSelectSponso
     }
   };
 
+  const fireLaserRef = useRef(fireLaser);
+  useEffect(() => {
+    fireLaserRef.current = fireLaser;
+  });
+
   // Main Canvas Loop
   useEffect(() => {
     if (!isPlaying || isPaused || activeSponsorPopup) return;
@@ -726,7 +731,7 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, onSelectSponso
       }
       if (e.key === ' ' || e.key === 'Spacebar') {
         e.preventDefault();
-        fireLaser();
+        fireLaserRef.current();
       }
       if (e.key === 'p' || e.key === 'P') {
         setIsPaused(prev => !prev);

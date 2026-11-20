@@ -76,7 +76,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
       btnGrad: 'from-purple-600 via-pink-600 to-amber-500 hover:from-purple-500 hover:to-amber-400 text-white',
       desc: 'Hackathons, flagship events, ProNite and carnival experiences at one grand venue.',
       highlights: ['HackTheChain 24H', 'Carnival & Games', 'Pronite DJ Night', 'Faculty Fumble'],
-      eventIds: ['hackthechain', 'carnival-games', 'pronite-dj', 'faculty-fumble'],
+      eventIds: ['hackthechain', 'carnival', 'pronite', 'faculty-fumble'],
       mapX: 230,
       mapY: 360
     },

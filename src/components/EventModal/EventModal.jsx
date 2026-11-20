@@ -19,13 +19,11 @@ export function EventModal({ event, onClose, onOpenGallery }) {
   });
   const [shareCopied, setShareCopied] = useState(false);
 
-  if (!event) return null;
-
   useEffect(() => {
+    if (!event?.id) return;
+
     // Record event viewed in Quest & Achievement System
-    if (event.id) {
-      achievementSystem.recordEvent(event.id);
-    }
+    achievementSystem.recordEvent(event.id);
 
     // Pause player movement in Phaser while viewing event
     eventBus.emit('game-paused', true);
@@ -42,7 +40,9 @@ export function EventModal({ event, onClose, onOpenGallery }) {
       window.removeEventListener('keydown', handleKeyDown);
       eventBus.emit('game-paused', false);
     };
-  }, [event.id, onClose]);
+  }, [event?.id, onClose]);
+
+  if (!event) return null;
 
   const toggleFavorite = () => {
     soundEngine.playCoin();

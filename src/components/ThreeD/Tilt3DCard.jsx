@@ -134,7 +134,6 @@ export function Tilt3DCard({
   useEffect(() => {
     if (!enableGyro || typeof window === 'undefined') return;
 
-    let rafId;
     const handleOrientation = (e) => {
       // If user is actively touching or hovering with mouse, ignore gyro
       if (isTouchingRef.current || isHoveredRef.current) return;
@@ -165,7 +164,6 @@ export function Tilt3DCard({
     window.addEventListener('deviceorientation', handleOrientation, { passive: true });
     return () => {
       window.removeEventListener('deviceorientation', handleOrientation);
-      if (rafId) cancelAnimationFrame(rafId);
     };
   }, [enableGyro, maxTilt, glareOpacity]);
 
