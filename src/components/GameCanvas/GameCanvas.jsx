@@ -47,6 +47,9 @@ export function GameCanvas() {
         resizeObserver.disconnect();
       }
       if (gameRef.current) {
+        if (window.__PHASER_GAME__ === gameRef.current) {
+          delete window.__PHASER_GAME__;
+        }
         gameRef.current.destroy(true);
         gameRef.current = null;
       }

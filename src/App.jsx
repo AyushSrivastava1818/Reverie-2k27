@@ -69,6 +69,11 @@ export function App() {
     if (typeof window !== 'undefined') {
       window.__openArcadeStage = handleOpenArcadeAdventure;
     }
+    return () => {
+      if (typeof window !== 'undefined') {
+        delete window.__openArcadeStage;
+      }
+    };
   }, []);
 
   useEffect(() => {

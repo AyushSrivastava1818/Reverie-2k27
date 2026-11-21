@@ -62,10 +62,26 @@ export function EventModal({ event, onClose, onOpenGallery }) {
 
   const handleShare = () => {
     soundEngine.playBlip();
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
-      setShareCopied(true);
-      setTimeout(() => setShareCopied(false), 2000);
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(window.location.href)
+        .then(() => {
+          setShareCopied(true);
+          setTimeout(() => setShareCopied(false), 2000);
+        })
+        .catch(() => {
+          try {
+            const input = document.createElement('input');
+            input.value = window.location.href;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+            setShareCopied(true);
+            setTimeout(() => setShareCopied(false), 2000);
+          } catch {
+            // ignore
+          }
+        });
     }
   };
 

@@ -293,7 +293,7 @@ export function SpaceInvadersSponsors({ onAdvanceStage, onClose, onBackToMap }) 
                   {activeModalSponsor.website && (
                     <div className="flex items-center gap-1.5">
                       <span>🌐</span>
-                      <a href={activeModalSponsor.website} target="_blank" rel="noreferrer" className="text-cyan-400 underline">
+                      <a href={activeModalSponsor.website} target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline">
                         Visit: {activeModalSponsor.website}
                       </a>
                     </div>

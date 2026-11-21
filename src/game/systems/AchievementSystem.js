@@ -26,18 +26,38 @@ class AchievementSystem {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        return {
-          ...defaultState,
-          ...parsed,
-          visitedZones: Array.isArray(parsed?.visitedZones) && parsed.visitedZones.length > 0 ? parsed.visitedZones : ['StartingKingdomScene'],
-          viewedEvents: Array.isArray(parsed?.viewedEvents) ? parsed.viewedEvents : [],
-          unlockedIds: Array.isArray(parsed?.unlockedIds) ? parsed.unlockedIds : [],
-          claimedIds: Array.isArray(parsed?.claimedIds) ? parsed.claimedIds : [],
-          viewedPages: Array.isArray(parsed?.viewedPages) ? parsed.viewedPages : [],
-          coinsCollected: typeof parsed?.coinsCollected === 'number' ? parsed.coinsCollected : 0,
-          coinsSpent: typeof parsed?.coinsSpent === 'number' ? parsed.coinsSpent : 0,
-          redeemedRewards: Array.isArray(parsed?.redeemedRewards) ? parsed.redeemedRewards : []
-        };
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          const cleanVisited = Array.isArray(parsed.visitedZones) 
+            ? parsed.visitedZones.filter(z => typeof z === 'string') 
+            : ['StartingKingdomScene'];
+          const cleanEvents = Array.isArray(parsed.viewedEvents) 
+            ? parsed.viewedEvents.filter(e => typeof e === 'string') 
+            : [];
+          const cleanUnlocked = Array.isArray(parsed.unlockedIds) 
+            ? parsed.unlockedIds.filter(id => typeof id === 'string') 
+            : [];
+          const cleanClaimed = Array.isArray(parsed.claimedIds) 
+            ? parsed.claimedIds.filter(id => typeof id === 'string') 
+            : [];
+          const cleanPages = Array.isArray(parsed.viewedPages) 
+            ? parsed.viewedPages.filter(p => typeof p === 'string') 
+            : [];
+          const cleanRewards = Array.isArray(parsed.redeemedRewards) 
+            ? parsed.redeemedRewards.filter(r => typeof r === 'string') 
+            : [];
+
+          return {
+            visitedZones: cleanVisited.length > 0 ? cleanVisited : ['StartingKingdomScene'],
+            viewedEvents: cleanEvents,
+            coinsCollected: Number.isFinite(parsed.coinsCollected) && parsed.coinsCollected >= 0 ? Math.floor(parsed.coinsCollected) : 0,
+            viewedPages: cleanPages,
+            secretFound: Boolean(parsed.secretFound),
+            unlockedIds: cleanUnlocked,
+            claimedIds: cleanClaimed,
+            coinsSpent: Number.isFinite(parsed.coinsSpent) && parsed.coinsSpent >= 0 ? Math.floor(parsed.coinsSpent) : 0,
+            redeemedRewards: cleanRewards
+          };
+        }
       }
     } catch (e) {
       console.warn('Could not read achievements from localStorage', e);

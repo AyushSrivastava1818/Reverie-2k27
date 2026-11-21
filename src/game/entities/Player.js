@@ -2,9 +2,11 @@ import Phaser from 'phaser';
 import { soundEngine } from '../systems/SoundEngine';
 import { eventBus } from '../EventBus';
 
+let activePlayerSkin = 'player_mario';
+
 export class Player extends Phaser.Physics.Arcade.Sprite {
   constructor(scene, x, y) {
-    const savedSkin = (typeof window !== 'undefined' && window.__currentSkin) 
+    const savedSkin = activePlayerSkin
       || (typeof localStorage !== 'undefined' && localStorage.getItem('reverie_skin')) 
       || 'player_mario';
     super(scene, x, y, savedSkin, 0);
@@ -27,9 +29,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     this.isEnteringPipe = false;
     this.facing = 'right';
     this.currentSkin = savedSkin;
-    if (typeof window !== 'undefined') {
-      window.__currentSkin = savedSkin;
-    }
+    activePlayerSkin = savedSkin;
 
     // Jump feel improvements (Coyote time + Jump buffering)
     this.jumpBuffer = 0;
@@ -53,9 +53,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
 
   setSkin(skinKey) {
     this.currentSkin = skinKey;
-    if (typeof window !== 'undefined') {
-      window.__currentSkin = skinKey;
-    }
+    activePlayerSkin = skinKey;
     try {
       if (typeof localStorage !== 'undefined') {
         localStorage.setItem('reverie_skin', skinKey);

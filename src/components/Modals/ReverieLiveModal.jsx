@@ -237,7 +237,7 @@ export function ReverieLiveModal({ onClose, onSelectEvent }) {
                           <a
                             href={item.registrationLink}
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                             className="flex-1 md:flex-none px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display text-xs font-black uppercase tracking-wider shadow-md shadow-emerald-500/30 flex items-center justify-center gap-1.5 cursor-pointer transition-all"
                           >
                             <span>REGISTER</span>
