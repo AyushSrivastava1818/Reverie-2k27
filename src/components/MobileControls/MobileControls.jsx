@@ -52,7 +52,7 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
 
   return (
     // md:hidden hides these virtual touch buttons on PC widescreen so PC gamers have a clean cinematic experience!
-    <div className="md:hidden absolute inset-x-0 bottom-0 z-40 p-3 pb-6 pointer-events-none select-none flex items-end justify-between">
+    <div className="md:hidden absolute inset-x-0 bottom-0 z-40 p-3 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] pointer-events-none select-none flex items-end justify-between">
       {/* LEFT CLUSTER: D-Pad Directional Controls */}
       <div className="flex items-center gap-2 pointer-events-auto">
         <button

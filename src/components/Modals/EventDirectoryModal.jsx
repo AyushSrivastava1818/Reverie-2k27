@@ -183,8 +183,25 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
           </div>
 
           {filteredEvents.length === 0 && (
-            <div className="p-12 text-center text-slate-400 font-display text-base font-bold">
-              NO EVENTS FOUND MATCHING YOUR SEARCH QUERY.
+            <div className="py-16 px-4 text-center flex flex-col items-center justify-center gap-3">
+              <div className="w-14 h-14 rounded-2xl bg-purple-950/80 border-2 border-purple-500/50 flex items-center justify-center text-2xl shadow-lg">
+                👾
+              </div>
+              <h4 className="font-display text-base sm:text-lg font-black text-yellow-400 uppercase tracking-wider">
+                NO COMPETITIONS FOUND
+              </h4>
+              <p className="font-body text-xs sm:text-sm text-slate-300 max-w-sm">
+                No events matched &ldquo;{searchQuery}&rdquo;. Try another keyword or switch category to &ldquo;ALL EVENTS&rdquo;.
+              </p>
+              <button
+                onClick={() => {
+                  setSearchQuery('');
+                  setActiveCategory('all');
+                }}
+                className="mt-2 px-4 py-1.5 rounded-xl bg-purple-900/80 hover:bg-purple-800 border border-purple-500/60 text-purple-200 text-xs font-display font-bold uppercase transition-all cursor-pointer"
+              >
+                CLEAR FILTERS
+              </button>
             </div>
           )}
         </div>

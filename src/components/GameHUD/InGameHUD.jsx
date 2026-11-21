@@ -1,13 +1,27 @@
-import React from 'react';
-import { Sparkles, Trophy } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Sparkles } from 'lucide-react';
 import { achievementSystem } from '../../game/systems/AchievementSystem';
+import { eventBus } from '../../game/EventBus';
 
 export function InGameHUD({ currentZone, coinCount, onOpenQuests }) {
   const formatCoins = (count) => {
     return String(count || 0).padStart(3, '0');
   };
 
-  const questsCount = achievementSystem.getUnlockedCount ? achievementSystem.getUnlockedCount() : 0;
+  const [questsCount, setQuestsCount] = useState(() => 
+    achievementSystem.getUnlockedCount ? achievementSystem.getUnlockedCount() : 0
+  );
+
+  useEffect(() => {
+    const unbind = eventBus.on('achievement-unlocked', () => {
+      if (achievementSystem.getUnlockedCount) {
+        setQuestsCount(achievementSystem.getUnlockedCount());
+      }
+    });
+    return () => {
+      if (unbind) unbind();
+    };
+  }, []);
 
   return (
     <div className="absolute top-3 left-3 right-3 pointer-events-none z-40 flex items-center justify-between gap-2 select-none">

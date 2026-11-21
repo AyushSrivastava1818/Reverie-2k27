@@ -7,6 +7,7 @@ import confetti from 'canvas-confetti';
 
 export function SkinsModal({ currentSkin, onSelectSkin, onClose }) {
   const [balance, setBalance] = useState(achievementSystem.getBalance());
+  const [toastMsg, setToastMsg] = useState(null);
   const questsCount = achievementSystem.getUnlockedCount();
   const isSpecialSecretUnlocked = achievementSystem.isUnlocked('secret_finder');
 
@@ -90,7 +91,8 @@ export function SkinsModal({ currentSkin, onSelectSkin, onClose }) {
     soundEngine.playBlip();
     if (balance < skin.cost) {
       soundEngine.playHit();
-      alert(`You need ${skin.cost - balance} more coins to unlock this skin!`);
+      setToastMsg(`NEED ${skin.cost - balance} MORE COINS TO UNLOCK!`);
+      setTimeout(() => setToastMsg(null), 3000);
       return;
     }
 
@@ -148,6 +150,11 @@ export function SkinsModal({ currentSkin, onSelectSkin, onClose }) {
           </div>
 
           <div className="flex items-center gap-2">
+            {toastMsg && (
+              <span className="hidden sm:inline-block px-3 py-1 bg-rose-950 border border-rose-500 text-rose-300 font-display text-xs font-bold uppercase rounded-lg animate-bounce">
+                {toastMsg}
+              </span>
+            )}
             <div className="px-3 py-1.5 rounded-xl bg-amber-950/80 border border-yellow-400/80 flex items-center gap-1.5 shadow-sm">
               <Coins size={15} className="text-yellow-400" />
               <span className="font-display text-xs font-black text-yellow-300">

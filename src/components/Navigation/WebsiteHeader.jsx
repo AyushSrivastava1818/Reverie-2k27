@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Volume2, VolumeX, Maximize2, Minimize2, Map, List, 
   Trophy, Sparkles, Image as ImageIcon, HeartHandshake, Phone, Shirt,
@@ -20,6 +20,14 @@ export function WebsiteHeader({
   const [muted, setMuted] = useState(soundEngine.muted);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
 
   const toggleSound = () => {
     const next = !muted;
