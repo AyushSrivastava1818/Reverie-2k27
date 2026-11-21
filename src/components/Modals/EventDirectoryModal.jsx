@@ -164,7 +164,7 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
                 <div className="pt-4 mt-5 border-t border-purple-900/60 flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-xs font-body font-semibold text-slate-300">
                     <MapPin size={14} className="text-cyan-400 shrink-0" />
-                    <span className="truncate max-w-[140px]">{ev.venue || 'Campus Arena'}</span>
+                    <span className="truncate max-w-35">{ev.venue || 'Campus Arena'}</span>
                   </div>
 
                   <button
