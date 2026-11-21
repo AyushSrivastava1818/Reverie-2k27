@@ -39,9 +39,9 @@ export function ContactsModal({ onClose }) {
               <span>👤</span> CORE STUDENT LEADERSHIP
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {contactPersons.map((person, idx) => (
+              {contactPersons.map((person) => (
                 <div 
-                  key={idx}
+                  key={person.name}
                   className="p-5 bg-[#120826] border-2 border-purple-900/70 hover:border-pink-500 rounded-2xl flex items-center justify-between transition-all shadow-xl"
                 >
                   <div>
@@ -73,9 +73,9 @@ export function ContactsModal({ onClose }) {
               <span>🌐</span> OFFICIAL PORTALS & SOCIAL CHANNELS
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {socialLinks.map((link, idx) => (
+              {socialLinks.map((link) => (
                 <a
-                  key={idx}
+                  key={link.platform}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"

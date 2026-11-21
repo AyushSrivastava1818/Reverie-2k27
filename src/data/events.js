@@ -2,6 +2,8 @@ export const eventsData = [
   // --- FLAGSHIP EVENTS (4) ---
   {
     id: 'hackthechain',
+    date: 'Day 2 — Feb 27, 2027',
+    time: '10:00 AM - 10:00 AM (24H)',
     image: '/assets/events/hackthechain.jpg',
     title: 'HACKTHECHAIN',
     category: 'flagship',
@@ -29,6 +31,8 @@ export const eventsData = [
   },
   {
     id: 'carnival',
+    date: 'All 3 Days — Feb 26–28, 2027',
+    time: '10:00 AM - 07:00 PM',
     image: '/assets/events/carnival.jpg',
     title: 'CARNIVAL',
     category: 'flagship',
@@ -55,6 +59,8 @@ export const eventsData = [
   },
   {
     id: 'pronite',
+    date: 'Day 3 — Feb 28, 2027',
+    time: '07:30 PM - 11:00 PM',
     image: '/assets/events/pronite.jpg',
     title: 'PRONITE',
     category: 'flagship',
@@ -81,6 +87,8 @@ export const eventsData = [
   },
   {
     id: 'faculty-fumble',
+    date: 'Day 3 — Feb 28, 2027',
+    time: '04:00 PM - 06:00 PM',
     image: '/assets/events/faculty-fumble.jpg',
     title: 'FACULTY FUMBLE',
     category: 'flagship',
@@ -109,6 +117,8 @@ export const eventsData = [
   // --- TECHNICAL EVENTS (7) ---
   {
     id: 'endeavour',
+    date: 'Day 3 — Feb 28, 2027',
+    time: '10:00 AM - 01:00 PM',
     image: '/assets/events/endeavour.jpg',
     title: 'ENDEAVOUR',
     category: 'technical',
@@ -135,6 +145,8 @@ export const eventsData = [
   },
   {
     id: 'byte-break',
+    date: 'Day 2 — Feb 27, 2027',
+    time: '11:30 AM - 01:30 PM',
     image: '/assets/events/byte-break.jpg',
     title: 'BYTE-BREAK',
     category: 'technical',
@@ -161,6 +173,8 @@ export const eventsData = [
   },
   {
     id: 'dsa-sprint',
+    date: 'Day 1 — Feb 26, 2027',
+    time: '11:00 AM - 01:30 PM',
     image: '/assets/events/dsa-sprint.png',
     title: 'DSA SPRINT',
     category: 'technical',
@@ -186,6 +200,8 @@ export const eventsData = [
   },
   {
     id: 'tradex',
+    date: 'Day 3 — Feb 28, 2027',
+    time: '01:30 PM - 03:30 PM',
     image: '/assets/events/tradex.png',
     title: 'TRADEX',
     category: 'technical',
@@ -211,6 +227,8 @@ export const eventsData = [
   },
   {
     id: 'summit-league',
+    date: 'Day 2 — Feb 27, 2027',
+    time: '03:30 PM - 06:30 PM',
     image: '/assets/events/summit-league.jpg',
     title: 'SUMMIT LEAGUE',
     category: 'technical',
@@ -236,6 +254,8 @@ export const eventsData = [
   },
   {
     id: 'designx',
+    date: 'Day 3 — Feb 28, 2027',
+    time: '11:00 AM - 01:00 PM',
     image: '/assets/events/designx.png',
     title: 'DESIGNX',
     category: 'technical',
@@ -261,6 +281,8 @@ export const eventsData = [
   },
   {
     id: 'robo-soccer',
+    date: 'Day 2 — Feb 27, 2027',
+    time: '02:00 PM - 05:00 PM',
     image: '/assets/events/robo-soccer.jpg',
     title: 'ROBO SOCCER',
     category: 'technical',
@@ -288,6 +310,8 @@ export const eventsData = [
   // --- CULTURAL EVENTS (7) ---
   {
     id: 'botanical-bid',
+    date: 'Day 1 — Feb 26, 2027',
+    time: '02:00 PM - 04:00 PM',
     image: '/assets/events/botanical-bid.jpg',
     title: 'BOTANICAL BID',
     category: 'cultural',
@@ -313,6 +337,8 @@ export const eventsData = [
   },
   {
     id: 'among-us',
+    date: 'Day 1 — Feb 26, 2027',
+    time: '04:30 PM - 06:30 PM',
     image: '/assets/events/among-us.jpg',
     title: 'AMONG US',
     category: 'cultural',
@@ -338,6 +364,8 @@ export const eventsData = [
   },
   {
     id: 'band-night',
+    date: 'Day 1 — Feb 26, 2027',
+    time: '07:00 PM - 10:00 PM',
     image: '/assets/events/band-night.jpg',
     title: 'BAND NIGHT',
     category: 'cultural',
@@ -363,6 +391,8 @@ export const eventsData = [
   },
   {
     id: 'squid-game',
+    date: 'Day 3 — Feb 28, 2027',
+    time: '03:00 PM - 05:00 PM',
     image: '/assets/events/squid-game.jpg',
     title: 'SQUID GAME',
     category: 'cultural',
@@ -388,6 +418,8 @@ export const eventsData = [
   },
   {
     id: 'concert-night',
+    date: 'Day 2 — Feb 27, 2027',
+    time: '08:45 PM - 10:30 PM',
     image: '/assets/events/concert-night.jpg',
     title: 'CONCERT NIGHT',
     category: 'cultural',
@@ -414,6 +446,8 @@ export const eventsData = [
   },
   {
     id: 'fashion-show',
+    date: 'Day 2 — Feb 27, 2027',
+    time: '07:00 PM - 08:30 PM',
     image: '/assets/events/fashion-show.jpg',
     title: 'FASHION SHOW',
     category: 'cultural',
@@ -439,6 +473,8 @@ export const eventsData = [
   },
   {
     id: 'dance-battle',
+    date: 'Day 3 — Feb 28, 2027',
+    time: '05:00 PM - 06:45 PM',
     image: '/assets/events/dance-battle.jpg',
     title: 'DANCE BATTLE',
     category: 'cultural',

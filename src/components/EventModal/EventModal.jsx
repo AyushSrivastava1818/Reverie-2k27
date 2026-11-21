@@ -210,6 +210,11 @@ export function EventModal({ event, onClose, onOpenGallery }) {
               <span className={`px-3.5 py-1 rounded-full text-xs font-display font-black border uppercase tracking-wider ${meta.badgeClass}`}>
                 {meta.label}
               </span>
+              {event.date && (
+                <span className="px-3 py-1 rounded-full text-xs font-display font-black bg-amber-950/80 text-yellow-300 border border-yellow-500/50 uppercase tracking-wider">
+                  📅 {event.date} • {event.time}
+                </span>
+              )}
               <span className="font-body text-xs sm:text-sm text-purple-300 font-bold tracking-wider uppercase">
                 IIIT KOTA • ANNUAL TECHNO-CULTURAL FEST
               </span>
