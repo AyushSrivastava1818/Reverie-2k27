@@ -1,34 +1,48 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { StartScreen } from './components/StartScreen/StartScreen';
 import { GameCanvas } from './components/GameCanvas/GameCanvas';
 import { WebsiteHeader } from './components/Navigation/WebsiteHeader';
 import { InGameHUD } from './components/GameHUD/InGameHUD';
 import { MobileControls } from './components/MobileControls/MobileControls';
-import { EventModal } from './components/EventModal/EventModal';
-import { StatsModal } from './components/Modals/StatsModal';
-import { GalleryModal } from './components/Modals/GalleryModal';
-import { SponsorsModal } from './components/Modals/SponsorsModal';
-import { ContactsModal } from './components/Modals/ContactsModal';
-import { FastTravelModal } from './components/Modals/FastTravelModal';
-import { EventDirectoryModal } from './components/Modals/EventDirectoryModal';
-import { SkinsModal } from './components/Modals/SkinsModal';
-import { KotaBotModal } from './components/Modals/KotaBotModal';
-import { ReverieLiveModal } from './components/Modals/ReverieLiveModal';
-import { MiniGameArcade } from './components/Arcade/MiniGameArcade';
-import { ArcadeAdventureModal } from './components/Arcade/ArcadeAdventureModal';
-import { WarpTunnelOverlay } from './components/Arcade/WarpTunnelOverlay';
 import { AchievementToast } from './components/Achievements/AchievementToast';
 import { eventBus } from './game/EventBus';
 import { soundEngine } from './game/systems/SoundEngine';
 import { achievementSystem } from './game/systems/AchievementSystem';
 import confetti from 'canvas-confetti';
 
+const EventModal = lazy(() => import('./components/EventModal/EventModal').then(m => ({ default: m.EventModal })));
+const StatsModal = lazy(() => import('./components/Modals/StatsModal').then(m => ({ default: m.StatsModal })));
+const GalleryModal = lazy(() => import('./components/Modals/GalleryModal').then(m => ({ default: m.GalleryModal })));
+const SponsorsModal = lazy(() => import('./components/Modals/SponsorsModal').then(m => ({ default: m.SponsorsModal })));
+const ContactsModal = lazy(() => import('./components/Modals/ContactsModal').then(m => ({ default: m.ContactsModal })));
+const FastTravelModal = lazy(() => import('./components/Modals/FastTravelModal').then(m => ({ default: m.FastTravelModal })));
+const EventDirectoryModal = lazy(() => import('./components/Modals/EventDirectoryModal').then(m => ({ default: m.EventDirectoryModal })));
+const SkinsModal = lazy(() => import('./components/Modals/SkinsModal').then(m => ({ default: m.SkinsModal })));
+const KotaBotModal = lazy(() => import('./components/Modals/KotaBotModal').then(m => ({ default: m.KotaBotModal })));
+const ReverieLiveModal = lazy(() => import('./components/Modals/ReverieLiveModal').then(m => ({ default: m.ReverieLiveModal })));
+const MiniGameArcade = lazy(() => import('./components/Arcade/MiniGameArcade').then(m => ({ default: m.MiniGameArcade })));
+const ArcadeAdventureModal = lazy(() => import('./components/Arcade/ArcadeAdventureModal').then(m => ({ default: m.ArcadeAdventureModal })));
+const WarpTunnelOverlay = lazy(() => import('./components/Arcade/WarpTunnelOverlay').then(m => ({ default: m.WarpTunnelOverlay })));
+
 export function App() {
   const [gameStarted, setGameStarted] = useState(false);
   const [currentZone, setCurrentZone] = useState('Starting Kingdom');
   const [currentZoneKey, setCurrentZoneKey] = useState('StartingKingdomScene');
-  const [coinCount, setCoinCount] = useState(0);
-  const [currentSkin, setCurrentSkin] = useState('player_mario');
+  const [coinCount, setCoinCount] = useState(() => achievementSystem.getBalance());
+  const [currentSkin, setCurrentSkin] = useState(() => {
+    try {
+      return localStorage.getItem('reverie_skin') || 'player_mario';
+    } catch {
+      return 'player_mario';
+    }
+  });
+
+  const currentZoneRef = useRef(currentZone);
+  const currentZoneKeyRef = useRef(currentZoneKey);
+  useEffect(() => {
+    currentZoneRef.current = currentZone;
+    currentZoneKeyRef.current = currentZoneKey;
+  }, [currentZone, currentZoneKey]);
 
   // Modals state — streamlined & consolidated
   const [activeEvent, setActiveEvent] = useState(null);
@@ -146,8 +160,8 @@ export function App() {
     const unbindKotaBot = eventBus.on('open-kota-dialogue', (data) => {
       setKotaBotState({
         open: true,
-        zone: data.zone || currentZoneKey,
-        sceneName: data.sceneName || currentZone
+        zone: data.zone || currentZoneKeyRef.current,
+        sceneName: data.sceneName || currentZoneRef.current
       });
     });
 
@@ -211,7 +225,7 @@ export function App() {
       if (unbindWarp) unbindWarp();
       window.removeEventListener('keydown', handleGlobalKeyDown);
     };
-  }, [currentZone, currentZoneKey]);
+  }, []);
 
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-[#06030e] flex flex-col select-none">
@@ -284,8 +298,9 @@ export function App() {
       </div>
 
       {/* =================================================================== */}
-      {/* MODAL OVERLAYS (Streamlined & Non-Duplicated)                       */}
+      {/* MODAL OVERLAYS (Streamlined & Lazy-Loaded)                          */}
       {/* =================================================================== */}
+      <Suspense fallback={null}>
 
       {/* 1. Event Dossier Modal */}
       {activeEvent && (
@@ -344,6 +359,7 @@ export function App() {
             setDirectoryOpen(true);
           }}
           onSelectEvent={(ev) => {
+            setMapOpen(false);
             setActiveEvent(ev);
           }}
         />
@@ -435,6 +451,7 @@ export function App() {
           onComplete={() => setWarpTunnelData(null)}
         />
       )}
+      </Suspense>
     </div>
   );
 }

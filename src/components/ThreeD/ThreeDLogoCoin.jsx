@@ -123,24 +123,20 @@ export function ThreeDLogoCoin({
     scene.add(ring2);
 
     // 6. Interactive Mouse Tracking
-    let targetRotX = Math.PI / 2;
-    let targetRotY = 0;
-    let mouseX = 0;
-    let mouseY = 0;
+    const rot = { targetRotX: Math.PI / 2, targetRotY: 0 };
 
     const handleMouseMove = (e) => {
       const rect = container.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-      mouseX = x;
-      mouseY = y;
+      if (!rect.width || !rect.height) return;
+      const mx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const my = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
 
-      targetRotX = Math.PI / 2 - mouseY * 0.5;
-      targetRotY = mouseX * 0.6;
+      rot.targetRotX = Math.PI / 2 - my * 0.5;
+      rot.targetRotY = mx * 0.6;
 
       // Move light points with mouse for specular gleam!
-      cyanPoint.position.x = mouseX * 4;
-      pinkPoint.position.y = mouseY * 4;
+      cyanPoint.position.x = mx * 4;
+      pinkPoint.position.y = my * 4;
     };
 
     const handleMouseEnter = () => {
@@ -149,8 +145,8 @@ export function ThreeDLogoCoin({
 
     const handleMouseLeave = () => {
       isHoveredRef.current = false;
-      targetRotX = Math.PI / 2;
-      targetRotY = 0;
+      rot.targetRotX = Math.PI / 2;
+      rot.targetRotY = 0;
     };
 
     const handleClick = () => {
@@ -189,8 +185,8 @@ export function ThreeDLogoCoin({
       }
 
       // Smooth mouse follow interpolation (LERP)
-      coin.rotation.x += (targetRotX - coin.rotation.x) * 0.08;
-      coin.rotation.y += (targetRotY - coin.rotation.y) * 0.08;
+      coin.rotation.x += (rot.targetRotX - coin.rotation.x) * 0.08;
+      coin.rotation.y += (rot.targetRotY - coin.rotation.y) * 0.08;
 
       // Subtle float up and down
       const elapsedTime = clock.getElapsedTime();
@@ -208,6 +204,7 @@ export function ThreeDLogoCoin({
       if (!container) return;
       const newW = container.clientWidth;
       const newH = container.clientHeight;
+      if (!newW || !newH) return;
       camera.aspect = newW / newH;
       camera.updateProjectionMatrix();
       renderer.setSize(newW, newH);

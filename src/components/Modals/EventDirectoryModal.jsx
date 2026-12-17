@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { X, Search, Trophy, MapPin, Users, ArrowRight, ExternalLink, Swords, LayoutGrid } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { X, Search, MapPin, ArrowRight, Swords, LayoutGrid } from 'lucide-react';
 import { eventsData } from '../../data/events';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { EventArena } from '../Arcade/EventArena';
@@ -9,14 +9,29 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
   const [activeCategory, setActiveCategory] = useState(initialCategory || 'all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredEvents = eventsData.filter((ev) => {
-    const matchesCategory = activeCategory === 'all' || ev.category === activeCategory;
-    const matchesSearch = 
-      ev.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      ev.tagline.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      ev.shortDesc.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  const categoryCounts = useMemo(() => {
+    const counts = { all: eventsData.length, flagship: 0, technical: 0, cultural: 0 };
+    for (const ev of eventsData) {
+      if (ev.category && counts[ev.category] !== undefined) {
+        counts[ev.category] += 1;
+      }
+    }
+    return counts;
+  }, []);
+
+  const filteredEvents = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return eventsData.filter((ev) => {
+      const matchesCategory = activeCategory === 'all' || ev.category === activeCategory;
+      if (!matchesCategory) return false;
+      if (!q) return true;
+      return (
+        ev.title.toLowerCase().includes(q) ||
+        ev.tagline.toLowerCase().includes(q) ||
+        ev.shortDesc.toLowerCase().includes(q)
+      );
+    });
+  }, [activeCategory, searchQuery]);
 
   const getCategoryColor = (cat) => {
     switch (cat) {
@@ -86,7 +101,7 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
         {/* View Mode Content */}
         {viewMode === 'arena' ? (
           <div className="flex-1 overflow-hidden flex flex-col">
-            <EventArena onSelectEvent={onSelectEvent} />
+            <EventArena onSelectEvent={onSelectEvent} initialCategory={activeCategory} />
           </div>
         ) : (
           <>
@@ -95,10 +110,10 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
           {/* Category Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
             {[
-              { id: 'all', label: 'ALL EVENTS (18)' },
-              { id: 'flagship', label: 'FLAGSHIP (4)' },
-              { id: 'technical', label: 'TECHNICAL (7)' },
-              { id: 'cultural', label: 'CULTURAL (7)' }
+              { id: 'all', label: `ALL EVENTS (${categoryCounts.all})` },
+              { id: 'flagship', label: `FLAGSHIP (${categoryCounts.flagship})` },
+              { id: 'technical', label: `TECHNICAL (${categoryCounts.technical})` },
+              { id: 'cultural', label: `CULTURAL (${categoryCounts.cultural})` }
             ].map((tab) => (
               <button
                 key={tab.id}

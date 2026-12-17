@@ -1,20 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { festivalSchedule } from '../../data/schedule';
-import { ExternalLink, Volume2, VolumeX, Sparkles, Trophy, ArrowRight, Play, Pause, MapPin, Clock, Calendar, Zap, Award } from 'lucide-react';
+import { ExternalLink, Volume2, VolumeX, ArrowRight, Play, Pause, MapPin, Clock } from 'lucide-react';
 
-export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSelectEvent, onOpenFullDirectory }) {
+export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSelectEvent }) {
   const canvasRef = useRef(null);
   const [score, setScore] = useState(3800);
-  const [highScore, setHighScore] = useState(9990);
+  const [highScore] = useState(9990);
   const [activeEvent, setActiveEvent] = useState(festivalSchedule[0]);
   const [soundMuted, setSoundMuted] = useState(soundEngine.muted);
   const [isAutoCruise, setIsAutoCruise] = useState(true);
   const [scaredGhostTimer, setScaredGhostTimer] = useState(0);
-  const [eatenEventIds, setEatenEventIds] = useState(new Set([festivalSchedule[0]?.id]));
 
-  // All 18 events from schedule data
-  const allEvents = festivalSchedule;
+  const activeEventRef = useRef(activeEvent);
+  useEffect(() => {
+    activeEventRef.current = activeEvent;
+  }, [activeEvent]);
 
   // Full-frame multi-level Pac-Man circuit state
   const gameRef = useRef({
@@ -62,11 +63,12 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
     const canvasWidth = 1000;
     
     // Group events into all 3 days
-    const day1Events = allEvents.filter(e => e.day === 1);
-    const day2Events = allEvents.filter(e => e.day === 2);
-    const day3Events = allEvents.filter(e => e.day === 3);
+    const day1Events = festivalSchedule.filter(e => e.day === 1);
+    const day2Events = festivalSchedule.filter(e => e.day === 2);
+    const day3Events = festivalSchedule.filter(e => e.day === 3);
 
     const stations = [];
+    const initialEatenId = festivalSchedule[0]?.id;
 
     // Helper to position each row of events
     const placeRow = (events, yPos, startX, endX, color) => {
@@ -77,7 +79,7 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
           x: startX + spacing * (i + 1),
           y: yPos,
           radius: 30, // Bigger event station sphere
-          eaten: eatenEventIds.has(ev.id),
+          eaten: ev.id === initialEatenId,
           color,
           glowPulse: 0
         });
@@ -145,11 +147,11 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let animId;
-    let frameCount = 0;
+    const loopState = { frameCount: 0, animId: null };
 
     const loop = () => {
-      frameCount++;
+      loopState.frameCount += 1;
+      const frameCount = loopState.frameCount;
       const g = gameRef.current;
       const p = g.pacman;
 
@@ -328,7 +330,7 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
       // 5. Draw ALL 18 Grand Event Stations Across Day 1, Day 2, and Day 3
       g.eventStations.forEach(st => {
         st.glowPulse = Math.sin(frameCount * 0.08) * 6;
-        const isFocused = activeEvent?.id === st.id;
+        const isFocused = activeEventRef.current?.id === st.id;
 
         ctx.save();
         ctx.shadowColor = st.color;
@@ -500,8 +502,6 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
             setScore(s => s + 200);
             soundEngine.playCoin();
 
-            setEatenEventIds(prev => new Set([...prev, st.id]));
-
             // Crisp rainbow fireworks particles
             for (let i = 0; i < 20; i++) {
               const angle = Math.random() * Math.PI * 2;
@@ -550,11 +550,11 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
         return pt.life > 0;
       });
 
-      animId = requestAnimationFrame(loop);
+      loopState.animId = requestAnimationFrame(loop);
     };
 
-    animId = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(animId);
+    loopState.animId = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(loopState.animId);
   }, [isAutoCruise, scaredGhostTimer]);
 
   const toggleSound = () => {
@@ -646,7 +646,6 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
               soundEngine.playCoin();
               setActiveEvent(clickedStation);
               clickedStation.eaten = true;
-              setEatenEventIds(prev => new Set([...prev, clickedStation.id]));
               // Direct Pac-Man towards clicked event
               g.pacman.x = clickedStation.x - 30;
               g.pacman.y = clickedStation.y;

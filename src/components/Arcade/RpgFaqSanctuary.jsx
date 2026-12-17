@@ -32,13 +32,11 @@ const RPG_FAQS = [
 export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
   const [activeQuestionIndex, setActiveQuestionIndex] = useState(0);
   const [displayedAnswer, setDisplayedAnswer] = useState('');
-  const [isTyping, setIsTyping] = useState(false);
+  const [isTyping, setIsTyping] = useState(true);
 
   const currentFaq = RPG_FAQS[activeQuestionIndex] || RPG_FAQS[0];
 
   useEffect(() => {
-    setDisplayedAnswer('');
-    setIsTyping(true);
     let index = 0;
     const text = currentFaq.answer;
 
@@ -54,15 +52,19 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
     }, 18);
 
     return () => clearInterval(timer);
-  }, [activeQuestionIndex]);
+  }, [activeQuestionIndex, currentFaq.answer]);
 
   const selectQuestion = (index) => {
     soundEngine.playBlip();
+    setDisplayedAnswer('');
+    setIsTyping(true);
     setActiveQuestionIndex(index);
   };
 
   const handleNextQuestion = () => {
     soundEngine.playBlip();
+    setDisplayedAnswer('');
+    setIsTyping(true);
     setActiveQuestionIndex(i => (i + 1) % RPG_FAQS.length);
   };
 

@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Play, Compass, Castle, Cpu, Music, Trophy, Landmark, Gamepad2 } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Play, Compass, Castle, Cpu, Music, Landmark, Gamepad2 } from 'lucide-react';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { ThreeDBackground } from '../ThreeD/ThreeDBackground';
 import confetti from 'canvas-confetti';
@@ -77,18 +77,7 @@ export function StartScreen({
     };
   }, []);
 
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.key === 'Enter' || e.key === ' ') && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
-        e.preventDefault();
-        handlePressStart();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [muted]);
-
-  const handlePressStart = () => {
+  const handlePressStart = useCallback(() => {
     if (muted) {
       setMuted(false);
       soundEngine.setMuted(false);
@@ -102,10 +91,21 @@ export function StartScreen({
         origin: { y: 0.65 },
         colors: ['#ffffff', '#ec4899', '#8b5cf6', '#fbbf24', '#06b6d4']
       });
-    } catch (e) {}
+    } catch {}
 
     onStart();
-  };
+  }, [muted, onStart]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        handlePressStart();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [handlePressStart]);
 
   const handleKingdomClick = (sceneKey) => {
     soundEngine.playPipe();
@@ -116,7 +116,7 @@ export function StartScreen({
         origin: { y: 0.85 },
         colors: ['#fbbf24', '#06b6d4', '#ec4899', '#10b981']
       });
-    } catch (e) {}
+    } catch {}
 
     if (sceneKey === 'arcade' || sceneKey === 'FlagshipScene') {
       if (onOpenArcade) {

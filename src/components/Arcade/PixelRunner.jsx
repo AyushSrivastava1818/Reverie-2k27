@@ -1,14 +1,21 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Play, RotateCcw, Pause, Trophy, Coins, ArrowUp, Heart } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { RotateCcw, Trophy, Coins, ArrowUp } from 'lucide-react';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { achievementSystem } from '../../game/systems/AchievementSystem';
 
-export function PixelRunner({ onScoreUpdate, isExternalPaused }) {
+export function PixelRunner({ isExternalPaused }) {
   const canvasRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
   const [score, setScore] = useState(0);
-  const [highScore, setHighScore] = useState(0);
+  const [highScore, setHighScore] = useState(() => {
+    try {
+      const saved = localStorage.getItem('reverie_runner_highscore');
+      return saved ? (parseInt(saved, 10) || 0) : 0;
+    } catch {
+      return 0;
+    }
+  });
   const [gameOver, setGameOver] = useState(false);
   const [coinsEarned, setCoinsEarned] = useState(0);
 
@@ -20,24 +27,19 @@ export function PixelRunner({ onScoreUpdate, isExternalPaused }) {
     gameSpeed: 5,
     score: 0,
     coinsEarned: 0,
-    lastObstacle: Date.now(),
-    lastCoin: Date.now(),
+    lastObstacle: 0,
+    lastCoin: 0,
     animationId: null
   });
 
-  useEffect(() => {
-    const saved = localStorage.getItem('reverie_runner_highscore');
-    if (saved) setHighScore(parseInt(saved, 10) || 0);
-  }, []);
-
-  const jump = () => {
+  const jump = useCallback(() => {
     const st = stateRef.current;
     if (st.player.isGrounded && isPlaying && !gameOver && !isPaused && !isExternalPaused) {
       st.player.vy = -12;
       st.player.isGrounded = false;
       soundEngine.playJump();
     }
-  };
+  }, [isPlaying, gameOver, isPaused, isExternalPaused]);
 
   const startGame = () => {
     soundEngine.playBlip();
@@ -61,13 +63,15 @@ export function PixelRunner({ onScoreUpdate, isExternalPaused }) {
     setIsPlaying(true);
   };
 
-  // Auto-start on mount
+  // Initialize spawn timers on mount without cascading setState
   useEffect(() => {
-    startGame();
+    const now = Date.now();
+    stateRef.current.lastObstacle = now;
+    stateRef.current.lastCoin = now;
   }, []);
 
   useEffect(() => {
-    if (!isPlaying || gameOver) return;
+    if (!isPlaying || gameOver || isPaused || isExternalPaused) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -75,12 +79,8 @@ export function PixelRunner({ onScoreUpdate, isExternalPaused }) {
     const st = stateRef.current;
     const groundY = 250;
 
-    let lastTime = Date.now();
-
     const loop = () => {
       const now = Date.now();
-      const dt = Math.min(32, now - lastTime);
-      lastTime = now;
 
       // 1. UPDATE PLAYER PHYSICS
       st.player.vy += 0.65; // gravity
@@ -268,7 +268,7 @@ export function PixelRunner({ onScoreUpdate, isExternalPaused }) {
     return () => {
       if (st.animationId) cancelAnimationFrame(st.animationId);
     };
-  }, [isPlaying, gameOver, highScore]);
+  }, [isPlaying, gameOver, isPaused, isExternalPaused, highScore]);
 
   // Handle jump keys
   useEffect(() => {
@@ -280,7 +280,7 @@ export function PixelRunner({ onScoreUpdate, isExternalPaused }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isPlaying, gameOver]);
+  }, [jump]);
 
   return (
     <div className="flex flex-col items-center w-full h-full text-white select-none">

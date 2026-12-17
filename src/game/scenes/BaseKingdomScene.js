@@ -27,11 +27,13 @@ export class BaseKingdomScene extends Phaser.Scene {
   init(data) {
     this.spawnData = data || {};
     this.isTransitioning = false;
+    this.isGamePaused = false;
     this.pipes = [];
     this.eventPortals = [];
     this.collectibles = [];
     this.npcs = [];
     this.props = [];
+    this.clouds = [];
   }
 
   createBaseWorld(theme = 'grass', zoneName = 'ZONE') {
@@ -75,6 +77,9 @@ export class BaseKingdomScene extends Phaser.Scene {
 
     // Listen to resize
     this.scale.on('resize', this.handleResize, this);
+
+    // Ensure scene cleanup runs when Phaser shuts down or restarts this scene
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
 
     // Proximity check timer
     this.time.addEvent({

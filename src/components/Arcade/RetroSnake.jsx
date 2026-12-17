@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Play, RotateCcw, Pause, Trophy, Coins, ArrowUp, ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { achievementSystem } from '../../game/systems/AchievementSystem';
@@ -22,13 +22,7 @@ export function RetroSnake() {
 
   const dirRef = useRef({ x: 0, y: -1 });
 
-  useEffect(() => {
-    const saved = localStorage.getItem('reverie_snake_high');
-    if (saved) setHighScore(parseInt(saved, 10) || 0);
-    startGame();
-  }, []);
-
-  const spawnFood = (currentSnake) => {
+  const spawnFood = useCallback((currentSnake) => {
     let newFood;
     while (!newFood || currentSnake.some(seg => seg.x === newFood.x && seg.y === newFood.y)) {
       newFood = {
@@ -37,9 +31,9 @@ export function RetroSnake() {
       };
     }
     return newFood;
-  };
+  }, []);
 
-  const startGame = () => {
+  const startGame = useCallback(() => {
     soundEngine.playBlip();
     const initSnake = [
       { x: 10, y: 10 },
@@ -55,7 +49,13 @@ export function RetroSnake() {
     setGameOver(false);
     setIsPaused(false);
     setIsPlaying(true);
-  };
+  }, [spawnFood]);
+
+  useEffect(() => {
+    const saved = localStorage.getItem('reverie_snake_high');
+    if (saved) setHighScore(parseInt(saved, 10) || 0);
+    startGame();
+  }, [startGame]);
 
   const changeDirection = (newDir) => {
     // Prevent 180-degree instant reversal
@@ -116,7 +116,7 @@ export function RetroSnake() {
     }, 110);
 
     return () => clearInterval(interval);
-  }, [isPlaying, isPaused, gameOver, food, highScore]);
+  }, [isPlaying, isPaused, gameOver, food, highScore, spawnFood]);
 
   // Keyboard controls
   useEffect(() => {
