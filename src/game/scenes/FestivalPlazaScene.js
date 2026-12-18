@@ -46,7 +46,7 @@ export class FestivalPlazaScene extends BaseKingdomScene {
     // =========================================================================
     // 4. PLAZA GUIDE KOTA BOT NPC
     // =========================================================================
-    this.addNPC(280, this.groundY, 'KOTA BOT', 'Welcome to the Festival Plaza! Inspect kiosks for ₹1.5L+ Prizes, Sponsor Perks, Photo Gallery and Secretariat!');
+    this.addNPC(280, this.groundY, 'KOTA BOT', 'Welcome to the Festival Plaza! Inspect kiosks for Festival Stats, Sponsor Perks, Photo Gallery and Box Office!');
 
     // Decorative golden garden lamp post
     this.createLampPost(380, this.groundY);
@@ -58,7 +58,7 @@ export class FestivalPlazaScene extends BaseKingdomScene {
       id: 'plaza-stats',
       title: 'IMPACT STATS',
       category: 'flagship',
-      tagline: '6K+ FOOTFALL • ₹1.5L+ PRIZES • 20+ COLLEGES',
+      tagline: 'FEB 18–21, 2027 • 18 EVENTS • IIIT KOTA',
       shortDesc: 'Official festival attendance statistics, competition analytics, college reach, and digital web impressions.',
       description: 'Official festival attendance statistics, competition analytics, college reach, and digital web impressions.',
       customModal: 'stats'

@@ -169,6 +169,16 @@ class AchievementSystem {
     return this.getBalance() >= cost;
   }
 
+  spendCoins(cost) {
+    if (typeof cost !== 'number' || cost < 0 || !this.canAfford(cost)) {
+      return false;
+    }
+    this.state.coinsSpent = (this.state.coinsSpent || 0) + cost;
+    this.saveState();
+    eventBus.emit('coin-balance-updated', this.getBalance());
+    return true;
+  }
+
   redeemShopReward(reward) {
     if (!reward || typeof reward.cost !== 'number') return { success: false, reason: 'Invalid reward item' };
     if (!this.canAfford(reward.cost)) {

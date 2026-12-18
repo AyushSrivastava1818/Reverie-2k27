@@ -76,11 +76,11 @@ export class WarpPipe extends Phaser.GameObjects.Container {
 
     // 4. Floating Interaction Prompt: [E] or Mobile TAP
     this.promptContainer = scene.add.container(0, -172);
-    this.promptBg = scene.add.rectangle(0, 0, 140, 26, 0x10b981, 0.95);
+    this.promptBg = scene.add.rectangle(0, 0, 168, 32, 0x10b981, 0.98);
     this.promptBg.setStrokeStyle(2, 0xffffff);
-    this.promptText = scene.add.text(0, 0, '▼ [E] WARP ▼', {
-      fontFamily: '"Press Start 2P", monospace',
-      fontSize: '8.5px',
+    this.promptText = scene.add.text(0, 0, 'PRESS [E] TO ENTER', {
+      fontFamily: 'Oxanium, system-ui, sans-serif',
+      fontSize: '11px',
       color: '#ffffff',
       fontStyle: 'bold'
     }).setOrigin(0.5);

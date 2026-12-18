@@ -259,7 +259,7 @@ export function AchievementsModal({ onClose, onOpenWardrobe, onOpenMap }) {
         ctx.textAlign = 'center';
         ctx.fillText('[ UNVISITED ]', sx + stampWidth / 2, startY + 120);
         ctx.font = '9px sans-serif';
-        ctx.fillText('Enter warp pipe', sx + stampWidth / 2, startY + 140);
+        ctx.fillText('Enter stage portal', sx + stampWidth / 2, startY + 140);
         ctx.fillText('to earn stamp', sx + stampWidth / 2, startY + 155);
         ctx.textAlign = 'left';
       }

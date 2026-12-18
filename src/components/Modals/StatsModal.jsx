@@ -97,7 +97,7 @@ export function StatsModal({ onClose, initialTab = 'stats' }) {
                 </span>
               </div>
               <p className="font-body text-xs text-purple-200 mt-0.5 font-medium hidden sm:block">
-                Player Records • High Scores • Festival Quests • Verified Impact
+                Player Records • Demo Leaderboard • Festival Quests • Directory Stats
               </p>
             </div>
           </div>
@@ -307,7 +307,7 @@ export function StatsModal({ onClose, initialTab = 'stats' }) {
             <div>
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-display text-sm font-black text-yellow-300 uppercase tracking-wider">
-                  HIGH SCORE ALL-STAR LEADERBOARD
+                  DEMO / LOCAL ARCADE LEADERBOARD (SAMPLE SCORES)
                 </h3>
                 <span className="text-xs font-mono text-slate-400">
                   Calculated from Coins, Mini-Games, and Quests

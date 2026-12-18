@@ -24,8 +24,8 @@ const RPG_FAQS = [
   },
   {
     id: 5,
-    question: "WHAT ARE THE CASH PRIZES?",
-    answer: "A treasure hoard exceeding ₹2,50,000+ in cash bounties, developer grants, trophy shields, certificates of excellence, and sponsor swag awaits champions across all 5 living kingdoms!"
+    question: "WHAT ARE THE PRIZES?",
+    answer: "Individual event prize details are listed on each event card. Official 2K27 total prize pool announcements are pending confirmation."
   }
 ];
 
@@ -69,7 +69,15 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
   };
 
   return (
-    <div className="relative w-full h-full flex flex-col items-center justify-between p-3 sm:p-6 bg-gradient-to-b from-[#140828] via-[#0d051c] to-[#06020e] font-pixel text-white select-none overflow-y-auto">
+    <div
+      onClick={() => {
+        if (isTyping) {
+          setDisplayedAnswer(currentFaq.answer);
+          setIsTyping(false);
+        }
+      }}
+      className="relative w-full h-full flex flex-col items-center justify-between p-3 sm:p-6 bg-gradient-to-b from-[#140828] via-[#0d051c] to-[#06020e] font-pixel text-white select-none overflow-y-auto"
+    >
       
       {/* ------------------------------------------------------------- */}
       {/* HUGE 3D PIXEL HEADLINE: FAQ (Ref: 22.11.18.jpeg)              */}
@@ -184,7 +192,7 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
         </div>
 
         {/* Bottom Half: Typewriter Speech Bubble Box */}
-        <div className="relative w-full rounded-xl bg-[#090314] border-3 border-[#fbbf24] p-4 sm:p-5 min-h-[110px] flex flex-col justify-between shadow-inner">
+        <div className="relative w-full rounded-xl bg-[#090314] border-3 border-[#fbbf24] p-4 sm:p-5 min-h-27.5` flex flex-col justify-between shadow-inner">
           <p className="text-[11px] sm:text-xs text-slate-100 font-pixel leading-relaxed">
             "{displayedAnswer}"
             {isTyping && <span className="inline-block w-2 h-4 bg-cyan-400 ml-1 animate-pulse" />}
@@ -203,14 +211,14 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
       <div className="flex items-center justify-center gap-5 py-3 shrink-0">
         <button
           onClick={handleNextQuestion}
-          className="px-8 py-3 rounded-xl bg-gradient-to-b from-[#facc15] to-[#ca8a04] border-3 border-[#fef08a] text-black font-pixel text-xs sm:text-sm font-black uppercase tracking-widest shadow-[0_5px_0_#78350f] hover:scale-105 active:translate-y-1 active:shadow-none cursor-pointer transition-transform"
+          className="px-8 py-3 rounded-xl `bg-gradient-to-b` from-[#facc15] to-[#ca8a04] border-3 border-[#fef08a] text-black font-pixel text-xs sm:text-sm font-black uppercase tracking-widest shadow-[0_5px_0_#78350f] hover:scale-105 active:translate-y-1 active:shadow-none cursor-pointer transition-transform"
         >
           SELECT
         </button>
 
         <button
           onClick={onAdvanceStage}
-          className="px-10 py-3 rounded-xl bg-gradient-to-b from-[#ec4899] to-[#be185d] border-3 border-[#fbcfe8] text-white font-pixel text-xs sm:text-sm font-black uppercase tracking-widest shadow-[0_5px_0_#831843] hover:scale-105 active:translate-y-1 active:shadow-none cursor-pointer transition-transform"
+          className="px-10 py-3 rounded-xl bg-gradient-to-b` from-[#ec4899] to-[#be185d] border-3 border-[#fbcfe8] text-white font-pixel text-xs sm:text-sm font-black uppercase tracking-widest shadow-[0_5px_0_#831843] hover:scale-105 active:translate-y-1 active:shadow-none cursor-pointer transition-transform"
         >
           NEXT
         </button>

@@ -40,7 +40,7 @@ export class TechKingdomScene extends BaseKingdomScene {
     });
 
     // Tech Guide NPC
-    this.addNPC(280, this.groundY, 'CYBER BOT', 'Welcome to Tech Kingdom! Inspect any cyber terminal to check rules, test runners, and register!');
+    this.addNPC(330, this.groundY, 'CYBER BOT', 'Welcome to Tech Kingdom! Inspect any cyber terminal to check rules and event details.');
 
     const techEvents = eventsData.filter(e => e.category === 'technical');
 

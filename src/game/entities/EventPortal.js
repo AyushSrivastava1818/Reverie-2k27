@@ -44,12 +44,13 @@ export class EventPortal extends Phaser.GameObjects.Container {
     this.add(this.bannerText);
 
     // Floating Interaction Prompt
-    this.promptContainer = scene.add.container(0, bannerY - 30);
-    this.promptBg = scene.add.rectangle(0, 0, 120, 24, 0xfbbf24, 0.95);
-    this.promptBg.setStrokeStyle(1.5, 0xffffff);
-    this.promptText = scene.add.text(0, 0, '★ [E] DETAILS', {
-      fontFamily: '"Press Start 2P", monospace',
-      fontSize: '8px',
+    this.promptContainer = scene.add.container(0, bannerY - 34);
+    this.promptBg = scene.add.rectangle(0, 0, 156, 30, 0xfbbf24, 0.98);
+    this.promptBg.setStrokeStyle(2, 0xffffff);
+    this.promptText = scene.add.text(0, 0, 'PRESS [E] TO OPEN', {
+      fontFamily: 'Oxanium, system-ui, sans-serif',
+      fontSize: '11px',
+      fontStyle: 'bold',
       color: '#0f172a'
     }).setOrigin(0.5);
     this.promptContainer.add([this.promptBg, this.promptText]);

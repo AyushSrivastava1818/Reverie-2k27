@@ -5,7 +5,7 @@ import { soundEngine } from '../../game/systems/SoundEngine';
 import { EventArena } from '../Arcade/EventArena';
 
 export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 'all' }) {
-  const [viewMode, setViewMode] = useState('arena'); // 'arena' | 'grid'
+  const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'arena'
   const [activeCategory, setActiveCategory] = useState(initialCategory || 'all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -54,7 +54,7 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
               </h2>
             </div>
             <p className="font-body text-xs sm:text-sm text-yellow-300 font-bold uppercase tracking-wider">
-              18 OFFICIAL COMPETITIONS & FESTIVAL EXPERIENCES • IIIT KOTA
+              {eventsData.length} Competitions &amp; Festival Experiences • IIIT Kota
             </p>
           </div>
           <div className="flex items-center gap-2.5">
@@ -154,11 +154,11 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
                 className="bg-[#120826] border-2 border-purple-900/70 hover:border-pink-500 rounded-2xl p-5 flex flex-col justify-between transition-all hover:scale-[1.02] shadow-xl group"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className={`px-3 py-1 rounded-full text-xs font-display border font-bold uppercase ${getCategoryColor(ev.category)}`}>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span className={`px-3 py-1 rounded-full text-xs font-display border font-bold uppercase shrink-0 ${getCategoryColor(ev.category)}`}>
                       {ev.category}
                     </span>
-                    <span className="font-display text-xs text-yellow-300 font-bold">
+                    <span className="font-display text-xs text-yellow-300 font-bold leading-snug">
                       {ev.prizePool}
                     </span>
                   </div>
@@ -226,7 +226,7 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
         {/* Footer */}
         <div className="p-4 sm:p-5 border-t border-purple-900/60 bg-[#100722] flex flex-col sm:flex-row items-center justify-between gap-3">
           <span className="text-sm font-body font-semibold text-slate-300">
-            Total Lineup: <strong className="text-yellow-400 font-display">18 Competitions, Workshops & Shows</strong>
+            Showing <strong className="text-yellow-400 font-display">{filteredEvents.length}</strong> of <strong className="text-yellow-400 font-display">{eventsData.length}</strong> Events &amp; Experiences
           </span>
           <button
             onClick={() => {

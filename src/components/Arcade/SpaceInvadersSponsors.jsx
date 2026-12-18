@@ -39,7 +39,7 @@ export function SpaceInvadersSponsors({ onAdvanceStage, onClose, onBackToMap }) 
             </button>
           )}
           <span className="text-[10px] sm:text-xs text-cyan-400 font-black tracking-widest uppercase">
-            STAGE 02 — SPACE INVADERS
+            STAGE 02 — PARTNER SPOTLIGHT
           </span>
         </div>
 

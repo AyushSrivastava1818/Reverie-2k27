@@ -27,9 +27,9 @@ export function SkinsModal({ currentSkin, onSelectSkin, onClose }) {
   const skins = [
     {
       id: 'player_mario',
-      name: 'CLASSIC MARIO',
-      title: 'Retro Plumber Explorer',
-      desc: 'The timeless icon: Vibrant red cap, denim blue overalls, white gloves and work boots.',
+      name: 'PIXELVERSE MASCOT',
+      title: 'Retro Mixtape Explorer',
+      desc: 'The signature festival explorer: Crimson jacket, cobalt overalls, and retro stage boots.',
       badge: 'DEFAULT HERO',
       border: 'border-rose-500 hover:border-red-400',
       tagColor: 'bg-red-950 text-red-300 border-red-500/40',
@@ -98,10 +98,14 @@ export function SkinsModal({ currentSkin, onSelectSkin, onClose }) {
 
     const success = achievementSystem.spendCoins(skin.cost);
     if (success) {
-      const nextUnlocked = [...purchasedSkins, skin.id];
+      const nextUnlocked = Array.from(new Set([...purchasedSkins, skin.id]));
       setPurchasedSkins(nextUnlocked);
       localStorage.setItem('reverie_unlocked_skins', JSON.stringify(nextUnlocked));
       setBalance(achievementSystem.getBalance());
+      eventBus.emit('change-skin', skin.id);
+      if (onSelectSkin) onSelectSkin(skin.id);
+      setToastMsg(`${skin.name} UNLOCKED & EQUIPPED!`);
+      setTimeout(() => setToastMsg(null), 3000);
       soundEngine.playFanfare();
       try {
         confetti({
@@ -111,6 +115,10 @@ export function SkinsModal({ currentSkin, onSelectSkin, onClose }) {
           colors: ['#fbbf24', '#f59e0b', '#ec4899', '#06b6d4']
         });
       } catch (e) {}
+    } else {
+      soundEngine.playHit();
+      setToastMsg(`COULD NOT UNLOCK SKIN`);
+      setTimeout(() => setToastMsg(null), 3000);
     }
   };
 
@@ -149,9 +157,9 @@ export function SkinsModal({ currentSkin, onSelectSkin, onClose }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap justify-end">
             {toastMsg && (
-              <span className="hidden sm:inline-block px-3 py-1 bg-rose-950 border border-rose-500 text-rose-300 font-display text-xs font-bold uppercase rounded-lg animate-bounce">
+              <span className="px-3 py-1 bg-rose-950 border border-rose-400 text-rose-200 font-display text-xs font-bold uppercase rounded-lg">
                 {toastMsg}
               </span>
             )}

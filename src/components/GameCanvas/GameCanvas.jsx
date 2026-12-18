@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import Phaser from 'phaser';
 import { createGameConfig } from '../../game/GameConfig';
+import { eventBus } from '../../game/EventBus';
 
 export function GameCanvas() {
   const containerRef = useRef(null);
@@ -41,7 +42,22 @@ export function GameCanvas() {
 
     window.addEventListener('resize', handleWindowResize);
 
+    const handleVisibility = () => {
+      if (!game.loop) return;
+      if (document.hidden) game.loop.sleep();
+      else game.loop.wake();
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    const unbindPause = eventBus.on('game-paused', (paused) => {
+      if (!game.loop) return;
+      if (paused) game.loop.sleep();
+      else game.loop.wake();
+    });
+
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      unbindPause?.();
       window.removeEventListener('resize', handleWindowResize);
       if (resizeObserver) {
         resizeObserver.disconnect();
@@ -62,6 +78,10 @@ export function GameCanvas() {
       id="phaser-game-container" 
       className="w-full h-full flex items-center justify-center overflow-hidden bg-[#0a0614] select-none"
       style={{ touchAction: 'none' }}
-    />
+    >
+      <p className="sr-only">
+        Interactive Pixelverse world canvas. Use WASD or Arrow keys to move, Space to jump, and E to interact with portals. All festival events, schedule, sponsors, and contact details are also accessible directly via the top navigation bar.
+      </p>
+    </div>
   );
 }

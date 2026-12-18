@@ -338,7 +338,7 @@ export function SonicStageSelector({
                   : 'bg-[#2b2738] text-zinc-400 border-zinc-700 hover:text-white'
               }`}
             >
-              CRT {crtEnabled ? 'ON' : 'OFF'}
+              CRT: {crtEnabled ? 'ON' : 'OFF'}
             </button>
 
             <button
@@ -349,7 +349,7 @@ export function SonicStageSelector({
                   : 'bg-[#2b2738] text-zinc-400 border-zinc-700 hover:text-white'
               }`}
             >
-              SOUND {!soundMuted ? 'ON' : 'OFF'}
+              SOUND: {!soundMuted ? 'ON' : 'OFF'}
             </button>
           </div>
         </div>

@@ -1,9 +1,11 @@
 // Web Audio API Retro 8-Bit Synthesizer
+import { eventBus } from '../EventBus';
 
 class SoundEngine {
   constructor() {
     this.ctx = null;
-    this.muted = true; // start muted per browser autoplay policy & requirement
+    this.muted = true; // start muted per browser autoplay policy
+    this.userMuted = false; // tracks explicit user mute choice
     this.bgmPlaying = false;
     this.bgmTimer = null;
     this.bgmStep = 0;
@@ -21,7 +23,10 @@ class SoundEngine {
     }
   }
 
-  setMuted(muted) {
+  setMuted(muted, { explicit = false } = {}) {
+    if (explicit) {
+      this.userMuted = muted;
+    }
     this.muted = muted;
     if (!muted) {
       this.init();
@@ -31,6 +36,7 @@ class SoundEngine {
     } else {
       this.stopBGM();
     }
+    eventBus.emit('sound-mute-changed', this.muted);
   }
 
   playJump() {
@@ -138,6 +144,10 @@ class SoundEngine {
     } catch (e) {
       // ignore
     }
+  }
+
+  playSelect() {
+    this.playBlip();
   }
 
   playFanfare() {

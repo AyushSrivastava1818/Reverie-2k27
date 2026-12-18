@@ -30,8 +30,8 @@ export class StartingKingdomScene extends BaseKingdomScene {
       title: 'AVATAR SKINS',
       category: 'flagship',
       tagline: 'CUSTOMIZE YOUR FESTIVAL HERO',
-      shortDesc: 'Choose between Classic Mario, Cyber Neon, Golden Champion, Synthwave Punk, or REVERIE Special Edition skins!',
-      description: 'Switch between 5 high-definition retro hero skins: Classic Mario, Cyber Neon Explorer, Golden Champion, Synthwave Punk, and the Cosmic REVERIE Special Edition.',
+      shortDesc: 'Choose between Pixelverse Mascot, Cyber Neon, Golden Champion, Synthwave Punk, or REVERIE Special Edition skins!',
+      description: 'Switch between 5 high-definition retro hero skins: Pixelverse Mascot, Cyber Neon Explorer, Golden Champion, Synthwave Punk, and the Cosmic REVERIE Special Edition.',
       customModal: 'skins'
     };
     this.addEventPortal(240, this.groundY, wardrobeData);
@@ -168,10 +168,11 @@ export class StartingKingdomScene extends BaseKingdomScene {
       venue: 'IIIT Kota Ranpur Campus',
       teamSize: 'All Colleges Welcome',
       eligibility: 'Open to All Students',
-      prizePool: '₹1.5 Lakhs+',
-      rules: ['Experience 18+ events', 'Network with industry leaders', 'Compete across tech and culture'],
-      coordinators: [{ name: 'TechKnow Council', phone: 'techknowcouncil.com' }],
-      registrationLink: 'https://techknowcouncil.com'
+      prizePool: 'Official 2K27 Prizes TBA',
+      rules: ['Experience 18 events across tech and culture', 'Dates: Feb 18–21, 2027 (IIIT Kota)', 'Contact: techknow@iiitkota.ac.in'],
+      coordinators: [{ name: 'TechKnow Council', role: 'techknow@iiitkota.ac.in' }],
+      registrable: false,
+      registrationLink: null
     };
     this.addEventPortal(1840, this.groundY, aboutReverieData);
 

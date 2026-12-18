@@ -1,15 +1,15 @@
+// Gallery captions pending confirmation from organizers.
 export const pastGlimpses = [
-  { id: 1, title: 'Live Rock Performance', src: '/assets/gallery/glimpse_1.jpeg', tag: 'Band Night' },
-  { id: 2, title: 'Esports Championship Arena', src: '/assets/gallery/glimpse_2.jpeg', tag: 'Summit League' },
-  { id: 3, title: 'Hackathon Grand Code Jam', src: '/assets/gallery/glimpse_3.jpeg', tag: 'HackTheChain' },
-  { id: 4, title: 'Electrifying DJ Stage & Lights', src: '/assets/gallery/glimpse_4.jpeg', tag: 'Pronite' },
-  { id: 5, title: 'Robotics Pitch Showdown', src: '/assets/gallery/glimpse_5.jpeg', tag: 'Robo Soccer' },
-  { id: 6, title: 'Acoustic Solo Jam Sessions', src: '/assets/gallery/glimpse_6.jpeg', tag: 'Concert Night' },
-  { id: 7, title: 'Fashion Show Runway Glam', src: '/assets/gallery/glimpse_7.jpeg', tag: 'Fashion Show' },
-  { id: 8, title: 'Street Dance Battle Cyphers', src: '/assets/gallery/glimpse_8.jpeg', tag: 'Dance Battle' },
-  { id: 9, title: 'Campus Night Lantern Fest', src: '/assets/gallery/glimpse_9.jpeg', tag: 'Campus Life' },
-  { id: 10, title: 'Carnival Games & Student Stalls', src: '/assets/gallery/glimpse_10.jpeg', tag: 'Carnival' },
-  { id: 11, title: 'Competitive Programming Arena', src: '/assets/gallery/glimpse_11.jpeg', tag: 'Endeavour' },
-  { id: 12, title: 'Squid Game Survival Challenges', src: '/assets/gallery/glimpse_12.jpeg', tag: 'Squid Game' }
+  { id: 1, title: 'REVERIE Archive #1', src: '/assets/gallery/glimpse_1.jpeg', tag: 'Archive' },
+  { id: 2, title: 'REVERIE Archive #2', src: '/assets/gallery/glimpse_2.jpeg', tag: 'Archive' },
+  { id: 3, title: 'REVERIE Archive #3', src: '/assets/gallery/glimpse_3.jpeg', tag: 'Archive' },
+  { id: 4, title: 'REVERIE Archive #4', src: '/assets/gallery/glimpse_4.jpeg', tag: 'Archive' },
+  { id: 5, title: 'REVERIE Archive #5', src: '/assets/gallery/glimpse_5.jpeg', tag: 'Archive' },
+  { id: 6, title: 'REVERIE Archive #6', src: '/assets/gallery/glimpse_6.jpeg', tag: 'Archive' },
+  { id: 7, title: 'REVERIE Archive #7', src: '/assets/gallery/glimpse_7.jpeg', tag: 'Archive' },
+  { id: 8, title: 'REVERIE Archive #8', src: '/assets/gallery/glimpse_8.jpeg', tag: 'Archive' },
+  { id: 9, title: 'REVERIE Archive #9', src: '/assets/gallery/glimpse_9.jpeg', tag: 'Archive' },
+  { id: 10, title: 'REVERIE Archive #10', src: '/assets/gallery/glimpse_10.jpeg', tag: 'Archive' },
+  { id: 11, title: 'REVERIE Archive #11', src: '/assets/gallery/glimpse_11.jpeg', tag: 'Archive' },
+  { id: 12, title: 'REVERIE Archive #12', src: '/assets/gallery/glimpse_12.jpeg', tag: 'Archive' }
 ];
-

@@ -92,7 +92,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
       bgGrad: 'from-emerald-950/40 via-[#140b2a] to-[#0c061e]',
       btnGrad: 'from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950',
       desc: 'The central hub for information, announcements, sponsors and gallery.',
-      highlights: ['₹1.5L+ Prizes', '30+ Sponsors', 'Past Glimpses', 'Secretariat Hub'],
+      highlights: ['Feb 18–21, 2027', 'Past Partners', 'Past Glimpses', 'Box Office'],
       eventIds: [],
       mapX: 520,
       mapY: 345
@@ -139,7 +139,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
                 INTERACTIVE FESTIVAL MAP
               </h2>
               <div className="flex items-center gap-2 font-display text-[10px] sm:text-xs text-purple-300 font-bold uppercase tracking-wider">
-                <span className="text-pink-400">WARP NETWORK</span>
+                <span className="text-pink-400">STAGE TRANSIT NETWORK</span>
                 <span>•</span>
                 <span className="text-yellow-400">{visitedZones.length} / 5 KINGDOMS EXPLORED</span>
               </div>
@@ -159,9 +159,9 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
         </div>
 
         {/* ========================================================================= */}
-        {/* MAIN VISUAL: 5 FLOATING ISLANDS INTERACTIVE CANVAS                        */}
+        {/* MAIN VISUAL: 5 FLOATING ISLANDS RESPONSIVE GRID (ZERO OVERLAP)            */}
         {/* ========================================================================= */}
-        <div className="relative w-full flex-1 min-h-[340px] sm:min-h-[420px] bg-[#070312] overflow-hidden">
+        <div className="relative w-full flex-1 min-h-[300px] bg-[#070312] overflow-y-auto p-4 sm:p-6">
           
           {/* Starry Sky & Nebula Background */}
           <div 
@@ -222,16 +222,17 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
           </svg>
 
           {/* ======================================================================= */}
-          {/* 5 FLOATING ISLANDS MATCHING REFERENCE BLUEPRINT                         */}
+          {/* 5 FLOATING ISLANDS GRID (Responsive, Zero Overlap)                      */}
           {/* ======================================================================= */}
-          {/* Island 1: STARTING KINGDOM (Top-Left) */}
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 max-w-5xl mx-auto">
+          {/* Island 1: STARTING KINGDOM */}
           <div 
             onClick={() => {
               soundEngine.playSelect();
               setSelectedKingdomId('StartingKingdomScene');
             }}
-            className={`absolute top-[8%] left-[4%] sm:left-[8%] w-44 sm:w-56 p-2.5 rounded-2xl cursor-pointer transition-all duration-300 group ${
-              selectedKingdomId === 'StartingKingdomScene' ? 'scale-105 z-30' : 'hover:scale-102 z-20'
+            className={`w-full rounded-2xl cursor-pointer transition-all duration-300 group ${
+              selectedKingdomId === 'StartingKingdomScene' ? 'scale-[1.02] ring-2 ring-yellow-400' : 'hover:scale-[1.01]'
             }`}
           >
             {/* Floating Island Graphic Card */}
@@ -261,7 +262,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
                   <span className="font-display text-[8px] bg-yellow-400 text-slate-950 font-black px-1 rounded animate-bounce">
                     📍 YOU
                   </span>
-                  <img src="/assets/sprites/player_mario.png" alt="Mario" className="w-7 h-7 object-none image-rendering-pixelated" style={{ objectPosition: '0 0' }} />
+                  <img src="/assets/sprites/player_mario.png" alt="Mascot" className="w-7 h-7 object-none image-rendering-pixelated" style={{ objectPosition: '0 0' }} />
                 </div>
 
                 {/* Pixel Castle & Mushroom */}
@@ -280,14 +281,14 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
             </div>
           </div>
 
-          {/* Island 2: TECH KINGDOM (Top-Center) */}
+          {/* Island 2: TECH KINGDOM */}
           <div 
             onClick={() => {
               soundEngine.playSelect();
               setSelectedKingdomId('TechKingdomScene');
             }}
-            className={`absolute top-[4%] left-[37%] sm:left-[41%] w-44 sm:w-56 p-2.5 rounded-2xl cursor-pointer transition-all duration-300 group ${
-              selectedKingdomId === 'TechKingdomScene' ? 'scale-105 z-30' : 'hover:scale-102 z-20'
+            className={`w-full rounded-2xl cursor-pointer transition-all duration-300 group ${
+              selectedKingdomId === 'TechKingdomScene' ? 'scale-[1.02] ring-2 ring-cyan-400' : 'hover:scale-[1.01]'
             }`}
           >
             <div className="relative rounded-2xl bg-gradient-to-b from-[#0d2a33]/90 via-[#180f2d] to-[#0c061a] border-2 border-cyan-400/80 p-3 shadow-[0_0_25px_rgba(6,182,212,0.3)]">
@@ -325,13 +326,14 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
           </div>
 
           {/* Island 3: CULTURE KINGDOM (Top-Right) */}
+          {/* Island 3: CULTURE KINGDOM */}
           <div 
             onClick={() => {
               soundEngine.playSelect();
               setSelectedKingdomId('CultureKingdomScene');
             }}
-            className={`absolute top-[8%] right-[4%] sm:right-[8%] w-44 sm:w-56 p-2.5 rounded-2xl cursor-pointer transition-all duration-300 group ${
-              selectedKingdomId === 'CultureKingdomScene' ? 'scale-105 z-30' : 'hover:scale-102 z-20'
+            className={`w-full rounded-2xl cursor-pointer transition-all duration-300 group ${
+              selectedKingdomId === 'CultureKingdomScene' ? 'scale-[1.02] ring-2 ring-pink-400' : 'hover:scale-[1.01]'
             }`}
           >
             <div className="relative rounded-2xl bg-gradient-to-b from-[#330d28]/90 via-[#180f2d] to-[#0c061a] border-2 border-pink-400/80 p-3 shadow-[0_0_25px_rgba(236,72,153,0.3)]">
@@ -365,14 +367,14 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
             </div>
           </div>
 
-          {/* Island 4: FLAGSHIP KINGDOM (Bottom-Left) */}
+          {/* Island 4: FLAGSHIP KINGDOM */}
           <div 
             onClick={() => {
               soundEngine.playSelect();
               setSelectedKingdomId('FlagshipScene');
             }}
-            className={`absolute bottom-[10%] left-[8%] sm:left-[12%] w-44 sm:w-56 p-2.5 rounded-2xl cursor-pointer transition-all duration-300 group ${
-              selectedKingdomId === 'FlagshipScene' ? 'scale-105 z-30' : 'hover:scale-102 z-20'
+            className={`w-full rounded-2xl cursor-pointer transition-all duration-300 group ${
+              selectedKingdomId === 'FlagshipScene' ? 'scale-[1.02] ring-2 ring-purple-400' : 'hover:scale-[1.01]'
             }`}
           >
             <div className="relative rounded-2xl bg-gradient-to-b from-[#2e123a]/90 via-[#180f2d] to-[#0c061a] border-2 border-purple-400/80 p-3 shadow-[0_0_25px_rgba(168,85,247,0.3)]">
@@ -405,14 +407,14 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
             </div>
           </div>
 
-          {/* Island 5: FESTIVAL PLAZA (Bottom-Center) */}
+          {/* Island 5: FESTIVAL PLAZA */}
           <div 
             onClick={() => {
               soundEngine.playSelect();
               setSelectedKingdomId('FestivalPlazaScene');
             }}
-            className={`absolute bottom-[6%] left-[40%] sm:left-[43%] w-48 sm:w-60 p-2.5 rounded-2xl cursor-pointer transition-all duration-300 group ${
-              selectedKingdomId === 'FestivalPlazaScene' ? 'scale-105 z-30' : 'hover:scale-102 z-20'
+            className={`w-full rounded-2xl cursor-pointer transition-all duration-300 group ${
+              selectedKingdomId === 'FestivalPlazaScene' ? 'scale-[1.02] ring-2 ring-emerald-400' : 'hover:scale-[1.01]'
             }`}
           >
             <div className="relative rounded-2xl bg-gradient-to-b from-[#123326]/90 via-[#180f2d] to-[#0c061a] border-2 border-emerald-400/80 p-3 shadow-[0_0_25px_rgba(16,185,129,0.35)]">
@@ -444,10 +446,8 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
             </div>
           </div>
 
-          {/* ======================================================================= */}
-          {/* MAP LEGEND CARD (Matching Reference Image)                             */}
-          {/* ======================================================================= */}
-          <div className="absolute bottom-4 right-4 sm:right-6 bg-[#13072b]/95 border border-purple-500/60 rounded-xl p-2.5 sm:p-3 shadow-xl backdrop-blur-md hidden sm:block z-30">
+          {/* MAP LEGEND CARD */}
+          <div className="bg-[#13072b]/95 border border-purple-500/60 rounded-xl p-3 shadow-xl backdrop-blur-md flex flex-col justify-center">
             <div className="font-display text-[9px] text-yellow-400 font-black tracking-widest uppercase mb-1.5 text-center">
               --&gt;&gt; LEGEND &lt;&lt;--
             </div>
@@ -465,6 +465,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
                 <span>Undiscovered</span>
               </div>
             </div>
+          </div>
           </div>
 
         </div>

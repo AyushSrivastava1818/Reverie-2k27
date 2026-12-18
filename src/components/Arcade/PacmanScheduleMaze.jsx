@@ -19,7 +19,7 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
 
   // Full-frame multi-level Pac-Man circuit state
   const gameRef = useRef({
-    // Grand looping track through all 3 days
+    // Grand looping track through all 4 days
     // Lane 1: Top (y: 85), Lane 2: Mid (y: 235), Lane 3: Bot (y: 385)
     trackNodes: [
       // Day 1 Top Rail
@@ -58,11 +58,11 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
     particles: []
   });
 
-  // Populate all 18 events and pellets across all 3 days in the maze
+  // Populate all 18 events and pellets across all 4 days in the maze
   useEffect(() => {
     const canvasWidth = 1000;
     
-    // Group events into all 3 days
+    // Group events into all 4 days
     const day1Events = festivalSchedule.filter(e => e.day === 1);
     const day2Events = festivalSchedule.filter(e => e.day === 2);
     const day3Events = festivalSchedule.filter(e => e.day === 3);
@@ -173,7 +173,7 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
       }
       ctx.restore();
 
-      // 2. ALL 3 DAYS NEON CORRIDORS & VISIBLE MOVING TRACKS
+      // 2. ALL 4 DAYS NEON CORRIDORS & VISIBLE MOVING TRACKS
       ctx.save();
       ctx.shadowColor = '#2563eb';
       ctx.shadowBlur = 20;
@@ -281,7 +281,7 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
         ctx.restore();
       });
 
-      // ALL 3 DAYS HEADERS PROMINENTLY LABELED RIGHT IN THE MAZE
+      // ALL 4 DAYS HEADERS PROMINENTLY LABELED RIGHT IN THE MAZE
       ctx.font = 'bold 10px "Press Start 2P", monospace';
 
       // Day 1 Header Tag
@@ -627,7 +627,7 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
         </div>
       </div>
 
-      {/* 2. FULL-FRAME MAZE CANVAS (ALL 3 DAYS IN ONE FRAME) */}
+      {/* 2. FULL-FRAME MAZE CANVAS (ALL 4 DAYS IN ONE FRAME) */}
       <div className="relative flex-1 w-full bg-[#030107] min-h-[380px] sm:min-h-[440px] overflow-hidden flex items-center justify-center p-0.5">
         <canvas
           ref={canvasRef}
@@ -754,7 +754,7 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
         </button>
 
         <span className="hidden sm:inline font-['Press_Start_2P'] text-[8px] text-gray-400">
-          ALL 3 DAYS LIVE IN ONE CONTINUOUS PAC-MAN MAZE
+          ALL 4 DAYS LIVE IN ONE CONTINUOUS PAC-MAN MAZE
         </span>
 
         <button

@@ -121,9 +121,9 @@ export function KotaBotModal({
       icon: '⚡',
       label: 'SHOW WORLD MAP',
       badge: 'TELEPORT',
-      title: 'Warp Pipe Travel Network',
+      title: 'Stage Transit Network',
       content: `Don't want to walk across the whole terrain? Use the Interactive World Map to fast-travel instantly!\n\n• Yellow Pipe: Starting Kingdom\n• Green Pipe: Tech Kingdom\n• Pink Pipe: Culture Kingdom\n• Purple Pipe: Flagship Zone\n• White Pipe: Festival Plaza\n\nYou can also click the MAP button in the top navigation at any time!`,
-      actionLabel: 'OPEN WARP NETWORK',
+      actionLabel: 'OPEN STAGE MAP',
       actionIcon: Zap,
       onAction: () => {
         onClose();

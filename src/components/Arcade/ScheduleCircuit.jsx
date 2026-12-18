@@ -59,8 +59,7 @@ export function ScheduleCircuit({ onSelectEvent }) {
     <div className="flex flex-col h-full w-full bg-[#070415] text-white overflow-hidden select-none">
       
       {/* ------------------------------------------------------------- */}
-      {/* PROMINENT 3-DAY GRAND PRIX RACING SELECTOR                     */}
-      {/* ------------------------------------------------------------- */}
+      {/* PROMINENT 4-DAY CIRCUIT SELECTOR */}
       <div className="p-3 sm:px-6 sm:py-3.5 bg-[#110729] border-b-2 border-emerald-500/50 flex flex-wrap items-center justify-between gap-3 shrink-0">
         
         {/* Circuit Branding */}
@@ -74,7 +73,7 @@ export function ScheduleCircuit({ onSelectEvent }) {
                 GRAND PRIX CIRCUIT
               </h2>
               <span className="text-[10px] font-display font-black px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950 uppercase">
-                3 DAYS
+                4 DAYS
               </span>
             </div>
             <p className="font-body text-xs text-emerald-300/80 font-medium hidden sm:block">
@@ -86,9 +85,10 @@ export function ScheduleCircuit({ onSelectEvent }) {
         {/* Prominent Day Selector Tabs */}
         <div className="flex items-center gap-1.5 sm:gap-2">
           {[
-            { day: 1, label: 'DAY 1', date: 'FEB 26', lap: 'LAP 1' },
-            { day: 2, label: 'DAY 2', date: 'FEB 27', lap: 'LAP 2' },
-            { day: 3, label: 'DAY 3', date: 'FEB 28', lap: 'LAP 3' }
+            { day: 1, label: 'DAY 1', date: 'FEB 18', lap: 'STAGE 1' },
+            { day: 2, label: 'DAY 2', date: 'FEB 19', lap: 'STAGE 2' },
+            { day: 3, label: 'DAY 3', date: 'FEB 20', lap: 'STAGE 3' },
+            { day: 4, label: 'DAY 4', date: 'FEB 21', lap: 'STAGE 4' }
           ].map(d => {
             const isSelected = selectedDay === d.day;
             return (

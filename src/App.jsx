@@ -1,14 +1,20 @@
-import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import { StartScreen } from './components/StartScreen/StartScreen';
-import { GameCanvas } from './components/GameCanvas/GameCanvas';
 import { WebsiteHeader } from './components/Navigation/WebsiteHeader';
+import { Footer } from './components/Navigation/Footer';
 import { InGameHUD } from './components/GameHUD/InGameHUD';
 import { MobileControls } from './components/MobileControls/MobileControls';
 import { AchievementToast } from './components/Achievements/AchievementToast';
+import { ErrorBoundary } from './components/Common/ErrorBoundary';
+import { NotFoundView } from './components/Common/NotFoundView';
 import { eventBus } from './game/EventBus';
 import { soundEngine } from './game/systems/SoundEngine';
 import { achievementSystem } from './game/systems/AchievementSystem';
+import { parseRoute, navigateTo, updateDocumentMeta } from './utils/router';
 import confetti from 'canvas-confetti';
+
+const GameCanvas = lazy(() => import('./components/GameCanvas/GameCanvas').then(m => ({ default: m.GameCanvas })));
+const AboutFaqModal = lazy(() => import('./components/Modals/AboutFaqModal').then(m => ({ default: m.AboutFaqModal })));
 
 const EventModal = lazy(() => import('./components/EventModal/EventModal').then(m => ({ default: m.EventModal })));
 const StatsModal = lazy(() => import('./components/Modals/StatsModal').then(m => ({ default: m.StatsModal })));
@@ -47,7 +53,7 @@ export function App() {
   // Modals state — streamlined & consolidated
   const [activeEvent, setActiveEvent] = useState(null);
   const [statsModalState, setStatsModalState] = useState({ open: false, tab: 'stats' });
-  const [sponsorsModalState, setSponsorsModalState] = useState({ open: false, tab: 'galaxy' });
+  const [sponsorsModalState, setSponsorsModalState] = useState({ open: false, tab: 'directory' });
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [contactsOpen, setContactsOpen] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
@@ -61,15 +67,125 @@ export function App() {
   const [arcadeAdventureView, setArcadeAdventureView] = useState('world-map');
   const [kotaBotState, setKotaBotState] = useState({ open: false, zone: 'StartingKingdomScene', sceneName: 'Starting Kingdom' });
   const [warpTunnelData, setWarpTunnelData] = useState(null);
+  const [aboutFaqState, setAboutFaqState] = useState({ open: false, tab: 'about' });
+  const [notFoundPath, setNotFoundPath] = useState(null);
 
-  // Proximity flags for mobile action button
+  // Proximity flags for mobile action button & HUD E prompt
   const [isPipeNear, setIsPipeNear] = useState(false);
   const [isEventNear, setIsEventNear] = useState(false);
   const [isNpcNear, setIsNpcNear] = useState(false);
+  const [nearPrompt, setNearPrompt] = useState(null);
+
+  const closeAllModals = useCallback(() => {
+    setActiveEvent(null);
+    setStatsModalState(prev => ({ ...prev, open: false }));
+    setGalleryOpen(false);
+    setSponsorsModalState(prev => ({ ...prev, open: false }));
+    setContactsOpen(false);
+    setMapOpen(false);
+    setDirectoryOpen(false);
+    setSkinsOpen(false);
+    setLiveOpen(false);
+    setArcadeOpen(false);
+    setArcadeAdventureOpen(false);
+    setKotaBotState(prev => ({ ...prev, open: false }));
+    setAboutFaqState(prev => ({ ...prev, open: false }));
+    setNotFoundPath(null);
+  }, []);
+
+  const applyRoute = useCallback((pathname, { push = false } = {}) => {
+    const route = parseRoute(pathname);
+    if (push) navigateTo(pathname);
+    updateDocumentMeta(route);
+    closeAllModals();
+
+    switch (route.type) {
+      case 'play':
+        setGameStarted(true);
+        break;
+      case 'events':
+        setDirectoryCategory('all');
+        setDirectoryOpen(true);
+        break;
+      case 'event':
+        setActiveEvent(route.event);
+        break;
+      case 'schedule':
+        setLiveOpen(true);
+        break;
+      case 'sponsors':
+        achievementSystem.recordFestivalInfo();
+        setSponsorsModalState({ open: true, tab: 'directory' });
+        break;
+      case 'gallery':
+        achievementSystem.recordFestivalInfo();
+        setGalleryOpen(true);
+        break;
+      case 'about':
+      case 'faq':
+      case 'team':
+        setAboutFaqState({ open: true, tab: route.tab });
+        break;
+      case 'contact':
+        achievementSystem.recordFestivalInfo();
+        setContactsOpen(true);
+        break;
+      case 'arcade':
+        setArcadeAdventureStage(1);
+        setArcadeAdventureView('world-map');
+        setArcadeAdventureOpen(true);
+        break;
+      case 'map':
+        setMapOpen(true);
+        break;
+      case 'stats':
+        setStatsModalState({ open: true, tab: 'stats' });
+        break;
+      case 'skins':
+        setSkinsOpen(true);
+        break;
+      case 'not-found':
+        setNotFoundPath(route.path);
+        break;
+      case 'home':
+      default:
+        break;
+    }
+  }, [closeAllModals]);
+
+  useEffect(() => {
+    applyRoute(window.location.pathname, { push: false });
+    const onPopState = () => {
+      applyRoute(window.location.pathname, { push: false });
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [applyRoute]);
+
+  const handleCloseToHome = useCallback(() => {
+    closeAllModals();
+    if (gameStarted) {
+      navigateTo('/play');
+      updateDocumentMeta({ type: 'play' });
+    } else {
+      navigateTo('/');
+      updateDocumentMeta({ type: 'home' });
+    }
+  }, [closeAllModals, gameStarted]);
+
+  const handleSelectEventWithRoute = useCallback((ev) => {
+    if (!ev) return;
+    closeAllModals();
+    setActiveEvent(ev);
+    navigateTo(`/events/${ev.id}`);
+    updateDocumentMeta({ type: 'event', event: ev });
+  }, [closeAllModals]);
 
   const handleOpenDirectory = (cat = 'all') => {
     setDirectoryCategory(cat || 'all');
     setDirectoryOpen(true);
+    navigateTo('/events');
+    updateDocumentMeta({ type: 'events' });
   };
 
   const handleOpenArcadeAdventure = (stage = 1, view = 'world-map') => {
@@ -77,6 +193,8 @@ export function App() {
     setArcadeAdventureStage(stage || 1);
     setArcadeAdventureView(view || 'world-map');
     setArcadeAdventureOpen(true);
+    navigateTo('/arcade');
+    updateDocumentMeta({ type: 'arcade' });
   };
 
   useEffect(() => {
@@ -134,7 +252,7 @@ export function App() {
         setGalleryOpen(true);
       } else if (eventData.customModal === 'sponsors') {
         achievementSystem.recordFestivalInfo();
-        setSponsorsModalState({ open: true, tab: 'galaxy' });
+        setSponsorsModalState({ open: true, tab: 'directory' });
       } else if (eventData.customModal === 'contacts') {
         achievementSystem.recordFestivalInfo();
         setContactsOpen(true);
@@ -145,7 +263,7 @@ export function App() {
       } else if (eventData.customModal === 'leaderboard') {
         setStatsModalState({ open: true, tab: 'leaderboard' });
       } else if (eventData.customModal === 'rewards') {
-        setSponsorsModalState({ open: true, tab: 'rewards' });
+        setSponsorsModalState({ open: true, tab: 'directory' });
       } else {
         setActiveEvent(eventData);
       }
@@ -173,14 +291,17 @@ export function App() {
     // 6. Proximity detection listeners
     const unbindPipeNear = eventBus.on('pipe-near', (data) => {
       setIsPipeNear(data.near);
+      setNearPrompt(data.near ? { type: 'pipe', label: data.destination || 'Enter Stage' } : null);
     });
 
     const unbindPortalNear = eventBus.on('event-portal-near', (data) => {
       setIsEventNear(data.near);
+      setNearPrompt(data.near ? { type: 'event', label: data.event?.title || 'Open Details' } : null);
     });
 
     const unbindNpcNear = eventBus.on('npc-near', (data) => {
       setIsNpcNear(data.near);
+      setNearPrompt(data.near ? { type: 'npc', label: 'Talk to Kota Bot' } : null);
     });
 
     const unbindCoinBalance = eventBus.on('coin-balance-updated', (newBal) => {
@@ -228,35 +349,31 @@ export function App() {
   }, []);
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#06030e] flex flex-col select-none">
+    <div className={`relative w-full ${gameStarted ? 'h-screen overflow-hidden' : 'min-h-screen overflow-x-hidden'} bg-[#06030e] flex flex-col select-none`}>
       {/* Real-Time Achievement Unlock Toasts */}
       <AchievementToast />
 
-      {/* LAYER 1: Dedicated Website Header (Exactly the 9 specified destinations) */}
+      {/* LAYER 1: Unified Website Header */}
       <WebsiteHeader
-        onOpenMap={() => setMapOpen(true)}
+        onGoHome={handleCloseToHome}
         onOpenDirectory={() => handleOpenDirectory('all')}
-        onOpenLive={() => setLiveOpen(true)}
+        onOpenLive={() => applyRoute('/schedule', { push: true })}
+        onOpenGallery={() => applyRoute('/gallery', { push: true })}
+        onOpenSponsors={() => applyRoute('/sponsors', { push: true })}
+        onOpenAboutFaq={() => applyRoute('/about', { push: true })}
+        onOpenTeam={() => applyRoute('/team', { push: true })}
+        onOpenContacts={() => applyRoute('/contact', { push: true })}
+        onOpenMap={() => applyRoute('/map', { push: true })}
         onOpenArcade={() => handleOpenArcadeAdventure(1)}
-        onOpenSkins={() => setSkinsOpen(true)}
-        onOpenStats={() => setStatsModalState({ open: true, tab: 'stats' })}
-        onOpenGallery={() => {
-          achievementSystem.recordFestivalInfo();
-          setGalleryOpen(true);
-        }}
-        onOpenSponsors={() => {
-          achievementSystem.recordFestivalInfo();
-          setSponsorsModalState({ open: true, tab: 'galaxy' });
-        }}
-        onOpenContacts={() => {
-          achievementSystem.recordFestivalInfo();
-          setContactsOpen(true);
-        }}
       />
 
-      {/* LAYER 2: Main Viewport (Contains GameCanvas and StartScreen Overlay) */}
-      <div className="relative flex-1 w-full overflow-hidden bg-[#0a0614]">
-        <GameCanvas />
+      {/* LAYER 2: Main Viewport (StartScreen + Footer when browsing; GameCanvas only when playing) */}
+      <div className={`relative flex-1 w-full ${gameStarted ? 'overflow-hidden' : 'flex flex-col'} bg-[#0a0614]`}>
+        {gameStarted && (
+          <Suspense fallback={<div className="w-full h-full flex items-center justify-center text-purple-200 font-display text-sm">Loading Pixelverse World...</div>}>
+            <GameCanvas />
+          </Suspense>
+        )}
 
         {/* LAYER 3: In-Game Floating HUD & Touch Controls (When playing) */}
         {gameStarted && (
@@ -264,13 +381,14 @@ export function App() {
             <InGameHUD 
               currentZone={currentZone} 
               coinCount={coinCount} 
+              nearPrompt={nearPrompt}
               onOpenQuests={() => setStatsModalState({ open: true, tab: 'quests' })}
             />
 
             {/* Touch Controls (Mobile Only) */}
             <MobileControls 
               onOpenDirectory={() => handleOpenDirectory('all')}
-              onOpenMap={() => setMapOpen(true)}
+              onOpenMap={() => applyRoute('/map', { push: true })}
               isPipeNear={isPipeNear}
               isEventNear={isEventNear}
               isNpcNear={isNpcNear}
@@ -278,35 +396,62 @@ export function App() {
           </>
         )}
 
-        {/* Start Screen sits on top of canvas until PRESS START or a kingdom is clicked */}
+        {/* Start Screen & Persistent Footer (when browsing without game) */}
         {!gameStarted && (
-          <StartScreen 
-            onStart={() => setGameStarted(true)} 
-            onSelectKingdom={(sceneKey) => {
-              setGameStarted(true);
-              eventBus.emit('switch-zone', sceneKey);
-            }}
-            onOpenDirectory={() => handleOpenDirectory('all')}
-            onOpenMap={() => setMapOpen(true)}
-            onOpenSkins={() => setSkinsOpen(true)}
-            onOpenBot={() => setKotaBotState({ open: true, zone: currentZoneKey, sceneName: currentZone })}
-            onOpenStats={() => setStatsModalState({ open: true, tab: 'stats' })}
-            onOpenLive={() => setLiveOpen(true)}
-            onOpenArcade={() => handleOpenArcadeAdventure(1)}
-          />
+          <>
+            <StartScreen 
+              onStart={() => {
+                setGameStarted(true);
+                navigateTo('/play');
+              }} 
+              onSelectKingdom={(sceneKey) => {
+                setGameStarted(true);
+                navigateTo('/play');
+                eventBus.emit('switch-zone', sceneKey);
+              }}
+              onOpenDirectory={() => handleOpenDirectory('all')}
+              onOpenMap={() => applyRoute('/map', { push: true })}
+              onOpenSkins={() => applyRoute('/skins', { push: true })}
+              onOpenBot={() => setKotaBotState({ open: true, zone: currentZoneKey, sceneName: currentZone })}
+              onOpenStats={() => applyRoute('/stats', { push: true })}
+              onOpenLive={() => applyRoute('/schedule', { push: true })}
+              onOpenArcade={() => handleOpenArcadeAdventure(1)}
+            />
+            <Footer onNavigate={(path) => applyRoute(path, { push: true })} />
+          </>
         )}
       </div>
 
       {/* =================================================================== */}
       {/* MODAL OVERLAYS (Streamlined & Lazy-Loaded)                          */}
       {/* =================================================================== */}
+      <ErrorBoundary
+        isModal
+        label="Modal View"
+        onReturnHome={() => {
+          setActiveEvent(null);
+          setStatsModalState(prev => ({ ...prev, open: false }));
+          setGalleryOpen(false);
+          setSponsorsModalState(prev => ({ ...prev, open: false }));
+          setContactsOpen(false);
+          setMapOpen(false);
+          setDirectoryOpen(false);
+          setSkinsOpen(false);
+          setLiveOpen(false);
+          setArcadeOpen(false);
+          setArcadeAdventureOpen(false);
+          setKotaBotState(prev => ({ ...prev, open: false }));
+          setWarpTunnelData(null);
+        }}
+      >
       <Suspense fallback={null}>
 
       {/* 1. Event Dossier Modal */}
       {activeEvent && (
         <EventModal
           event={activeEvent}
-          onClose={() => setActiveEvent(null)}
+          isInGame={gameStarted}
+          onClose={handleCloseToHome}
         />
       )}
 
@@ -314,14 +459,14 @@ export function App() {
       {statsModalState.open && (
         <StatsModal
           initialTab={statsModalState.tab}
-          onClose={() => setStatsModalState(prev => ({ ...prev, open: false }))}
+          onClose={handleCloseToHome}
         />
       )}
 
       {/* 3. Past Glimpses Historical Festival Photo Gallery */}
       {galleryOpen && (
         <GalleryModal
-          onClose={() => setGalleryOpen(false)}
+          onClose={handleCloseToHome}
         />
       )}
 
@@ -329,23 +474,23 @@ export function App() {
       {sponsorsModalState.open && (
         <SponsorsModal
           initialTab={sponsorsModalState.tab}
-          onClose={() => setSponsorsModalState(prev => ({ ...prev, open: false }))}
+          onClose={handleCloseToHome}
         />
       )}
 
       {/* 5. Festival Secretariat & Core Committee Contacts */}
       {contactsOpen && (
         <ContactsModal
-          onClose={() => setContactsOpen(false)}
+          onClose={handleCloseToHome}
         />
       )}
 
-      {/* 6. Hero Avatar Wardrobe (Skins connected to coin economy) */}
+      {/* 6. Hero Avatar Wardrobe */}
       {skinsOpen && (
         <SkinsModal
           currentSkin={currentSkin}
           onSelectSkin={(skinId) => setCurrentSkin(skinId)}
-          onClose={() => setSkinsOpen(false)}
+          onClose={handleCloseToHome}
         />
       )}
 
@@ -353,27 +498,18 @@ export function App() {
       {mapOpen && (
         <FastTravelModal 
           currentZoneKey={currentZoneKey}
-          onClose={() => setMapOpen(false)} 
-          onOpenDirectory={() => {
-            setMapOpen(false);
-            setDirectoryOpen(true);
-          }}
-          onSelectEvent={(ev) => {
-            setMapOpen(false);
-            setActiveEvent(ev);
-          }}
+          onClose={handleCloseToHome} 
+          onOpenDirectory={() => handleOpenDirectory('all')}
+          onSelectEvent={handleSelectEventWithRoute}
         />
       )}
 
-      {/* 8. Comprehensive Event Directory (Arena + Grid) */}
+      {/* 8. Comprehensive Event Directory (Grid + Arena) */}
       {directoryOpen && (
         <EventDirectoryModal
           initialCategory={directoryCategory}
-          onSelectEvent={(ev) => {
-            setDirectoryOpen(false);
-            setActiveEvent(ev);
-          }}
-          onClose={() => setDirectoryOpen(false)}
+          onSelectEvent={handleSelectEventWithRoute}
+          onClose={handleCloseToHome}
         />
       )}
 
@@ -386,10 +522,7 @@ export function App() {
             setKotaBotState(prev => ({ ...prev, open: false }));
             handleOpenDirectory(cat || 'all');
           }}
-          onOpenMap={() => {
-            setKotaBotState(prev => ({ ...prev, open: false }));
-            setMapOpen(true);
-          }}
+          onOpenMap={() => applyRoute('/map', { push: true })}
           onOpenAchievements={() => {
             setKotaBotState(prev => ({ ...prev, open: false }));
             setStatsModalState({ open: true, tab: 'quests' });
@@ -397,29 +530,20 @@ export function App() {
         />
       )}
 
-      {/* 10. REVERIE LIVE Schedule (Circuit Grand Prix & Timeline) */}
+      {/* 10. REVERIE LIVE Schedule (Timeline & Circuit) */}
       {liveOpen && (
         <ReverieLiveModal
-          onClose={() => setLiveOpen(false)}
-          onSelectEvent={(ev) => {
-            setLiveOpen(false);
-            setActiveEvent(ev);
-          }}
+          onClose={handleCloseToHome}
+          onSelectEvent={handleSelectEventWithRoute}
         />
       )}
 
-      {/* 11. Retro Mini-Game Arcade Hub (All 5 Games) */}
+      {/* 11. Retro Mini-Game Arcade Hub */}
       {arcadeOpen && (
         <MiniGameArcade
-          onClose={() => setArcadeOpen(false)}
-          onOpenRewards={() => {
-            setArcadeOpen(false);
-            setSponsorsModalState({ open: true, tab: 'rewards' });
-          }}
-          onSkipToSponsors={() => {
-            setArcadeOpen(false);
-            setSponsorsModalState({ open: true, tab: 'sponsors' });
-          }}
+          onClose={handleCloseToHome}
+          onOpenRewards={() => applyRoute('/sponsors', { push: true })}
+          onSkipToSponsors={() => applyRoute('/sponsors', { push: true })}
         />
       )}
 
@@ -428,23 +552,32 @@ export function App() {
         <ArcadeAdventureModal
           initialStage={arcadeAdventureStage}
           initialView={arcadeAdventureView}
-          onClose={() => setArcadeAdventureOpen(false)}
-          onSelectEvent={(ev) => {
-            setArcadeAdventureOpen(false);
-            setActiveEvent(ev);
-          }}
-          onOpenFullDirectory={() => {
-            setArcadeAdventureOpen(false);
-            handleOpenDirectory('all');
-          }}
-          onOpenRewards={() => {
-            setArcadeAdventureOpen(false);
-            setSponsorsModalState({ open: true, tab: 'rewards' });
-          }}
+          onClose={handleCloseToHome}
+          onSelectEvent={handleSelectEventWithRoute}
+          onOpenFullDirectory={() => handleOpenDirectory('all')}
+          onOpenRewards={() => applyRoute('/sponsors', { push: true })}
         />
       )}
 
-      {/* 13. Retro Hyperspace Warp Tunnel Transition */}
+      {/* 13. About / FAQ / Team Modal */}
+      {aboutFaqState.open && (
+        <AboutFaqModal
+          initialTab={aboutFaqState.tab}
+          onNavigate={(p) => navigateTo(p)}
+          onClose={handleCloseToHome}
+        />
+      )}
+
+      {/* 14. Themed 404 View */}
+      {notFoundPath && (
+        <NotFoundView
+          path={notFoundPath}
+          onGoHome={handleCloseToHome}
+          onExploreEvents={() => handleOpenDirectory('all')}
+        />
+      )}
+
+      {/* 15. Retro Hyperspace Warp Tunnel Transition */}
       {warpTunnelData && (
         <WarpTunnelOverlay
           data={warpTunnelData}
@@ -452,6 +585,7 @@ export function App() {
         />
       )}
       </Suspense>
+      </ErrorBoundary>
     </div>
   );
 }

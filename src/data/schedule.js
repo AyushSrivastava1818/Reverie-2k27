@@ -43,10 +43,10 @@ export const festivalSchedule = [
     day: 1,
     time: '09:30 AM - 10:30 AM',
     title: 'Grand Festival Inauguration',
+    registrable: false,
     category: 'flagship',
     venue: 'Main Auditorium, IIIT Kota',
-    desc: 'Ceremonial lamp lighting, director address, and unveiling of REVERIE 2K27 Pixelverse.',
-    registrationLink: 'https://unstop.com'
+    desc: 'Ceremonial lamp lighting, director address, and unveiling of REVERIE 2K27 Pixelverse.'
   },
   {
     id: 'd1-2',
@@ -56,8 +56,7 @@ export const festivalSchedule = [
     eventId: 'dsa-sprint',
     category: 'technical',
     venue: 'Online & Lab Arena',
-    desc: 'Fast-paced algorithmic programming sprint testing speed and optimization under pressure.',
-    registrationLink: 'https://unstop.com/competitions/dsa-sprint-iiitk'
+    desc: 'Fast-paced algorithmic programming sprint testing speed and optimization under pressure.'
   },
   {
     id: 'd1-3',
@@ -67,8 +66,7 @@ export const festivalSchedule = [
     eventId: 'botanical-bid',
     category: 'cultural',
     venue: 'Room 102 & Academic Hub',
-    desc: 'Strategic resource bidding and auction showdown based on economic risk analysis.',
-    registrationLink: 'https://unstop.com/competitions/botanical-bid-iiitk'
+    desc: 'Strategic resource bidding and auction showdown based on economic risk analysis.'
   },
   {
     id: 'd1-4',
@@ -78,8 +76,7 @@ export const festivalSchedule = [
     eventId: 'among-us',
     category: 'cultural',
     venue: 'Open Lawn & Campus Arena',
-    desc: 'Real-world social deduction game. Complete mini-tasks, spot sabotages and eject impostors.',
-    registrationLink: 'https://unstop.com/competitions/among-us-iiitk'
+    desc: 'Real-world social deduction game. Complete mini-tasks, spot sabotages and eject impostors.'
   },
   {
     id: 'd1-5',
@@ -89,8 +86,7 @@ export const festivalSchedule = [
     eventId: 'band-night',
     category: 'cultural',
     venue: 'Central Amphitheater',
-    desc: 'College bands from across Rajasthan perform high-octane rock, fusion, and indie sets.',
-    registrationLink: 'https://unstop.com/competitions/band-night-iiitk'
+    desc: 'College bands from across Rajasthan perform high-octane rock, fusion, and indie sets.'
   },
 
   // DAY 2
@@ -102,8 +98,7 @@ export const festivalSchedule = [
     eventId: 'hackthechain',
     category: 'flagship',
     venue: 'Campus Lab Hub (24 Hours)',
-    desc: 'Build Web3, AI, and developer tools in a grueling 24-hour non-stop sprint.',
-    registrationLink: 'https://unstop.com/hackathons/hackthechain-iiitk'
+    desc: 'Build Web3, AI, and developer tools in a grueling 24-hour non-stop sprint.'
   },
   {
     id: 'd2-2',
@@ -113,8 +108,7 @@ export const festivalSchedule = [
     eventId: 'byte-break',
     category: 'technical',
     venue: 'IoT & Hardware Laboratory',
-    desc: 'Debug your way out of a locked high-security computer lab solving hardware riddles.',
-    registrationLink: 'https://unstop.com/competitions/byte-break-iiitk'
+    desc: 'Debug your way out of a locked high-security computer lab solving hardware riddles.'
   },
   {
     id: 'd2-3',
@@ -124,8 +118,7 @@ export const festivalSchedule = [
     eventId: 'robo-soccer',
     category: 'technical',
     venue: 'Robotics Stadium',
-    desc: 'Custom-built wireless bot showdown scoring goals on a specialized turf pitch.',
-    registrationLink: 'https://unstop.com/competitions/robo-soccer-iiitk'
+    desc: 'Custom-built wireless bot showdown scoring goals on a specialized turf pitch.'
   },
   {
     id: 'd2-4',
@@ -135,8 +128,7 @@ export const festivalSchedule = [
     eventId: 'summit-league',
     category: 'technical',
     venue: 'Esports Gaming Arena',
-    desc: 'Competitive gaming brackets across BGMI, Valorant, and EA FC.',
-    registrationLink: 'https://unstop.com/competitions/summit-league-iiitk'
+    desc: 'Competitive gaming brackets across BGMI, Valorant, and EA FC.'
   },
   {
     id: 'd2-5',
@@ -146,8 +138,7 @@ export const festivalSchedule = [
     eventId: 'fashion-show',
     category: 'cultural',
     venue: 'Central Amphitheater Stage',
-    desc: 'Thematic designer runway presentation celebrating futuristic and cultural costumes.',
-    registrationLink: 'https://unstop.com/competitions/fashion-show-iiitk'
+    desc: 'Thematic designer runway presentation celebrating futuristic and cultural costumes.'
   },
   {
     id: 'd2-6',
@@ -157,8 +148,7 @@ export const festivalSchedule = [
     eventId: 'concert-night',
     category: 'cultural',
     venue: 'Open Amphitheater',
-    desc: 'Headline live vocal and acoustic concert under festival strobe spotlights.',
-    registrationLink: 'https://unstop.com/competitions/concert-night-iiitk'
+    desc: 'Headline live vocal and acoustic concert under festival strobe spotlights.'
   },
 
   // DAY 3
@@ -170,8 +160,7 @@ export const festivalSchedule = [
     eventId: 'endeavour',
     category: 'technical',
     venue: 'Computer Center A & B',
-    desc: 'Algorithm design and dynamic programming challenge with complex constraints.',
-    registrationLink: 'https://unstop.com/competitions/endeavour-iiitk'
+    desc: 'Algorithm design and dynamic programming challenge with complex constraints.'
   },
   {
     id: 'd3-2',
@@ -181,8 +170,7 @@ export const festivalSchedule = [
     eventId: 'designx',
     category: 'technical',
     venue: 'Design & Graphics Lab',
-    desc: 'Product design sprint crafting interactive Figma prototypes and brand aesthetics.',
-    registrationLink: 'https://unstop.com/competitions/designx-iiitk'
+    desc: 'Product design sprint crafting interactive Figma prototypes and brand aesthetics.'
   },
   {
     id: 'd3-3',
@@ -192,8 +180,7 @@ export const festivalSchedule = [
     eventId: 'tradex',
     category: 'technical',
     venue: 'Auditorium Hall B',
-    desc: 'Simulated stock market portfolio builder with real-time news shocks and crypto volatility.',
-    registrationLink: 'https://unstop.com/competitions/tradex-iiitk'
+    desc: 'Simulated stock market portfolio builder with real-time news shocks and crypto volatility.'
   },
   {
     id: 'd3-4',
@@ -203,8 +190,7 @@ export const festivalSchedule = [
     eventId: 'squid-game',
     category: 'cultural',
     venue: 'Sports Ground',
-    desc: 'High-tension physical and mental obstacle course with sudden elimination rules.',
-    registrationLink: 'https://unstop.com/competitions/squid-game-iiitk'
+    desc: 'High-tension physical and mental obstacle course with sudden elimination rules.'
   },
   {
     id: 'd3-5',
@@ -214,8 +200,7 @@ export const festivalSchedule = [
     eventId: 'faculty-fumble',
     category: 'flagship',
     venue: 'Central Plaza',
-    desc: 'Student vs Professor fun games, arcade claw machines, and festival stalls.',
-    registrationLink: 'https://unstop.com'
+    desc: 'Student vs Professor fun games, arcade claw machines, and festival stalls.'
   },
   {
     id: 'd3-6',
@@ -225,8 +210,7 @@ export const festivalSchedule = [
     eventId: 'dance-battle',
     category: 'cultural',
     venue: 'Stage Arena',
-    desc: 'High-voltage freestyle dance competition across hip-hop, contemporary and popping.',
-    registrationLink: 'https://unstop.com/competitions/dance-battle-iiitk'
+    desc: 'High-voltage freestyle dance competition across hip-hop, contemporary and popping.'
   },
   {
     id: 'd3-7',
@@ -236,8 +220,18 @@ export const festivalSchedule = [
     eventId: 'pronite',
     category: 'flagship',
     venue: 'Mega Concert Arena (Main Grounds)',
-    desc: 'The grand festival closing celebration featuring celebrity DJ artist and laser show.',
-    registrationLink: 'https://unstop.com/events/pronite-reverie-iiitk'
+    desc: 'The grand festival closing celebration featuring celebrity DJ artist and laser show.'
+  }
+,
+  // DAY 4 (Feb 21, 2027) — Day-wise event assignment pending confirmation
+  {
+    id: 'd4-1',
+    day: 4,
+    time: 'TBA',
+    title: 'Day 4 Schedule (Pending Confirmation)',
+    category: 'flagship',
+    venue: 'IIIT Kota Campus',
+    desc: 'Feb 21, 2027 (Sunday) event lineup and closing ceremony timings will be updated once finalized.',
+    registrable: false
   }
 ];
-

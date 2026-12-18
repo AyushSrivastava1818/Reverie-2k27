@@ -50,7 +50,7 @@ export function EventArena({ onSelectEvent, initialCategory = 'all' }) {
         };
       case 'cultural':
         return {
-          title: 'SONIC VALKYRIE',
+          title: 'PIXEL VALKYRIE',
           tag: 'RHYTHM MASTER',
           textColor: 'text-pink-300',
           borderColor: 'border-pink-400',
