@@ -5,6 +5,7 @@ import { PacmanScheduleMaze } from './PacmanScheduleMaze';
 import { RpgFaqSanctuary } from './RpgFaqSanctuary';
 import { VictoryStageClear } from './VictoryStageClear';
 import { soundEngine } from '../../game/systems/SoundEngine';
+import { eventBus } from '../../game/EventBus';
 import { Sparkles, Coins } from 'lucide-react';
 
 export function ArcadeAdventureModal({
@@ -23,8 +24,11 @@ export function ArcadeAdventureModal({
   const [soundMuted, setSoundMuted] = useState(soundEngine.muted);
 
   React.useEffect(() => {
-    if (initialView) setCurrentView(initialView);
-  }, [initialView]);
+    eventBus.emit('game-paused', true);
+    return () => {
+      eventBus.emit('game-paused', false);
+    };
+  }, []);
 
   React.useEffect(() => {
     if (initialStage) setSelectedMapStage(initialStage);
