@@ -28,35 +28,41 @@ export class NPC extends Phaser.GameObjects.Container {
     this.add([this.tagBg, this.tagText]);
 
     // Floating Interaction Prompt Badge [E] TALK - Elevated well above sprite
-    this.promptContainer = scene.add.container(0, -78);
-    this.promptBg = scene.add.rectangle(0, 0, 106, 18, 0xec4899, 0.95);
-    this.promptBg.setStrokeStyle(1.5, 0xffffff);
-    this.promptText = scene.add.text(0, 0, '⚡ [E] TALK', {
-      fontFamily: '"Press Start 2P", monospace',
-      fontSize: '7px',
+    this.promptContainer = scene.add.container(0, -74);
+    this.promptBg = scene.add.rectangle(0, 0, 148, 28, 0xec4899, 0.98);
+    this.promptBg.setStrokeStyle(2, 0xffffff);
+    this.promptText = scene.add.text(0, 0, 'PRESS [E] TO TALK', {
+      fontFamily: 'Oxanium, system-ui, sans-serif',
+      fontSize: '11px',
+      fontStyle: 'bold',
       color: '#ffffff'
     }).setOrigin(0.5);
     this.promptContainer.add([this.promptBg, this.promptText]);
     this.promptContainer.setAlpha(0);
     this.add(this.promptContainer);
 
-    // Speech bubble container - Elevated to y: -118 so it NEVER obstructs player or Mario's face!
-    this.bubbleContainer = scene.add.container(0, -118);
-    this.bubbleBg = scene.add.rectangle(0, 0, 156, 44, 0x0f172a, 0.96);
-    this.bubbleBg.setStrokeStyle(1.5, 0x38bdf8);
-    
-    // Sleek speech bubble pointer tail pointing down to NPC
-    const pointerTail = scene.add.triangle(0, 24, -6, 0, 6, 0, 0, 7, 0x0f172a);
-    pointerTail.setStrokeStyle(1.5, 0x38bdf8);
-
+    // Speech bubble container - auto-sized to fit dialogue cleanly above prompt
     this.bubbleText = scene.add.text(0, 0, this.dialogue, {
       fontFamily: 'system-ui, sans-serif',
-      fontSize: '10.5px',
+      fontSize: '11.5px',
       fontWeight: '600',
       color: '#f8fafc',
-      wordWrap: { width: 144 },
-      align: 'center'
+      wordWrap: { width: 196 },
+      align: 'center',
+      lineSpacing: 3
     }).setOrigin(0.5);
+
+    const boxW = 218;
+    const boxH = Math.max(48, Math.ceil(this.bubbleText.height) + 20);
+
+    this.bubbleContainer = scene.add.container(0, -104 - boxH / 2);
+    this.bubbleBg = scene.add.rectangle(0, 0, boxW, boxH, 0x0f172a, 0.97);
+    this.bubbleBg.setStrokeStyle(1.5, 0x38bdf8);
+
+    // Sleek speech bubble pointer tail pointing down to NPC
+    const pointerTail = scene.add.triangle(0, boxH / 2 + 4, -6, 0, 6, 0, 0, 7, 0x0f172a);
+    pointerTail.setStrokeStyle(1.5, 0x38bdf8);
+
     this.bubbleContainer.add([this.bubbleBg, pointerTail, this.bubbleText]);
     this.bubbleContainer.setAlpha(0);
     this.add(this.bubbleContainer);
@@ -83,6 +89,7 @@ export class NPC extends Phaser.GameObjects.Container {
     });
 
     scene.add.existing(this);
+    this.setDepth(20);
     scene.physics.world.enable(this);
     this.body.setSize(36, 36);
     this.body.setOffset(-18, -36);

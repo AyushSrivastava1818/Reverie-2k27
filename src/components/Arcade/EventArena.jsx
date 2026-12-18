@@ -1,21 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { 
-  Swords, Shield, Trophy, MapPin, Users, Calendar, Clock, 
-  ExternalLink, Sparkles, ChevronRight, Zap, Flame, Award, X, CheckCircle2 
+  Swords, Trophy, MapPin, Users, 
+  ExternalLink, ChevronRight, Flame, X, CheckCircle2 
 } from 'lucide-react';
 import { eventsData } from '../../data/events';
 import { soundEngine } from '../../game/systems/SoundEngine';
 
-export function EventArena({ onSelectEvent }) {
-  const [selectedEvent, setSelectedEvent] = useState(eventsData[0]);
+export function EventArena({ onSelectEvent, initialCategory = 'all' }) {
+  const [filter, setFilter] = useState(initialCategory || 'all');
+  const [selectedEvent, setSelectedEvent] = useState(() => {
+    const cat = initialCategory || 'all';
+    return (cat === 'all' ? eventsData[0] : eventsData.find(ev => ev.category === cat)) || eventsData[0];
+  });
   const [vsActive, setVsActive] = useState(false);
   const [activeFighter, setActiveFighter] = useState(null);
-  const [filter, setFilter] = useState('all');
+  const vsTimerRef = useRef(null);
 
-  const filteredEvents = eventsData.filter(ev => {
-    if (filter === 'all') return true;
-    return ev.category === filter;
-  });
+  useEffect(() => {
+    return () => {
+      if (vsTimerRef.current) clearTimeout(vsTimerRef.current);
+    };
+  }, []);
+
+  const categoryCounts = useMemo(() => {
+    const counts = { all: eventsData.length, flagship: 0, technical: 0, cultural: 0 };
+    for (const ev of eventsData) {
+      if (ev.category && counts[ev.category] !== undefined) {
+        counts[ev.category] += 1;
+      }
+    }
+    return counts;
+  }, []);
+
+  const filteredEvents = useMemo(() => {
+    if (filter === 'all') return eventsData;
+    return eventsData.filter(ev => ev.category === filter);
+  }, [filter]);
 
   const getFighterArchetype = (event) => {
     switch (event.category) {
@@ -30,7 +50,7 @@ export function EventArena({ onSelectEvent }) {
         };
       case 'cultural':
         return {
-          title: 'SONIC VALKYRIE',
+          title: 'PIXEL VALKYRIE',
           tag: 'RHYTHM MASTER',
           textColor: 'text-pink-300',
           borderColor: 'border-pink-400',
@@ -59,7 +79,8 @@ export function EventArena({ onSelectEvent }) {
     soundEngine.playHit();
     setActiveFighter(event);
     setVsActive(true);
-    setTimeout(() => {
+    if (vsTimerRef.current) clearTimeout(vsTimerRef.current);
+    vsTimerRef.current = setTimeout(() => {
       soundEngine.playFanfare();
     }, 300);
   };
@@ -97,10 +118,10 @@ export function EventArena({ onSelectEvent }) {
         {/* Category Filter Tabs */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
           {[
-            { id: 'all', label: 'ALL (18)' },
-            { id: 'flagship', label: 'FLAGSHIP (4)' },
-            { id: 'technical', label: 'TECHNICAL (7)' },
-            { id: 'cultural', label: 'CULTURAL (7)' }
+            { id: 'all', label: `ALL (${categoryCounts.all})` },
+            { id: 'flagship', label: `FLAGSHIP (${categoryCounts.flagship})` },
+            { id: 'technical', label: `TECHNICAL (${categoryCounts.technical})` },
+            { id: 'cultural', label: `CULTURAL (${categoryCounts.cultural})` }
           ].map(f => (
             <button
               key={f.id}
@@ -223,7 +244,7 @@ export function EventArena({ onSelectEvent }) {
                   alt={selectedEvent.title} 
                   className="w-full h-full object-cover" 
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080417] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t` from-[#080417] via-transparent to-transparent" />
                 
                 <div className="absolute bottom-3 left-3 right-3">
                   <h3 className="font-display text-xl sm:text-2xl font-black text-white drop-shadow-md">
@@ -283,7 +304,7 @@ export function EventArena({ onSelectEvent }) {
                   href={selectedEvent.registrationLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-pink-600 via-rose-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-display text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-pink-600/30 transition-all cursor-pointer text-center"
+                  className="w-full py-3 rounded-xl bg-linear-to-r from-pink-600 via-rose-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-display text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-pink-600/30 transition-all cursor-pointer text-center"
                 >
                   <ExternalLink size={16} />
                   <span>REGISTER ON UNSTOP / PORTAL</span>
@@ -329,7 +350,7 @@ export function EventArena({ onSelectEvent }) {
             </button>
 
             {/* Match Banner */}
-            <div className="px-5 py-1.5 rounded-full bg-gradient-to-r from-red-600 via-amber-500 to-red-600 text-slate-950 font-display font-black text-xs sm:text-sm tracking-widest uppercase shadow-xl mb-5">
+            <div className="px-5 py-1.5 rounded-full bg-linear-to-r from-red-600 via-amber-500 to-red-600 text-slate-950 font-display font-black text-xs sm:text-sm tracking-widest uppercase shadow-xl mb-5">
               ⚡ FESTIVAL SHOWDOWN MATCHUP ⚡
             </div>
 

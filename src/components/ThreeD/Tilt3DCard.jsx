@@ -81,7 +81,7 @@ export function Tilt3DCard({
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
       try {
         DeviceOrientationEvent.requestPermission().catch(() => {});
-      } catch (err) {}
+      } catch {}
     }
     isTouchingRef.current = true;
     handleTouchMove(e);

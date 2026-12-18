@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Play, Compass, Castle, Cpu, Music, Trophy, Landmark, Gamepad2 } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Play, Compass, Castle, Cpu, Music, Landmark, Gamepad2 } from 'lucide-react';
 import { soundEngine } from '../../game/systems/SoundEngine';
-import { ThreeDBackground } from '../ThreeD/ThreeDBackground';
 import confetti from 'canvas-confetti';
 
 /**
@@ -25,7 +24,6 @@ export function StartScreen({
   onOpenLive,
   onOpenArcade
 }) {
-  const [muted, setMuted] = useState(soundEngine.muted);
   const containerRef = useRef(null);
 
   // Mathematical aspect-locked stage sizing (native 1952x1120 artwork ratio = 1.742857)
@@ -77,6 +75,26 @@ export function StartScreen({
     };
   }, []);
 
+  const handlePressStart = useCallback(() => {
+    if (soundEngine.muted && !soundEngine.userMuted) {
+      soundEngine.setMuted(false);
+    }
+    soundEngine.playFanfare();
+
+    if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      try {
+        confetti({
+          particleCount: 90,
+          spread: 95,
+          origin: { y: 0.65 },
+          colors: ['#ffffff', '#ec4899', '#8b5cf6', '#fbbf24', '#06b6d4']
+        });
+      } catch {}
+    }
+
+    onStart();
+  }, [onStart]);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.key === 'Enter' || e.key === ' ') && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
@@ -86,26 +104,7 @@ export function StartScreen({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [muted]);
-
-  const handlePressStart = () => {
-    if (muted) {
-      setMuted(false);
-      soundEngine.setMuted(false);
-    }
-    soundEngine.playFanfare();
-
-    try {
-      confetti({
-        particleCount: 90,
-        spread: 95,
-        origin: { y: 0.65 },
-        colors: ['#ffffff', '#ec4899', '#8b5cf6', '#fbbf24', '#06b6d4']
-      });
-    } catch (e) {}
-
-    onStart();
-  };
+  }, [handlePressStart]);
 
   const handleKingdomClick = (sceneKey) => {
     soundEngine.playPipe();
@@ -116,7 +115,7 @@ export function StartScreen({
         origin: { y: 0.85 },
         colors: ['#fbbf24', '#06b6d4', '#ec4899', '#10b981']
       });
-    } catch (e) {}
+    } catch {}
 
     if (sceneKey === 'arcade' || sceneKey === 'FlagshipScene') {
       if (onOpenArcade) {
@@ -201,7 +200,7 @@ export function StartScreen({
   ];
 
   return (
-    <div ref={containerRef} className="absolute inset-0 z-20 w-full h-full flex items-center justify-center bg-[#070216] overflow-hidden select-none animate-fadeIn">
+    <div ref={containerRef} className="relative z-20 w-full flex-1 min-h-[calc(100vh-4rem)] flex items-center justify-center bg-[#070216] overflow-x-hidden select-none animate-fadeIn">
       
       {/* --------------------------------------------------------------------- */}
       {/* 1. Ambient Cosmic Starfield & Three.js 3D Floating Voxel Cubes */}
@@ -211,9 +210,6 @@ export function StartScreen({
           className="absolute inset-0 opacity-60"
           style={{ backgroundImage: `url('/assets/backgrounds/bg_stars.png')`, backgroundRepeat: 'repeat' }}
         />
-        <div className="absolute inset-0 opacity-40">
-          <ThreeDBackground />
-        </div>
         <div className="crt-overlay absolute inset-0 opacity-12 pointer-events-none" />
       </div>
 
@@ -242,11 +238,18 @@ export function StartScreen({
           }}
         />
 
-        {/* 3D FLOATING HOTSPOT FOR MARIO & KOTA BOT (CLEAR, ZERO OBSTRUCTION) */}
+        {/* HERO DATES & VENUE PILL (Desktop) */}
+        <div className="absolute top-[2.5%] inset-x-0 z-40 flex justify-center pointer-events-none">
+          <div className="px-4 py-1.5 rounded-full bg-[#12072b]/95 border border-yellow-400/70 text-yellow-300 font-display text-xs font-black tracking-wider uppercase shadow-lg">
+            Feb 18–21, 2027 • IIIT Kota, Rajasthan
+          </div>
+        </div>
+
+        {/* 3D FLOATING HOTSPOT FOR MASCOT & KOTA BOT */}
         <div 
           onClick={handlePressStart}
           onMouseEnter={() => soundEngine.playBlip()}
-          title="Click Mario or Kota Bot to Start!"
+          title="Play Pixelverse World!"
           className="absolute cursor-pointer transition-transform hover:scale-105 active:scale-95 group z-30"
           style={{ left: '43.0%', top: '50.0%', width: '14.0%', height: '16.0%' }}
         >
@@ -263,64 +266,67 @@ export function StartScreen({
         {/* Zero obstruction of characters — Clean, Flagship, 3D Push Buttons!    */}
         {/* ===================================================================== */}
         
-        {/* BUTTON 1: PRESS START (Left) */}
+        {/* BUTTON 1: PRIMARY CTA — EXPLORE EVENTS (Left) */}
         <button
-          onClick={handlePressStart}
-          onMouseEnter={() => soundEngine.playBlip()}
-          className="absolute z-40 rounded-full font-display font-black tracking-widest uppercase text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 border-2 border-pink-200 shadow-[0_5px_0_#831843,0_10px_20px_rgba(244,63,94,0.6)] hover:shadow-[0_8px_0_#831843,0_14px_28px_rgba(244,63,94,0.9)] hover:-translate-y-1 hover:scale-[1.02] active:translate-y-1.5 active:shadow-[0_2px_0_#831843,0_4px_10px_rgba(244,63,94,0.5)] active:scale-[0.98]"
-          style={{
-            left: '17.2%',
-            top: '69.0%',
-            width: '21.0%',
-            height: '7.8%',
-            fontSize: 'clamp(10px, 1.0vw, 14px)',
-            cursor: 'pointer'
-          }}
-        >
-          <Play size={16} fill="white" className="shrink-0 drop-shadow" />
-          <span className="drop-shadow">PRESS START</span>
-        </button>
-
-        {/* BUTTON 2: PLAY ARCADE QUEST (Center - Glorious Retro Gold & Purple!) */}
-        <button
-          onClick={() => {
-            soundEngine.playFanfare();
-            onOpenArcade?.();
-          }}
-          onMouseEnter={() => soundEngine.playBlip()}
-          className="absolute z-40 rounded-full font-display font-black tracking-widest uppercase text-yellow-300 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-gradient-to-r from-[#2a1052] via-[#3b1275] to-[#2a1052] hover:from-[#3c1775] hover:to-[#4e199c] border-2 border-yellow-400 hover:border-yellow-200 shadow-[0_5px_0_#78350f,0_10px_20px_rgba(250,204,21,0.6)] hover:shadow-[0_8px_0_#78350f,0_14px_28px_rgba(250,204,21,0.9)] hover:-translate-y-1 hover:scale-[1.02] active:translate-y-1.5 active:shadow-[0_2px_0_#78350f,0_4px_10px_rgba(250,204,21,0.5)] active:scale-[0.98]"
-          style={{
-            left: '40.2%',
-            top: '69.0%',
-            width: '24.6%',
-            height: '7.8%',
-            fontSize: 'clamp(9px, 0.9vw, 13px)',
-            cursor: 'pointer'
-          }}
-        >
-          <Gamepad2 size={16} className="text-yellow-400 shrink-0 animate-pulse" />
-          <span className="drop-shadow">PLAY ARCADE QUEST</span>
-        </button>
-
-        {/* BUTTON 3: EVENT DIRECTORY (Right) */}
-        <button
+          type="button"
           onClick={() => {
             soundEngine.playBlip();
             onOpenDirectory();
           }}
           onMouseEnter={() => soundEngine.playBlip()}
-          className="absolute z-40 rounded-full font-display font-black tracking-widest uppercase text-cyan-200 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-[#130a30]/98 hover:bg-[#1f104d] border-2 border-cyan-400 hover:border-cyan-300 shadow-[0_5px_0_#0e7490,0_10px_20px_rgba(6,182,212,0.5)] hover:shadow-[0_8px_0_#0e7490,0_14px_28px_rgba(6,182,212,0.85)] hover:-translate-y-1 hover:scale-[1.02] active:translate-y-1.5 active:shadow-[0_2px_0_#0e7490,0_4px_10px_rgba(6,182,212,0.4)] active:scale-[0.98]"
+          className="absolute z-40 rounded-full font-display font-black tracking-widest uppercase text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-linear-to-r from-pink-500 via-rose-500 to-pink-600 border-2 border-pink-200 shadow-[0_5px_0_#831843,0_10px_20px_rgba(244,63,94,0.6)] hover:shadow-[0_8px_0_#831843,0_14px_28px_rgba(244,63,94,0.9)] hover:-translate-y-1 hover:scale-[1.02] active:translate-y-1.5 active:shadow-[0_2px_0_#831843,0_4px_10px_rgba(244,63,94,0.5)] active:scale-[0.98]"
           style={{
-            left: '66.8%',
+            left: '17.2%',
             top: '69.0%',
-            width: '21.0%',
+            width: '22.0%',
             height: '7.8%',
             fontSize: 'clamp(10px, 1.0vw, 14px)',
             cursor: 'pointer'
           }}
         >
-          <Compass size={16} className="text-cyan-400 shrink-0" />
-          <span className="drop-shadow">EVENT DIRECTORY</span>
+          <Compass size={16} className="shrink-0 drop-shadow" />
+          <span className="drop-shadow">EXPLORE EVENTS</span>
+        </button>
+
+        {/* BUTTON 2: SECONDARY CTA — PLAY PIXELVERSE (Center) */}
+        <button
+          type="button"
+          onClick={handlePressStart}
+          onMouseEnter={() => soundEngine.playBlip()}
+          className="absolute z-40 rounded-full font-display font-black tracking-widest uppercase text-yellow-300 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-linear-to-r from-[#2a1052] via-[#3b1275] to-[#2a1052] hover:from-[#3c1775] hover:to-[#4e199c] border-2 border-yellow-400 hover:border-yellow-200 shadow-[0_5px_0_#78350f,0_10px_20px_rgba(250,204,21,0.6)] hover:shadow-[0_8px_0_#78350f,0_14px_28px_rgba(250,204,21,0.9)] hover:-translate-y-1 hover:scale-[1.02] active:translate-y-1.5 active:shadow-[0_2px_0_#78350f,0_4px_10px_rgba(250,204,21,0.5)] active:scale-[0.98]"
+          style={{
+            left: '40.8%',
+            top: '69.0%',
+            width: '23.0%',
+            height: '7.8%',
+            fontSize: 'clamp(9px, 0.9vw, 13px)',
+            cursor: 'pointer'
+          }}
+        >
+          <Play size={16} fill="currentColor" className="text-yellow-400 shrink-0" />
+          <span className="drop-shadow">PLAY PIXELVERSE</span>
+        </button>
+
+        {/* BUTTON 3: ARCADE MIXTAPE (Right) */}
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playFanfare();
+            onOpenArcade?.();
+          }}
+          onMouseEnter={() => soundEngine.playBlip()}
+          className="absolute z-40 rounded-full font-display font-black tracking-widest uppercase text-cyan-200 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-[#130a30]/98 hover:bg-[#1f104d] border-2 border-cyan-400 hover:border-cyan-300 shadow-[0_5px_0_#0e7490,0_10px_20px_rgba(6,182,212,0.5)] hover:shadow-[0_8px_0_#0e7490,0_14px_28px_rgba(6,182,212,0.85)] hover:-translate-y-1 hover:scale-[1.02] active:translate-y-1.5 active:shadow-[0_2px_0_#0e7490,0_4px_10px_rgba(6,182,212,0.4)] active:scale-[0.98]"
+          style={{
+            left: '65.4%',
+            top: '69.0%',
+            width: '22.4%',
+            height: '7.8%',
+            fontSize: 'clamp(10px, 1.0vw, 14px)',
+            cursor: 'pointer'
+          }}
+        >
+          <Gamepad2 size={16} className="text-cyan-400 shrink-0" />
+          <span className="drop-shadow">ARCADE STAGES</span>
         </button>
 
         {/* FIVE ENLARGED 3D KINGDOM BUTTONS (Symmetrically Positioned Over Neon Rail) */}
@@ -357,9 +363,9 @@ export function StartScreen({
 
         {/* FOOTER BADGE */}
         <div 
-          className="absolute inset-x-0 bottom-[2.5%] text-center text-[9px] lg:text-[10px] tracking-widest uppercase font-display text-purple-300/80 font-bold"
+          className="absolute inset-x-0 bottom-[2.5%] text-center text-xs tracking-widest uppercase font-display text-purple-200/90 font-bold"
         >
-          ✦ 5 LIVING KINGDOMS • 18 EVENTS • IIIT KOTA ✦
+          Feb 18–21, 2027 • 5 Stages • 18 Events • IIIT Kota
         </div>
 
       </div>
@@ -367,13 +373,13 @@ export function StartScreen({
       {/* --------------------------------------------------------------------- */}
       {/* 3. MOBILE PRESENTATION (Touch-Optimized Flagship Stack for < 640px) */}
       {/* --------------------------------------------------------------------- */}
-      <div className="sm:hidden relative z-30 w-full h-full flex flex-col items-center justify-between py-2 px-3 overflow-y-auto bg-gradient-to-b from-[#080214]/95 via-[#15072e]/90 to-[#080214]/98">
+      <div className="sm:hidden relative z-30 w-full h-full flex flex-col items-center justify-between py-2 px-3 overflow-y-auto bg-linear-to-b from-[#080214]/95 via-[#15072e]/90 to-[#080214]/98">
         
         {/* Mobile Hero Header - 100% Symmetrically Centered */}
         <div className="flex flex-col items-center text-center pt-1 shrink-0 w-full max-w-xs mx-auto self-center">
-          <div className="inline-flex items-center justify-center gap-1.5 px-3 py-0.5 rounded-full bg-purple-950/90 border border-purple-500/60 text-purple-200 text-[9px] font-display font-bold tracking-widest mb-1 shadow-md shadow-purple-950/80 mx-auto">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>FEB 2K27 • IIIT KOTA</span>
+          <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-purple-950/90 border border-purple-500/60 text-purple-100 text-xs font-display font-bold tracking-wider mb-1.5 shadow-md shadow-purple-950/80 mx-auto">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span>FEB 18–21, 2027 • IIIT KOTA</span>
           </div>
 
           <img 
@@ -398,18 +404,15 @@ export function StartScreen({
           </p>
 
           {/* Glowing Micro-Stat Chips (Centered) */}
-          <div className="flex items-center justify-center gap-1.5 flex-wrap my-1.5 shrink-0 mx-auto">
-            <span className="px-2 py-0.5 rounded-full bg-yellow-950/80 border border-yellow-500/60 text-yellow-300 text-[8px] font-display font-black tracking-wider flex items-center gap-1 shadow">
-              🏆 ₹2.5L+ PRIZES
+          <div className="flex items-center justify-center gap-1.5 flex-wrap my-2 shrink-0 mx-auto">
+            <span className="px-2.5 py-1 rounded-full bg-yellow-950/80 border border-yellow-500/60 text-yellow-200 text-xs font-display font-bold tracking-wider flex items-center gap-1 shadow">
+              4 DAYS • FEB 18–21
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-500/60 text-cyan-300 text-[8px] font-display font-black tracking-wider flex items-center gap-1 shadow">
-              🎮 18 EVENTS
+            <span className="px-2.5 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/60 text-cyan-200 text-xs font-display font-bold tracking-wider flex items-center gap-1 shadow">
+              18 EVENTS
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-pink-950/80 border border-pink-500/60 text-pink-300 text-[8px] font-display font-black tracking-wider flex items-center gap-1 shadow">
-              🏰 5 REALMS
-            </span>
-            <span className="px-2 py-0.5 rounded-full bg-purple-950/80 border border-purple-500/60 text-purple-300 text-[8px] font-display font-black tracking-wider flex items-center gap-1 shadow">
-              🎓 IIIT KOTA
+            <span className="px-2.5 py-1 rounded-full bg-purple-950/80 border border-purple-500/60 text-purple-200 text-xs font-display font-bold tracking-wider flex items-center gap-1 shadow">
+              IIIT KOTA
             </span>
           </div>
         </div>
@@ -428,7 +431,7 @@ export function StartScreen({
             onClick={handlePressStart}
             onMouseEnter={() => soundEngine.playBlip()}
             className="relative cursor-pointer transition-transform active:scale-95 group rounded-2xl overflow-hidden border-2 border-purple-400/80 shadow-[0_0_30px_rgba(168,85,247,0.6)] bg-[#0e0722] mx-auto"
-            title="Tap Mario & Kota Bot to Enter!"
+            title="Tap to Play Pixelverse"
           >
             <img 
               src="/assets/portal_stage.png" 
@@ -448,45 +451,45 @@ export function StartScreen({
           </div>
         </div>
 
-        {/* Mobile Primary 3D Action Buttons (100% Centered) */}
-        <div className="flex flex-col items-center gap-2 w-full max-w-xs mx-auto self-center shrink-0 mb-2">
-          {/* PRESS START (Hot Magenta 3D Arcade Button) */}
+        {/* Mobile Primary Action Buttons (100% Centered) */}
+        <div className="flex flex-col items-center gap-2.5 w-full max-w-xs mx-auto self-center shrink-0 mb-2">
+          {/* PRIMARY: EXPLORE EVENTS */}
           <button
-            onClick={handlePressStart}
-            onMouseEnter={() => soundEngine.playBlip()}
-            className="w-full py-3 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 border-2 border-pink-200 shadow-[0_4px_0_#831843,0_8px_20px_rgba(244,63,94,0.6)] active:translate-y-1 active:shadow-[0_1px_0_#831843]"
-            style={{ cursor: 'pointer' }}
-          >
-            <Play size={16} fill="white" className="shrink-0 drop-shadow" />
-            <span className="drop-shadow">PRESS START</span>
-          </button>
-
-          {/* EVENT DIRECTORY (Cyber Neon 3D Button) */}
-          <button
+            type="button"
             onClick={() => {
               soundEngine.playBlip();
               onOpenDirectory();
             }}
             onMouseEnter={() => soundEngine.playBlip()}
-            className="w-full py-2.5 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-cyan-200 flex items-center justify-center gap-2 transition-all cursor-pointer bg-[#130a30]/95 border-2 border-cyan-400 shadow-[0_4px_0_#0e7490,0_8px_18px_rgba(6,182,212,0.4)] active:translate-y-1 active:shadow-[0_1px_0_#0e7490]"
-            style={{ cursor: 'pointer' }}
+            className="w-full min-h-11 py-3 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-linear-to-r from-pink-500 via-rose-500 to-pink-600 border-2 border-pink-200 shadow-[0_4px_0_#831843,0_8px_20px_rgba(244,63,94,0.6)] active:translate-y-1 active:shadow-[0_1px_0_#831843]"
           >
-            <Compass size={16} className="text-cyan-400 shrink-0" />
-            <span className="drop-shadow">EVENT DIRECTORY (18)</span>
+            <Compass size={16} className="shrink-0 drop-shadow" />
+            <span className="drop-shadow">EXPLORE EVENTS (18)</span>
           </button>
 
-          {/* PLAY ARCADE QUEST (5 STAGES) */}
+          {/* SECONDARY: PLAY PIXELVERSE */}
           <button
+            type="button"
+            onClick={handlePressStart}
+            onMouseEnter={() => soundEngine.playBlip()}
+            className="w-full min-h-11 py-2.5 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-cyan-100 flex items-center justify-center gap-2 transition-all cursor-pointer bg-[#130a30]/95 border-2 border-cyan-400 shadow-[0_4px_0_#0e7490,0_8px_18px_rgba(6,182,212,0.4)] active:translate-y-1 active:shadow-[0_1px_0_#0e7490]"
+          >
+            <Play size={16} fill="currentColor" className="text-cyan-400 shrink-0" />
+            <span className="drop-shadow">PLAY PIXELVERSE</span>
+          </button>
+
+          {/* ARCADE STAGES */}
+          <button
+            type="button"
             onClick={() => {
               soundEngine.playFanfare();
               onOpenArcade?.();
             }}
             onMouseEnter={() => soundEngine.playBlip()}
-            className="w-full py-2.5 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-yellow-300 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-gradient-to-r from-purple-950 via-indigo-950 to-purple-950 border-2 border-yellow-400 shadow-[0_4px_0_#78350f,0_0_15px_rgba(250,204,21,0.6)] active:translate-y-1 active:shadow-none"
-            style={{ cursor: 'pointer' }}
+            className="w-full min-h-11 py-2.5 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-yellow-200 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-linear-to-r from-purple-950 via-indigo-950 to-purple-950 border-2 border-yellow-400 shadow-[0_4px_0_#78350f,0_0_15px_rgba(250,204,21,0.4)] active:translate-y-1 active:shadow-none"
           >
-            <Gamepad2 size={16} className="text-yellow-400 shrink-0 animate-pulse" />
-            <span className="drop-shadow">PLAY ARCADE QUEST (5 STAGES)</span>
+            <Gamepad2 size={16} className="text-yellow-400 shrink-0" />
+            <span className="drop-shadow">ARCADE STAGES</span>
           </button>
         </div>
 
@@ -533,7 +536,7 @@ export function StartScreen({
         <div className="w-full max-w-xs mx-auto self-center shrink-0 mb-1">
           <div className="text-center font-display text-[9px] font-black tracking-widest uppercase text-purple-300 mb-1.5 flex items-center justify-center gap-1.5 opacity-90 mx-auto">
             <span className="h-px w-6 bg-purple-500/50" />
-            <span>WARP TO 5 KINGDOMS</span>
+            <span>EXPLORE 5 FESTIVAL STAGES</span>
             <span className="h-px w-6 bg-purple-500/50" />
           </div>
 

@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  X, Calendar, Clock, MapPin, Radio, Bell, ArrowRight, 
-  ExternalLink, Sparkles, Filter, Flag, LayoutList, ChevronRight 
+  X, Calendar, MapPin, Radio, 
+  ExternalLink, Flag, LayoutList, ChevronRight 
 } from 'lucide-react';
-import { festivalAnnouncements, festivalSchedule } from '../../data/schedule';
+import { festivalSchedule } from '../../data/schedule';
 import { eventsData } from '../../data/events';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { eventBus } from '../../game/EventBus';
 import { ScheduleCircuit } from '../Arcade/ScheduleCircuit';
 
 export function ReverieLiveModal({ onClose, onSelectEvent }) {
-  const [viewMode, setViewMode] = useState('circuit'); // 'circuit' | 'timeline'
+  const [viewMode, setViewMode] = useState('timeline'); // 'timeline' | 'circuit'
   const [selectedDay, setSelectedDay] = useState('all'); // 'all', 1, 2, 3
   const [selectedCat, setSelectedCat] = useState('all'); // 'all', 'technical', 'cultural', 'flagship'
 
@@ -54,11 +54,11 @@ export function ReverieLiveModal({ onClose, onSelectEvent }) {
                 </h2>
                 <span className="font-display text-[10px] bg-rose-950 text-rose-300 border border-rose-500/60 font-black px-2 py-0.5 rounded-full hidden sm:flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping" />
-                  FEB 26–28
+                  FEB 18–21
                 </span>
               </div>
               <p className="font-body text-xs text-purple-300 font-medium">
-                Official 3-day itinerary • Venues, timings, and unstop registrations
+                Official 4-day itinerary (Thu–Sun) • Venues, timings &amp; schedule (day-wise assignment pending confirmation)
               </p>
             </div>
           </div>
@@ -121,9 +121,10 @@ export function ReverieLiveModal({ onClose, onSelectEvent }) {
               <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-purple-900/60">
                 {[
                   { id: 'all', label: 'ALL DAYS' },
-                  { id: '1', label: 'DAY 1 (FEB 26)' },
-                  { id: '2', label: 'DAY 2 (FEB 27)' },
-                  { id: '3', label: 'DAY 3 (FEB 28)' },
+                  { id: '1', label: 'DAY 1 (FEB 18)' },
+                  { id: '2', label: 'DAY 2 (FEB 19)' },
+                  { id: '3', label: 'DAY 3 (FEB 20)' },
+                  { id: '4', label: 'DAY 4 (FEB 21)' }
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -225,25 +226,38 @@ export function ReverieLiveModal({ onClose, onSelectEvent }) {
                       <div className="w-full md:w-auto shrink-0 flex items-center gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-purple-900/40">
                         {item.eventId && (
                           <button
+                            type="button"
                             onClick={() => handleOpenEvent(item.eventId)}
-                            className="flex-1 md:flex-none px-4 py-2 rounded-xl bg-purple-950 hover:bg-purple-800 border border-purple-500/80 text-purple-200 hover:text-white font-display text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                            className="flex-1 md:flex-none px-4 py-2 min-h-10 rounded-xl bg-purple-950 hover:bg-purple-800 border border-purple-500/80 text-purple-200 hover:text-white font-display text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all"
                           >
-                            <span>DOSSIER</span>
+                            <span>DETAILS</span>
                             <ChevronRight size={14} />
                           </button>
                         )}
 
-                        {item.registrationLink && (
-                          <a
-                            href={item.registrationLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex-1 md:flex-none px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display text-xs font-black uppercase tracking-wider shadow-md shadow-emerald-500/30 flex items-center justify-center gap-1.5 cursor-pointer transition-all"
-                          >
-                            <span>REGISTER</span>
-                            <ExternalLink size={13} />
-                          </a>
-                        )}
+                        {(() => {
+                          if (item.registrable === false) return null;
+                          const ev = item.eventId ? eventsData.find(e => e.id === item.eventId) : null;
+                          const link = ev?.registrationLink || item.registrationLink;
+                          if (link) {
+                            return (
+                              <a
+                                href={link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex-1 md:flex-none px-4 py-2 min-h-10 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display text-xs font-black uppercase tracking-wider shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                              >
+                                <span>REGISTER</span>
+                                <ExternalLink size={13} />
+                              </a>
+                            );
+                          }
+                          return (
+                            <span className="flex-1 md:flex-none px-3 py-2 min-h-10 rounded-xl bg-amber-950/70 border border-amber-500/40 text-amber-200 font-display text-xs font-bold uppercase tracking-wider flex items-center justify-center">
+                              Opening Soon
+                            </span>
+                          );
+                        })()}
                       </div>
                     </div>
                   );

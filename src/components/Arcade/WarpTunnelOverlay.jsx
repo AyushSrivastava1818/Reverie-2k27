@@ -111,7 +111,7 @@ export function WarpTunnelOverlay({ data, onComplete }) {
       <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none" />
 
       {/* 2. Neon CRT Scanline Grid */}
-      <div className="absolute inset-0 z-10 pointer-events-none opacity-40 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.7)_50%)] bg-[length:100%_4px]" />
+      <div className="absolute inset-0 z-10 pointer-events-none opacity-40 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.7)_50%)] bg-size-[100%_4px]" />
 
       {/* 3. Central Hyperspace Warp Tube & Flying Mario */}
       <div className="relative z-20 flex flex-col items-center">
@@ -132,14 +132,14 @@ export function WarpTunnelOverlay({ data, onComplete }) {
           <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/80 border-2 border-cyan-400 shadow-[0_0_20px_#06b6d4]">
             <Zap size={16} className="text-yellow-400 animate-bounce" />
             <span className="font-['Press_Start_2P'] text-[10px] sm:text-xs text-cyan-300 tracking-wider">
-              WARP TUNNEL ENGAGED
+              STAGE TRANSIT ENGAGED
             </span>
             <Zap size={16} className="text-yellow-400 animate-bounce" />
           </div>
 
           {/* Destination Announcement */}
           <div className="font-['Press_Start_2P'] text-sm sm:text-xl text-yellow-400 tracking-widest drop-shadow-[0_0_15px_#facc15] mt-2">
-            WARPING TO {destination}{dots}
+            TUNING TO {destination}{dots}
           </div>
 
           <div className="font-['Press_Start_2P'] text-[8px] sm:text-[9px] text-gray-400 mt-2">

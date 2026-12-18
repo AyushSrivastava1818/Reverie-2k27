@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   X, Bot, Compass, List, Trophy, Sparkles, HelpCircle, 
-  ArrowRight, ShieldCheck, Gamepad2, Zap, Flame, Code 
+  ArrowRight, Gamepad2, Zap, Flame, Code 
 } from 'lucide-react';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { eventBus } from '../../game/EventBus';
@@ -121,9 +121,9 @@ export function KotaBotModal({
       icon: '⚡',
       label: 'SHOW WORLD MAP',
       badge: 'TELEPORT',
-      title: 'Warp Pipe Travel Network',
+      title: 'Stage Transit Network',
       content: `Don't want to walk across the whole terrain? Use the Interactive World Map to fast-travel instantly!\n\n• Yellow Pipe: Starting Kingdom\n• Green Pipe: Tech Kingdom\n• Pink Pipe: Culture Kingdom\n• Purple Pipe: Flagship Zone\n• White Pipe: Festival Plaza\n\nYou can also click the MAP button in the top navigation at any time!`,
-      actionLabel: 'OPEN WARP NETWORK',
+      actionLabel: 'OPEN STAGE MAP',
       actionIcon: Zap,
       onAction: () => {
         onClose();
@@ -159,7 +159,7 @@ export function KotaBotModal({
       <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#0b061a] border-2 border-cyan-400 rounded-3xl shadow-2xl shadow-cyan-500/25 overflow-hidden">
         
         {/* Header */}
-        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-purple-900/60 bg-gradient-to-r from-[#140b2e] via-[#0d0720] to-[#140b2e]">
+        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-purple-900/60 bg-linear-to-r from-[#140b2e] via-[#0d0720] to-[#140b2e]">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-cyan-950/90 border-2 border-cyan-400 flex items-center justify-center p-1.5 shadow-lg shadow-cyan-500/30">
               <img 
@@ -227,7 +227,7 @@ export function KotaBotModal({
           </div>
 
           {/* Dialogue Speech Panel with Working Action */}
-          <div className="flex-1 flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-[#100724] border-2 border-cyan-500/40 min-h-[300px] shadow-xl">
+          <div className="flex-1 flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-[#100724] border-2 border-cyan-500/40 min-h-75 shadow-xl">
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-purple-900/50 pb-3">
                 <div className="flex items-center gap-2 text-xs font-display text-yellow-400 font-bold uppercase tracking-wider">
@@ -255,7 +255,7 @@ export function KotaBotModal({
                   soundEngine.playSelect();
                   activeTopic.onAction();
                 }}
-                className="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-teal-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-slate-950 font-display text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 active:scale-95 transition-all cursor-pointer"
+                className="px-5 py-3 rounded-xl bg-linear-to-r from-cyan-500 via-teal-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-slate-950 font-display text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 active:scale-95 transition-all cursor-pointer"
               >
                 <ActionIcon size={16} />
                 <span>{activeTopic.actionLabel}</span>

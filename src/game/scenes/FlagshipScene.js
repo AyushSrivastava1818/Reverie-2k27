@@ -78,8 +78,8 @@ export class FlagshipScene extends BaseKingdomScene {
     const wheelRadius = 110;
 
     // Wheel support A-frame legs
-    const leftLeg = this.add.line(0, 0, wheelX, wheelY, wheelX - 70, this.groundY, 0x581c87).setOrigin(0).setLineWidth(4).setDepth(-5);
-    const rightLeg = this.add.line(0, 0, wheelX, wheelY, wheelX + 70, this.groundY, 0x581c87).setOrigin(0).setLineWidth(4).setDepth(-5);
+    this.add.line(0, 0, wheelX, wheelY, wheelX - 70, this.groundY, 0x581c87).setOrigin(0).setLineWidth(4).setDepth(-5);
+    this.add.line(0, 0, wheelX, wheelY, wheelX + 70, this.groundY, 0x581c87).setOrigin(0).setLineWidth(4).setDepth(-5);
     this.add.circle(wheelX, wheelY, 14, 0xfbbf24).setDepth(-4);
 
     // Rotating Wheel Spokes Container

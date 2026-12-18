@@ -1,49 +1,92 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Volume2, VolumeX, Maximize2, Minimize2, Map, List, 
-  Trophy, Sparkles, Image as ImageIcon, HeartHandshake, Phone, Shirt,
-  Menu, X, Radio, Gamepad2
+import React, { useState, useEffect, useRef } from 'react';
+import {
+  Volume2, VolumeX, Maximize2, Minimize2, List,
+  Image as ImageIcon, HeartHandshake, Phone,
+  Menu, X, Radio, Gamepad2, HelpCircle, Users, Compass
 } from 'lucide-react';
 import { soundEngine } from '../../game/systems/SoundEngine';
+import { eventBus } from '../../game/EventBus';
 
-export function WebsiteHeader({ 
-  onOpenMap, 
-  onOpenDirectory, 
+export function WebsiteHeader({
+  onGoHome,
+  onOpenDirectory,
   onOpenLive,
+  onOpenGallery,
+  onOpenSponsors,
+  onOpenAboutFaq,
+  onOpenTeam,
+  onOpenContacts,
   onOpenArcade,
-  onOpenSkins,
-  onOpenStats, 
-  onOpenGallery, 
-  onOpenSponsors, 
-  onOpenContacts 
+  onOpenMap
 }) {
   const [muted, setMuted] = useState(soundEngine.muted);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const hamburgerRef = useRef(null);
+  const drawerRef = useRef(null);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
       setIsFullscreen(Boolean(document.fullscreenElement));
     };
     document.addEventListener('fullscreenchange', handleFullscreenChange);
-    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    const unbindSound = eventBus.on('sound-mute-changed', (nextMuted) => {
+      setMuted(nextMuted);
+    });
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      unbindSound?.();
+    };
   }, []);
+
+  // Focus trap & Escape handling for mobile overlay drawer
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const drawerEl = drawerRef.current;
+    const focusables = drawerEl
+      ? Array.from(drawerEl.querySelectorAll('button, a, [tabindex]:not([tabindex="-1"])'))
+      : [];
+    if (focusables.length > 0) {
+      focusables[0].focus();
+    }
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setMobileMenuOpen(false);
+        hamburgerRef.current?.focus();
+      } else if (e.key === 'Tab' && focusables.length > 0) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
+  }, [mobileMenuOpen]);
 
   const toggleSound = () => {
     const next = !muted;
     setMuted(next);
-    soundEngine.setMuted(next);
+    soundEngine.setMuted(next, { explicit: true });
   };
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
+      document.documentElement.requestFullscreen?.().catch(() => {});
       setIsFullscreen(true);
-    } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen();
-        setIsFullscreen(false);
-      }
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+      setIsFullscreen(false);
     }
   };
 
@@ -54,149 +97,140 @@ export function WebsiteHeader({
     callback();
   };
 
-  // Exactly the 9 specified navigation destinations:
-  // MAP | EVENTS | LIVE | ARCADE | SKINS | STATS | GLIMPSES | SPONSORS | CONTACT
+  // Unified desktop + mobile navigation with plain + theme labels
   const NAV_ITEMS = [
-    { label: 'MAP', icon: Map, color: 'text-amber-400', border: 'border-amber-500/60 hover:border-amber-400 bg-amber-950/60 text-amber-200', action: onOpenMap },
-    { label: 'EVENTS', icon: List, color: 'text-pink-400', border: 'border-pink-500/60 hover:border-pink-400 bg-pink-950/60 text-pink-200', action: onOpenDirectory },
-    { label: 'LIVE', icon: Radio, color: 'text-rose-400', border: 'border-rose-500/70 hover:border-rose-400 bg-rose-950/70 text-rose-200', action: onOpenLive, pulse: true },
-    { label: 'ARCADE', icon: Gamepad2, color: 'text-pink-400', border: 'border-pink-500/80 hover:border-pink-300 bg-gradient-to-r from-pink-950 via-purple-950 to-pink-950 text-pink-200 shadow-[0_0_15px_rgba(236,72,153,0.4)]', action: onOpenArcade, pulse: true },
-    { label: 'SKINS', icon: Shirt, color: 'text-cyan-400', border: 'border-cyan-500/60 hover:border-cyan-400 bg-cyan-950/60 text-cyan-200', action: onOpenSkins },
-    { label: 'STATS', icon: Trophy, color: 'text-yellow-400', border: 'border-yellow-500/60 hover:border-yellow-400 bg-yellow-950/60 text-yellow-200', action: onOpenStats },
-    { label: 'GLIMPSES', icon: ImageIcon, color: 'text-indigo-400', border: 'border-indigo-500/60 hover:border-indigo-400 bg-indigo-950/60 text-indigo-200', action: onOpenGallery },
-    { label: 'SPONSORS', icon: HeartHandshake, color: 'text-emerald-400', border: 'border-emerald-500/70 hover:border-emerald-400 bg-emerald-950/70 text-emerald-200', action: onOpenSponsors },
-    { label: 'CONTACT', icon: Phone, color: 'text-teal-400', border: 'border-teal-500/60 hover:border-teal-400 bg-teal-950/60 text-teal-200', action: onOpenContacts }
+    { label: 'Events', icon: List, color: 'text-pink-400', border: 'border-pink-500/60 hover:border-pink-400 bg-pink-950/60 text-pink-100', action: onOpenDirectory },
+    { label: 'Schedule (Live)', icon: Radio, color: 'text-rose-400', border: 'border-rose-500/70 hover:border-rose-400 bg-rose-950/70 text-rose-100', action: onOpenLive },
+    { label: 'Gallery (Glimpses)', icon: ImageIcon, color: 'text-indigo-300', border: 'border-indigo-500/60 hover:border-indigo-400 bg-indigo-950/60 text-indigo-100', action: onOpenGallery },
+    { label: 'Sponsors', icon: HeartHandshake, color: 'text-emerald-400', border: 'border-emerald-500/70 hover:border-emerald-400 bg-emerald-950/70 text-emerald-100', action: onOpenSponsors },
+    { label: 'About & FAQ', icon: HelpCircle, color: 'text-cyan-400', border: 'border-cyan-500/60 hover:border-cyan-400 bg-cyan-950/60 text-cyan-100', action: onOpenAboutFaq },
+    { label: 'Team', icon: Users, color: 'text-amber-300', border: 'border-amber-500/60 hover:border-amber-400 bg-amber-950/60 text-amber-100', action: onOpenTeam },
+    { label: 'Contact', icon: Phone, color: 'text-teal-300', border: 'border-teal-500/60 hover:border-teal-400 bg-teal-950/60 text-teal-100', action: onOpenContacts },
+    { label: 'Map', icon: Compass, color: 'text-yellow-300', border: 'border-yellow-500/60 hover:border-yellow-400 bg-yellow-950/60 text-yellow-100', action: onOpenMap },
+    { label: 'Arcade', icon: Gamepad2, color: 'text-fuchsia-300', border: 'border-fuchsia-500/70 hover:border-fuchsia-300 bg-purple-950/80 text-fuchsia-100', action: onOpenArcade }
   ];
 
   return (
-    <header className="relative z-40 w-full h-14 sm:h-16 bg-[#0c061e]/95 border-b-2 border-purple-500/50 backdrop-blur-md px-3 sm:px-6 flex items-center justify-between shrink-0 shadow-2xl shadow-purple-950/60 select-none">
-      
-      {/* --------------------------------------------------------------------- */}
-      {/* LEFT: Official REVERIE Wordmark Logo (Never cropped, exact ratio)     */}
-      {/* --------------------------------------------------------------------- */}
-      <div className="flex items-center gap-3 shrink-0">
-        <div className="flex items-center gap-2">
-          <img 
-            src="/assets/branding/reverie_logo.png" 
-            alt="REVERIE" 
-            className="h-6 sm:h-7 w-auto object-contain filter drop-shadow-[0_0_10px_rgba(255,255,255,0.7)]"
-          />
-          <span className="font-display text-xs sm:text-sm text-yellow-400 font-black tracking-wider">
-            2K27
+    <header className="relative z-40 w-full min-h-14 sm:min-h-16 bg-[#0c061e]/95 border-b-2 border-purple-500/50 backdrop-blur-md px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shrink-0 shadow-2xl shadow-purple-950/60 select-none">
+      {/* LEFT: Brand + Dates/Venue */}
+      <button
+        type="button"
+        onClick={() => handleNavClick(onGoHome)}
+        className="flex items-center gap-2.5 shrink-0 text-left cursor-pointer"
+        aria-label="REVERIE 2K27 Home"
+      >
+        <img
+          src="/assets/branding/reverie_logo.png"
+          alt="REVERIE"
+          className="h-6 sm:h-7 w-auto object-contain filter drop-shadow-[0_0_10px_rgba(255,255,255,0.6)]"
+        />
+        <span className="font-display text-xs sm:text-sm text-yellow-400 font-black tracking-wider">
+          2K27
+        </span>
+        <span className="hidden md:inline-block h-5 w-px bg-purple-800/60" />
+        <span className="hidden md:flex flex-col leading-tight">
+          <span className="font-display text-[11px] text-purple-100 uppercase tracking-wider font-extrabold">
+            Feb 18–21, 2027
           </span>
-        </div>
-
-        <div className="h-5 w-px bg-purple-800/60 hidden lg:block" />
-
-        <div className="hidden lg:flex flex-col">
-          <span className="font-display text-[9px] text-purple-200 uppercase tracking-widest font-extrabold">
-            THE PIXELVERSE
+          <span className="font-body text-xs text-slate-300 font-semibold">
+            IIIT Kota
           </span>
-          <span className="font-body text-[10px] text-slate-300 font-semibold tracking-wider">
-            IIIT KOTA
-          </span>
-        </div>
-      </div>
+        </span>
+      </button>
 
-      {/* --------------------------------------------------------------------- */}
-      {/* DESKTOP NAVIGATION BAR: Exactly the 9 destinations                     */}
-      {/* MAP | EVENTS | LIVE | ARCADE | SKINS | STATS | GLIMPSES | SPONSORS | CONTACT */}
-      {/* --------------------------------------------------------------------- */}
-      <nav className="hidden xl:flex items-center gap-1.5 2xl:gap-2">
+      {/* DESKTOP NAV */}
+      <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1.5 flex-wrap justify-center">
         {NAV_ITEMS.map((item) => {
           const IconComp = item.icon;
           return (
             <button
               key={item.label}
+              type="button"
               onClick={() => handleNavClick(item.action)}
-              className={`px-2.5 py-1.5 2xl:px-3 rounded-xl border ${item.border} hover:text-white font-display text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition-all hover:scale-105 cursor-pointer shadow-sm`}
+              className={`px-2.5 py-2 min-h-9.5 rounded-xl border ${item.border} hover:text-white font-display text-xs font-bold tracking-wide flex items-center gap-1.5 transition cursor-pointer shadow-sm`}
             >
-              {item.pulse ? (
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
-                </span>
-              ) : (
-                <IconComp size={15} className={item.color} />
-              )}
+              <IconComp size={14} className={item.color} />
               <span>{item.label}</span>
             </button>
           );
         })}
       </nav>
 
-      {/* --------------------------------------------------------------------- */}
-      {/* RIGHT: Compact Controls & Mobile Hamburger                            */}
-      {/* --------------------------------------------------------------------- */}
-      <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        
-        {/* Compact Mobile Shortcuts (MAP, EVENTS, SPONSORS) for small viewports */}
-        <div className="flex xl:hidden items-center gap-1">
-          <button
-            onClick={() => handleNavClick(onOpenMap)}
-            className="px-2 py-1 rounded-lg bg-amber-950/80 border border-amber-500/70 text-amber-200 font-display text-[11px] font-bold"
-          >
-            MAP
-          </button>
-          <button
-            onClick={() => handleNavClick(onOpenDirectory)}
-            className="px-2 py-1 rounded-lg bg-pink-950/80 border border-pink-500/70 text-pink-200 font-display text-[11px] font-bold"
-          >
-            EVENTS
-          </button>
-          <button
-            onClick={() => handleNavClick(onOpenSponsors)}
-            className="px-2 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/70 text-emerald-300 font-display text-[11px] font-black"
-          >
-            SPONSORS
-          </button>
-        </div>
-
-        {/* Audio Mute/Unmute */}
+      {/* RIGHT: Audio, Fullscreen, Mobile Menu */}
+      <div className="flex items-center gap-2 shrink-0">
         <button
+          type="button"
           onClick={toggleSound}
           title={muted ? 'Unmute Audio' : 'Mute Audio'}
-          className="p-1.5 sm:p-2 bg-[#140b2e] hover:bg-purple-900 border border-purple-500/60 rounded-xl text-white shadow transition-all hover:scale-105 cursor-pointer"
+          aria-label={muted ? 'Unmute Audio' : 'Mute Audio'}
+          aria-pressed={!muted}
+          className="min-w-11 min-h-11 flex items-center justify-center bg-[#140b2e] hover:bg-purple-900 border border-purple-500/60 rounded-xl text-white shadow transition cursor-pointer"
         >
           {muted ? <VolumeX size={18} className="text-rose-400" /> : <Volume2 size={18} className="text-emerald-400" />}
         </button>
 
-        {/* Fullscreen Toggle */}
         <button
+          type="button"
           onClick={toggleFullscreen}
           title="Toggle Fullscreen"
-          className="p-1.5 sm:p-2 bg-[#140b2e] hover:bg-purple-900 border border-purple-500/60 rounded-xl text-white hidden sm:block shadow transition-all hover:scale-105 cursor-pointer"
+          aria-label="Toggle Fullscreen"
+          className="hidden sm:flex min-w-11 min-h-11 items-center justify-center bg-[#140b2e] hover:bg-purple-900 border border-purple-500/60 rounded-xl text-white shadow transition cursor-pointer"
         >
           {isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
         </button>
 
-        {/* Mobile Hamburger Toggle */}
         <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="xl:hidden p-1.5 sm:p-2 bg-purple-950 hover:bg-purple-900 border border-purple-400/80 rounded-xl text-purple-200 hover:text-white shadow cursor-pointer"
-          aria-label="Toggle navigation menu"
+          ref={hamburgerRef}
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          className="xl:hidden min-w-11 min-h-11 flex items-center justify-center bg-purple-950 hover:bg-purple-900 border border-purple-400/80 rounded-xl text-purple-100 hover:text-white shadow cursor-pointer"
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
         >
-          {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {/* --------------------------------------------------------------------- */}
-      {/* MOBILE EXPANDABLE DRAWER: All 9 Destinations in Exact Order           */}
-      {/* --------------------------------------------------------------------- */}
+      {/* MOBILE / TABLET OVERLAY DRAWER */}
       {mobileMenuOpen && (
-        <div className="absolute top-full left-0 right-0 bg-[#0c061e]/98 border-b-2 border-purple-500/60 shadow-2xl p-4 sm:p-5 flex flex-col gap-2.5 xl:hidden animate-fadeIn backdrop-blur-xl z-50">
-          <div className="font-display text-xs text-yellow-400 font-black uppercase tracking-wider mb-1">
-            REVERIE NAVIGATION
+        <div
+          ref={drawerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+          className="fixed inset-0 top-14 sm:top-16 z-50 bg-[#090418]/98 backdrop-blur-xl p-5 flex flex-col gap-4 overflow-y-auto xl:hidden"
+        >
+          <div className="flex items-center justify-between border-b border-purple-800/60 pb-3">
+            <div>
+              <div className="font-display text-sm text-yellow-400 font-black uppercase tracking-wider">
+                REVERIE 2K27 Navigation
+              </div>
+              <div className="font-body text-xs text-slate-300">
+                Feb 18–21, 2027 • IIIT Kota
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                hamburgerRef.current?.focus();
+              }}
+              className="min-w-11 min-h-11 flex items-center justify-center rounded-xl bg-slate-800 text-white"
+              aria-label="Close menu"
+            >
+              <X size={20} />
+            </button>
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {NAV_ITEMS.map((item) => {
               const IconComp = item.icon;
               return (
                 <button
                   key={item.label}
+                  type="button"
                   onClick={() => handleNavClick(item.action)}
-                  className={`p-2.5 rounded-xl border ${item.border} font-display text-xs font-black uppercase flex flex-col items-center justify-center gap-1.5 transition-all text-center`}
+                  className={`px-4 py-3 min-h-12 rounded-xl border ${item.border} font-display text-sm font-bold flex items-center gap-3 transition text-left cursor-pointer`}
                 >
                   <IconComp size={18} className={item.color} />
                   <span>{item.label}</span>

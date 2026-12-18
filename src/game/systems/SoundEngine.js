@@ -1,9 +1,11 @@
 // Web Audio API Retro 8-Bit Synthesizer
+import { eventBus } from '../EventBus';
 
 class SoundEngine {
   constructor() {
     this.ctx = null;
-    this.muted = true; // start muted per browser autoplay policy & requirement
+    this.muted = true; // start muted per browser autoplay policy
+    this.userMuted = false; // tracks explicit user mute choice
     this.bgmPlaying = false;
     this.bgmTimer = null;
     this.bgmStep = 0;
@@ -21,7 +23,10 @@ class SoundEngine {
     }
   }
 
-  setMuted(muted) {
+  setMuted(muted, { explicit = false } = {}) {
+    if (explicit) {
+      this.userMuted = muted;
+    }
     this.muted = muted;
     if (!muted) {
       this.init();
@@ -31,6 +36,7 @@ class SoundEngine {
     } else {
       this.stopBGM();
     }
+    eventBus.emit('sound-mute-changed', this.muted);
   }
 
   playJump() {
@@ -55,7 +61,7 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.13);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -83,7 +89,7 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.36);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -110,7 +116,7 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.31);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -135,9 +141,13 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.06);
-    } catch (e) {
+    } catch {
       // ignore
     }
+  }
+
+  playSelect() {
+    this.playBlip();
   }
 
   playFanfare() {
@@ -164,7 +174,7 @@ class SoundEngine {
         osc.start(startTime);
         osc.stop(startTime + 0.22);
       });
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -194,7 +204,7 @@ class SoundEngine {
         osc.start(startTime);
         osc.stop(startTime + 0.42);
       });
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -219,7 +229,7 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.05);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -246,7 +256,7 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.13);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -283,7 +293,7 @@ class SoundEngine {
 
       noise.start(now);
       noise.stop(now + 0.26);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -310,7 +320,7 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.09);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -335,7 +345,7 @@ class SoundEngine {
         osc.start(start);
         osc.stop(start + 0.11);
       });
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -360,7 +370,7 @@ class SoundEngine {
         osc.start(start);
         osc.stop(start + 0.2);
       });
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -394,7 +404,7 @@ class SoundEngine {
 
         osc.start(now);
         osc.stop(now + 0.23);
-      } catch (e) {
+      } catch {
         // ignore
       }
 

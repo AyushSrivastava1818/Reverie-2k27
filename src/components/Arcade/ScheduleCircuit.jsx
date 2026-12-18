@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  Flag, Trophy, Clock, MapPin, Calendar, ChevronRight, 
+  Flag, Clock, MapPin, ChevronRight, 
   Sparkles, ExternalLink, Play, RotateCcw, Zap, Compass, CheckCircle2, X
 } from 'lucide-react';
 import { festivalSchedule } from '../../data/schedule';
@@ -10,7 +10,6 @@ import { soundEngine } from '../../game/systems/SoundEngine';
 export function ScheduleCircuit({ onSelectEvent }) {
   const [selectedDay, setSelectedDay] = useState(1);
   const [activeCheckpointIndex, setActiveCheckpointIndex] = useState(0);
-  const [selectedEventModal, setSelectedEventModal] = useState(null);
 
   const dayEvents = festivalSchedule.filter(item => item.day === selectedDay);
   const activeEvent = dayEvents[activeCheckpointIndex] || dayEvents[0];
@@ -59,8 +58,7 @@ export function ScheduleCircuit({ onSelectEvent }) {
     <div className="flex flex-col h-full w-full bg-[#070415] text-white overflow-hidden select-none">
       
       {/* ------------------------------------------------------------- */}
-      {/* PROMINENT 3-DAY GRAND PRIX RACING SELECTOR                     */}
-      {/* ------------------------------------------------------------- */}
+      {/* PROMINENT 4-DAY CIRCUIT SELECTOR */}
       <div className="p-3 sm:px-6 sm:py-3.5 bg-[#110729] border-b-2 border-emerald-500/50 flex flex-wrap items-center justify-between gap-3 shrink-0">
         
         {/* Circuit Branding */}
@@ -74,7 +72,7 @@ export function ScheduleCircuit({ onSelectEvent }) {
                 GRAND PRIX CIRCUIT
               </h2>
               <span className="text-[10px] font-display font-black px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950 uppercase">
-                3 DAYS
+                4 DAYS
               </span>
             </div>
             <p className="font-body text-xs text-emerald-300/80 font-medium hidden sm:block">
@@ -86,9 +84,10 @@ export function ScheduleCircuit({ onSelectEvent }) {
         {/* Prominent Day Selector Tabs */}
         <div className="flex items-center gap-1.5 sm:gap-2">
           {[
-            { day: 1, label: 'DAY 1', date: 'FEB 26', lap: 'LAP 1' },
-            { day: 2, label: 'DAY 2', date: 'FEB 27', lap: 'LAP 2' },
-            { day: 3, label: 'DAY 3', date: 'FEB 28', lap: 'LAP 3' }
+            { day: 1, label: 'DAY 1', date: 'FEB 18', lap: 'STAGE 1' },
+            { day: 2, label: 'DAY 2', date: 'FEB 19', lap: 'STAGE 2' },
+            { day: 3, label: 'DAY 3', date: 'FEB 20', lap: 'STAGE 3' },
+            { day: 4, label: 'DAY 4', date: 'FEB 21', lap: 'STAGE 4' }
           ].map(d => {
             const isSelected = selectedDay === d.day;
             return (
@@ -144,7 +143,7 @@ export function ScheduleCircuit({ onSelectEvent }) {
                   }`}
                 >
                   {/* Glowing Checkpoint Node on Track */}
-                  <div className={`absolute -left-[38px] sm:-left-[42px] top-4 sm:top-5 w-8 h-8 rounded-full border-2 flex items-center justify-center font-display font-black text-xs transition-transform ${
+                  <div className={`absolute -left-9.5 sm:-left-10.5 top-4 sm:top-5 w-8 h-8 rounded-full border-2 flex items-center justify-center font-display font-black text-xs transition-transform ${
                     isSelected
                       ? 'bg-emerald-400 border-white text-slate-950 shadow-lg shadow-emerald-400/50 scale-110'
                       : 'bg-slate-900 border-emerald-500/70 text-emerald-300'
@@ -253,7 +252,7 @@ export function ScheduleCircuit({ onSelectEvent }) {
             <div className="pt-5 mt-5 border-t border-purple-900/60 flex flex-col gap-2.5">
               <button
                 onClick={() => handleOpenFullEvent(activeEvent)}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-display text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-emerald-500/30 transition-all cursor-pointer"
+                className="w-full py-3 rounded-xl bg-linear-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-display text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-emerald-500/30 transition-all cursor-pointer"
               >
                 <span>OPEN OFFICIAL EVENT DOSSIER</span>
                 <ChevronRight size={16} />

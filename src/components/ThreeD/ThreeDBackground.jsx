@@ -85,25 +85,22 @@ export function ThreeDBackground() {
     scene.add(starField);
 
     // Mouse & Touch tracking for 3D parallax depth
-    let mouseX = 0;
-    let mouseY = 0;
-    let targetCameraX = 0;
-    let targetCameraY = 0;
+    const input = { targetCameraX: 0, targetCameraY: 0 };
 
     const handleMouseMove = (e) => {
-      mouseX = (e.clientX - width / 2) * 0.25;
-      mouseY = (e.clientY - height / 2) * 0.25;
-      targetCameraX = mouseX;
-      targetCameraY = -mouseY;
+      const mx = (e.clientX - window.innerWidth / 2) * 0.25;
+      const my = (e.clientY - window.innerHeight / 2) * 0.25;
+      input.targetCameraX = mx;
+      input.targetCameraY = -my;
     };
 
     const handleTouchMove = (e) => {
       if (!e.touches || e.touches.length === 0) return;
       const touch = e.touches[0];
-      mouseX = (touch.clientX - width / 2) * 0.35;
-      mouseY = (touch.clientY - height / 2) * 0.35;
-      targetCameraX = mouseX;
-      targetCameraY = -mouseY;
+      const mx = (touch.clientX - window.innerWidth / 2) * 0.35;
+      const my = (touch.clientY - window.innerHeight / 2) * 0.35;
+      input.targetCameraX = mx;
+      input.targetCameraY = -my;
     };
 
     const handleOrientation = (e) => {
@@ -111,8 +108,8 @@ export function ThreeDBackground() {
       // gamma is roll [-90, 90], beta is pitch [-180, 180]
       const clampedGamma = Math.max(-35, Math.min(35, e.gamma));
       const clampedBeta = Math.max(-35, Math.min(35, e.beta - 45));
-      targetCameraX = (clampedGamma / 35) * 80;
-      targetCameraY = -(clampedBeta / 35) * 60;
+      input.targetCameraX = (clampedGamma / 35) * 80;
+      input.targetCameraY = -(clampedBeta / 35) * 60;
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
@@ -136,8 +133,8 @@ export function ThreeDBackground() {
       cubeGroup.rotation.y += 0.0003;
 
       // Camera parallax LERP
-      camera.position.x += (targetCameraX - camera.position.x) * 0.05;
-      camera.position.y += (targetCameraY - camera.position.y) * 0.05;
+      camera.position.x += (input.targetCameraX - camera.position.x) * 0.05;
+      camera.position.y += (input.targetCameraY - camera.position.y) * 0.05;
       camera.lookAt(scene.position);
 
       renderer.render(scene, camera);

@@ -18,7 +18,7 @@ export function AchievementToast() {
           origin: { y: 0.15 },
           colors: ['#fbbf24', '#f59e0b', '#ec4899', '#06b6d4', '#ffffff']
         });
-      } catch (e) {}
+      } catch {}
 
       if (timerRef.current) {
         clearTimeout(timerRef.current);

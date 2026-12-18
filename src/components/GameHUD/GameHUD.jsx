@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Volume2, VolumeX, Maximize2, Minimize2, Map, List, 
-  Trophy, Sparkles, Image as ImageIcon, HeartHandshake, Phone, Shirt
+  Trophy, Image as ImageIcon, HeartHandshake, Phone, Shirt
 } from 'lucide-react';
 import { soundEngine } from '../../game/systems/SoundEngine';
 

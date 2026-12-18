@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   X, Trophy, Users, GraduationCap, Cpu, Heart, Activity, 
-  Gamepad2, Coins, Compass, Sparkles, Award, Medal, CheckCircle2, Flame, Shield, ArrowRight
+  Gamepad2, Coins, Compass, Sparkles, Award, CheckCircle2, Flame
 } from 'lucide-react';
 import { festivalStats } from '../../data/statistics';
 import { achievementsList } from '../../data/achievements';
@@ -46,23 +46,6 @@ export function StatsModal({ onClose, initialTab = 'stats' }) {
     snakeHigh * 5 + 
     (reflexBest && reflexBest < 300 ? 800 : 200);
 
-  const allStarRoster = [
-    { rank: 1, name: 'CyberPhoenix', tag: 'IIIT Kota CS', score: 14250, badge: 'LEGEND' },
-    { rank: 2, name: 'RetroValkyrie', tag: 'BITS Pilani', score: 12890, badge: 'ACE' },
-    { rank: 3, name: 'You (Challenger)', isUser: true, score: Math.max(10500, totalCompositeScore), badge: 'ACTIVE' },
-    { rank: 4, name: 'ByteStriker', tag: 'MNIT Jaipur', score: 9840, badge: 'VETERAN' },
-    { rank: 5, name: 'NeonSamurai', tag: 'IIT Jodhpur', score: 8720, badge: 'CHALLENGER' },
-    { rank: 6, name: 'GlitchHunter', tag: 'RTU Kota', score: 7950, badge: 'PRO' },
-    { rank: 7, name: 'QuantumCoder', tag: 'IIIT Vadodara', score: 7100, badge: 'SCOUT' }
-  ].sort((a, b) => b.score - a.score).map((item, idx) => ({ ...item, rank: idx + 1 }));
-
-  const miniGameLegends = [
-    { game: 'PIXEL RUNNER', topScorer: 'SpeedDemon (IIITK)', score: '2,480m', yourScore: runnerHigh ? `${runnerHigh}m` : '0m' },
-    { game: 'SPONSOR SHOOTER', topScorer: 'StarAce (MNIT)', score: '5,200 pts', yourScore: '3,850 pts' },
-    { game: 'QUICK REFLEX', topScorer: 'LightningBot (BITS)', score: '172ms', yourScore: reflexBest ? `${reflexBest}ms` : '--' },
-    { game: 'RETRO SNAKE', topScorer: 'SerpentKing (IITJ)', score: '420 pts', yourScore: snakeHigh ? `${snakeHigh} pts` : '0 pts' }
-  ];
-
   const getImpactIcon = (id) => {
     switch (id) {
       case 'footfall': return <Users size={24} className="text-pink-400" />;
@@ -97,7 +80,7 @@ export function StatsModal({ onClose, initialTab = 'stats' }) {
                 </span>
               </div>
               <p className="font-body text-xs text-purple-200 mt-0.5 font-medium hidden sm:block">
-                Player Records • High Scores • Festival Quests • Verified Impact
+                Player Records • Demo Leaderboard • Festival Quests • Directory Stats
               </p>
             </div>
           </div>
@@ -298,94 +281,49 @@ export function StatsModal({ onClose, initialTab = 'stats' }) {
         )}
 
         {/* ------------------------------------------------------------- */}
-        {/* TAB 2: LEADERBOARD & SCORES                                   */}
+        {/* TAB 2: LEADERBOARD (AUTH PENDING) & LOCAL SCORES              */}
         {/* ------------------------------------------------------------- */}
         {activeTab === 'leaderboard' && (
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-[#080515]">
-            
-            {/* Top Leaderboard Roster */}
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-display text-sm font-black text-yellow-300 uppercase tracking-wider">
-                  HIGH SCORE ALL-STAR LEADERBOARD
-                </h3>
-                <span className="text-xs font-mono text-slate-400">
-                  Calculated from Coins, Mini-Games, and Quests
-                </span>
+            <div className="p-5 sm:p-6 rounded-2xl bg-[#120828] border-2 border-purple-500/60 text-center space-y-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950/80 border border-amber-400/60 text-amber-200 font-display text-xs font-black uppercase">
+                Live Leaderboard Coming Soon
               </div>
+              <h3 className="font-display text-lg sm:text-xl font-black text-white uppercase">
+                Player Auth &amp; Global Rankings Pending
+              </h3>
+              <p className="font-body text-sm text-slate-300 max-w-xl mx-auto">
+                Global rankings will go live once player authentication is enabled. In the meantime, your local session scores are tracked below.
+              </p>
+            </div>
 
-              <div className="space-y-2">
-                {allStarRoster.map((player) => (
-                  <div
-                    key={player.name}
-                    className={`p-3 sm:px-4 sm:py-3 rounded-xl border flex items-center justify-between gap-3 transition-all ${
-                      player.isUser
-                        ? 'bg-[#201040] border-yellow-400 shadow-lg shadow-yellow-500/20 scale-[1.01]'
-                        : 'bg-[#120828] border-purple-900/70 hover:border-purple-600'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className={`w-7 h-7 rounded-full flex items-center justify-center font-display font-black text-xs ${
-                        player.rank === 1 ? 'bg-yellow-400 text-slate-950' :
-                        player.rank === 2 ? 'bg-slate-300 text-slate-950' :
-                        player.rank === 3 ? 'bg-amber-600 text-white' :
-                        'bg-purple-950 border border-purple-700 text-purple-300'
-                      }`}>
-                        #{player.rank}
-                      </span>
-
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className={`font-display text-sm font-black ${player.isUser ? 'text-yellow-300' : 'text-white'}`}>
-                            {player.name}
-                          </span>
-                          <span className="text-[9px] font-display font-bold px-1.5 py-0.5 rounded bg-purple-950 border border-purple-700 text-purple-300 uppercase">
-                            {player.badge}
-                          </span>
-                        </div>
-                        {player.tag && (
-                          <span className="text-[10px] font-mono text-slate-400">{player.tag}</span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="text-right">
-                      <span className="font-display text-sm sm:text-base font-black text-yellow-300">
-                        {player.score.toLocaleString()} PTS
-                      </span>
-                    </div>
-                  </div>
-                ))}
+            <div className="p-5 rounded-2xl bg-[#110729] border border-yellow-500/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <div className="font-display text-xs font-black text-yellow-300 uppercase">Your Local Arcade Score</div>
+                <div className="font-body text-xs text-slate-300 mt-0.5">Calculated from your coins, explored stages, quests, and mini-games</div>
+              </div>
+              <div className="font-display text-2xl sm:text-3xl font-black text-yellow-300">
+                {totalCompositeScore.toLocaleString()} PTS
               </div>
             </div>
 
-            {/* Mini-Game Legends Comparison */}
-            <div className="p-4 rounded-2xl bg-[#110729] border border-purple-800">
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#110729] border border-purple-800">
               <h3 className="font-display text-sm font-black text-cyan-300 uppercase tracking-wider mb-3">
-                MINI-GAME BENCHMARK COMPARISONS
+                YOUR MINI-GAME PERSONAL BESTS
               </h3>
-
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs sm:text-sm text-slate-200 border-collapse">
-                  <thead>
-                    <tr className="border-b border-purple-800 font-display text-[11px] text-slate-400 uppercase">
-                      <th className="pb-2">GAME</th>
-                      <th className="pb-2">TOP RECORD</th>
-                      <th className="pb-2">RECORD HOLDER</th>
-                      <th className="pb-2 text-right">YOUR SCORE</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-purple-900/40 font-body">
-                    {miniGameLegends.map((item) => (
-                      <tr key={item.game} className="hover:bg-purple-950/40 transition-colors">
-                        <td className="py-2.5 font-display font-black text-white">{item.game}</td>
-                        <td className="py-2.5 font-mono text-yellow-400 font-bold">{item.score}</td>
-                        <td className="py-2.5 text-slate-300">{item.topScorer}</td>
-                        <td className="py-2.5 text-right font-display font-black text-cyan-300">{item.yourScore}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="p-3.5 rounded-xl bg-[#160b33] border border-purple-700/60">
+                  <span className="text-xs font-mono text-slate-300 uppercase block">PIXEL RUNNER</span>
+                  <span className="font-display text-lg font-black text-yellow-300">{runnerHigh ? `${runnerHigh}m` : '0m'}</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-[#160b33] border border-purple-700/60">
+                  <span className="text-xs font-mono text-slate-300 uppercase block">RETRO SNAKE</span>
+                  <span className="font-display text-lg font-black text-emerald-300">{snakeHigh ? `${snakeHigh} pts` : '0 pts'}</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-[#160b33] border border-purple-700/60">
+                  <span className="text-xs font-mono text-slate-300 uppercase block">QUICK REFLEX</span>
+                  <span className="font-display text-lg font-black text-cyan-300">{reflexBest ? `${reflexBest}ms` : '--'}</span>
+                </div>
               </div>
             </div>
           </div>

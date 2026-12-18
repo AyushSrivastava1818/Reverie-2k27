@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc></url>
+  <url><loc>/events</loc></url>
+  <url><loc>/schedule</loc></url>
+  <url><loc>/sponsors</loc></url>
+  <url><loc>/gallery</loc></url>
+  <url><loc>/about</loc></url>
+  <url><loc>/faq</loc></url>
+  <url><loc>/team</loc></url>
+  <url><loc>/contact</loc></url>
+  <url><loc>/events/hackthechain</loc></url>
+  <url><loc>/events/carnival</loc></url>
+  <url><loc>/events/pronite</loc></url>
+  <url><loc>/events/faculty-fumble</loc></url>
+  <url><loc>/events/endeavour</loc></url>
+  <url><loc>/events/byte-break</loc></url>
+  <url><loc>/events/dsa-sprint</loc></url>
+  <url><loc>/events/tradex</loc></url>
+  <url><loc>/events/summit-league</loc></url>
+  <url><loc>/events/designx</loc></url>
+  <url><loc>/events/robo-soccer</loc></url>
+  <url><loc>/events/botanical-bid</loc></url>
+  <url><loc>/events/among-us</loc></url>
+  <url><loc>/events/band-night</loc></url>
+  <url><loc>/events/squid-game</loc></url>
+  <url><loc>/events/concert-night</loc></url>
+  <url><loc>/events/fashion-show</loc></url>
+  <url><loc>/events/dance-battle</loc></url>
+</urlset>

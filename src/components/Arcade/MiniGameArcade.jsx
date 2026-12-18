@@ -108,7 +108,7 @@ export function MiniGameArcade({ onClose, onOpenRewards, onSkipToSponsors }) {
                   onClick={() => handleSelectGame(g.id)}
                   className={`px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl font-display text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
                     isActive
-                      ? 'bg-gradient-to-r from-pink-600 to-purple-600 text-white shadow-lg shadow-pink-600/40 ring-1 ring-white/60 scale-105'
+                      ? 'bg-linear-to-r from-pink-600 to-purple-600 text-white shadow-lg shadow-pink-600/40 ring-1 ring-white/60 scale-105'
                       : 'bg-[#180e34] text-slate-300 hover:bg-purple-900 hover:text-white border border-purple-800'
                   }`}
                 >

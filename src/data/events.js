@@ -2,7 +2,7 @@ export const eventsData = [
   // --- FLAGSHIP EVENTS (4) ---
   {
     id: 'hackthechain',
-    date: 'Day 2 — Feb 27, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '10:00 AM - 10:00 AM (24H)',
     image: '/assets/events/hackthechain.jpg',
     title: 'HACKTHECHAIN',
@@ -10,8 +10,8 @@ export const eventsData = [
     zone: 'flagship',
     pipeColor: 'purple',
     tagline: 'INNOVATE. BUILD. IGNITE THE FUTURE.',
-    shortDesc: 'The biggest hackathon in Kota city, presented by the TechKnow Council with Round 1 code submission & Round 2 final showcase.',
-    description: 'The biggest hackathon in Kota city, presented by the TechKnow Council. This hackathon took place during the techno-management fest of IIIT Kota where it unfolded into two rounds: Round-1 (Code Submission) and Round-2 (Final Project Showcase), presenting their revolutionary ideas to a panel of judges. Innovation ignites future possibilities.',
+    shortDesc: 'Flagship 24-hour hackathon presented by TechKnow Council with Round 1 code submission & Round 2 final showcase.',
+    description: 'Flagship 24-hour hackathon presented by TechKnow Council during REVERIE 2K27 at IIIT Kota. It will unfold into two rounds: Round 1 (Code Submission) and Round 2 (Final Project Showcase), where teams will present their ideas to a panel of judges.',
     venue: 'Main Auditorium & CS Labs',
     teamSize: '2 - 4 Members',
     eligibility: 'Open to undergraduate and postgraduate students from all recognized colleges.',
@@ -26,12 +26,13 @@ export const eventsData = [
       { name: 'Shivang Singh', phone: '82798 16830' },
       { name: 'TechKnow Council Leads', role: 'Hackathon Organizing Team' }
     ],
-    registrationLink: 'https://unstop.com/hackathons/hackthechain',
-    status: 'Registration Open'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'carnival',
-    date: 'All 3 Days — Feb 26–28, 2027',
+    date: 'All 4 Days — Feb 18–21, 2027',
     time: '10:00 AM - 07:00 PM',
     image: '/assets/events/carnival.jpg',
     title: 'CARNIVAL',
@@ -54,12 +55,13 @@ export const eventsData = [
       { name: 'Virag Jain', phone: '6376 069 193' },
       { name: 'Carnival Operations Team', role: 'Student Council' }
     ],
-    registrationLink: 'https://techknowcouncil.com/carnival',
-    status: 'Open Stalls'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'pronite',
-    date: 'Day 3 — Feb 28, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '07:30 PM - 11:00 PM',
     image: '/assets/events/pronite.jpg',
     title: 'PRONITE',
@@ -82,12 +84,13 @@ export const eventsData = [
       { name: 'Avinash Galam', phone: '89518 17574' },
       { name: 'Pronite Hospitality Team', role: 'TechKnow PR' }
     ],
-    registrationLink: 'https://techknowcouncil.com/pronite-pass',
-    status: 'Passes Live'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'faculty-fumble',
-    date: 'Day 3 — Feb 28, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '04:00 PM - 06:00 PM',
     image: '/assets/events/faculty-fumble.jpg',
     title: 'FACULTY FUMBLE',
@@ -110,14 +113,15 @@ export const eventsData = [
       { name: 'Vinayak Pokhariya', phone: '79768 66911' },
       { name: 'Faculty Relations Committee', role: 'TechKnow Council' }
     ],
-    registrationLink: 'https://techknowcouncil.com/faculty-fumble',
-    status: 'Invitational'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
 
   // --- TECHNICAL EVENTS (7) ---
   {
     id: 'endeavour',
-    date: 'Day 3 — Feb 28, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '10:00 AM - 01:00 PM',
     image: '/assets/events/endeavour.jpg',
     title: 'ENDEAVOUR',
@@ -140,12 +144,13 @@ export const eventsData = [
       { name: 'Shivang Singh', phone: '82798 16830' },
       { name: 'Coding Club Leads', role: 'Technical Society' }
     ],
-    registrationLink: 'https://unstop.com/competitions/endeavour-iiitkota',
-    status: 'Registration Open'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'byte-break',
-    date: 'Day 2 — Feb 27, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '11:30 AM - 01:30 PM',
     image: '/assets/events/byte-break.jpg',
     title: 'BYTE-BREAK',
@@ -168,12 +173,13 @@ export const eventsData = [
       { name: 'Virag Jain', phone: '6376 069 193' },
       { name: 'Hardware & IoT Club', role: 'Event Team' }
     ],
-    registrationLink: 'https://unstop.com/competitions/byte-break-iiitk',
-    status: 'Slot Booking'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'dsa-sprint',
-    date: 'Day 1 — Feb 26, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '11:00 AM - 01:30 PM',
     image: '/assets/events/dsa-sprint.png',
     title: 'DSA SPRINT',
@@ -195,12 +201,13 @@ export const eventsData = [
     coordinators: [
       { name: 'Shivang Singh', phone: '82798 16830' }
     ],
-    registrationLink: 'https://unstop.com/hackathons/dsa-sprint',
-    status: 'Registration Open'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'tradex',
-    date: 'Day 3 — Feb 28, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '01:30 PM - 03:30 PM',
     image: '/assets/events/tradex.png',
     title: 'TRADEX',
@@ -222,12 +229,13 @@ export const eventsData = [
     coordinators: [
       { name: 'Avinash Galam', phone: '89518 17574' }
     ],
-    registrationLink: 'https://unstop.com/competitions/tradex-simulation',
-    status: 'Registration Open'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'summit-league',
-    date: 'Day 2 — Feb 27, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '03:30 PM - 06:30 PM',
     image: '/assets/events/summit-league.jpg',
     title: 'SUMMIT LEAGUE',
@@ -249,12 +257,13 @@ export const eventsData = [
     coordinators: [
       { name: 'Virag Jain', phone: '6376 069 193' }
     ],
-    registrationLink: 'https://unstop.com/competitions/summit-league-esports',
-    status: 'Brackets Filling'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'designx',
-    date: 'Day 3 — Feb 28, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '11:00 AM - 01:00 PM',
     image: '/assets/events/designx.png',
     title: 'DESIGNX',
@@ -276,12 +285,13 @@ export const eventsData = [
     coordinators: [
       { name: 'Vinayak Pokhariya', phone: '79768 66911' }
     ],
-    registrationLink: 'https://unstop.com/workshops/designx-iiitk',
-    status: 'Registration Open'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'robo-soccer',
-    date: 'Day 2 — Feb 27, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '02:00 PM - 05:00 PM',
     image: '/assets/events/robo-soccer.jpg',
     title: 'ROBO SOCCER',
@@ -303,14 +313,15 @@ export const eventsData = [
     coordinators: [
       { name: 'Shivang Singh', phone: '82798 16830' }
     ],
-    registrationLink: 'https://unstop.com/competitions/robo-soccer-iiitk',
-    status: 'Registration Open'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
 
   // --- CULTURAL EVENTS (7) ---
   {
     id: 'botanical-bid',
-    date: 'Day 1 — Feb 26, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '02:00 PM - 04:00 PM',
     image: '/assets/events/botanical-bid.jpg',
     title: 'BOTANICAL BID',
@@ -332,12 +343,13 @@ export const eventsData = [
     coordinators: [
       { name: 'Vinayak Pokhariya', phone: '79768 66911' }
     ],
-    registrationLink: 'https://techknowcouncil.com/botanical-bid',
-    status: 'Registration Open'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'among-us',
-    date: 'Day 1 — Feb 26, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '04:30 PM - 06:30 PM',
     image: '/assets/events/among-us.jpg',
     title: 'AMONG US',
@@ -359,12 +371,13 @@ export const eventsData = [
     coordinators: [
       { name: 'Virag Jain', phone: '6376 069 193' }
     ],
-    registrationLink: 'https://techknowcouncil.com/among-us-live',
-    status: 'Registration Open'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'band-night',
-    date: 'Day 1 — Feb 26, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '07:00 PM - 10:00 PM',
     image: '/assets/events/band-night.jpg',
     title: 'BAND NIGHT',
@@ -386,12 +399,13 @@ export const eventsData = [
     coordinators: [
       { name: 'Avinash Galam', phone: '89518 17574' }
     ],
-    registrationLink: 'https://unstop.com/competitions/band-night-reverie',
-    status: 'Shortlisting Bands'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'squid-game',
-    date: 'Day 3 — Feb 28, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '03:00 PM - 05:00 PM',
     image: '/assets/events/squid-game.jpg',
     title: 'SQUID GAME',
@@ -413,12 +427,13 @@ export const eventsData = [
     coordinators: [
       { name: 'Shivang Singh', phone: '82798 16830' }
     ],
-    registrationLink: 'https://techknowcouncil.com/squid-game-reverie',
-    status: 'Registration Open'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'concert-night',
-    date: 'Day 2 — Feb 27, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '08:45 PM - 10:30 PM',
     image: '/assets/events/concert-night.jpg',
     title: 'CONCERT NIGHT',
@@ -441,12 +456,13 @@ export const eventsData = [
       { name: 'Avinash Galam', phone: '89518 17574' },
       { name: 'Cultural Council Organizers', role: 'Event Leads' }
     ],
-    registrationLink: 'https://techknowcouncil.com/concert-night',
-    status: 'Lineup Confirmed'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'fashion-show',
-    date: 'Day 2 — Feb 27, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '07:00 PM - 08:30 PM',
     image: '/assets/events/fashion-show.jpg',
     title: 'FASHION SHOW',
@@ -468,12 +484,13 @@ export const eventsData = [
     coordinators: [
       { name: 'Vinayak Pokhariya', phone: '79768 66911' }
     ],
-    registrationLink: 'https://unstop.com/competitions/reverie-fashion-show',
-    status: 'Team Submissions'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   },
   {
     id: 'dance-battle',
-    date: 'Day 3 — Feb 28, 2027',
+    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
     time: '05:00 PM - 06:45 PM',
     image: '/assets/events/dance-battle.jpg',
     title: 'DANCE BATTLE',
@@ -495,8 +512,9 @@ export const eventsData = [
     coordinators: [
       { name: 'Virag Jain', phone: '6376 069 193' }
     ],
-    registrationLink: 'https://unstop.com/competitions/dance-battle-iiitk',
-    status: 'Registration Open'
+    registrationLink: null,
+    registrationDeadline: 'TBA',
+    status: 'Registration Opening Soon'
   }
 ];
 

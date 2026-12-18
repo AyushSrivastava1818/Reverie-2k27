@@ -30,8 +30,8 @@ export class StartingKingdomScene extends BaseKingdomScene {
       title: 'AVATAR SKINS',
       category: 'flagship',
       tagline: 'CUSTOMIZE YOUR FESTIVAL HERO',
-      shortDesc: 'Choose between Classic Mario, Cyber Neon, Golden Champion, Synthwave Punk, or REVERIE Special Edition skins!',
-      description: 'Switch between 5 high-definition retro hero skins: Classic Mario, Cyber Neon Explorer, Golden Champion, Synthwave Punk, and the Cosmic REVERIE Special Edition.',
+      shortDesc: 'Choose between Pixelverse Mascot, Cyber Neon, Golden Champion, Synthwave Punk, or REVERIE Special Edition skins!',
+      description: 'Switch between 5 high-definition retro hero skins: Pixelverse Mascot, Cyber Neon Explorer, Golden Champion, Synthwave Punk, and the Cosmic REVERIE Special Edition.',
       customModal: 'skins'
     };
     this.addEventPortal(240, this.groundY, wardrobeData);
@@ -140,19 +140,19 @@ export class StartingKingdomScene extends BaseKingdomScene {
     });
 
     // -------------------------------------------------------------------------
-    // 4. PLATFORMING COURSE — PLACED CLEANLY AT x = 1140+ (FAR BEYOND THE ARCH!)
+    // 4. PLATFORMING COURSE — PLACED CLEANLY AT x = 1300+ (PAST THE HUB PIPE!)
     // -------------------------------------------------------------------------
-    this.addQuestionBlock(1140, 410);
-    this.addQuestionBlock(1190, 410);
-    this.addCoinsInRow(1140, 350, 2, 50);
+    this.addQuestionBlock(1300, 410);
+    this.addQuestionBlock(1350, 410);
+    this.addCoinsInRow(1300, 350, 2, 50);
 
     // 5. Signature jumpable bouncy mushroom platform (spring jump!)
-    this.addMushroomPlatform(1340, this.groundY);
-    this.addCoin(1340, 420);
+    this.addMushroomPlatform(1490, this.groundY);
+    this.addCoin(1490, 420);
 
     // 6. Elevated scenic platform with coins
-    this.createElevatedPlatform(1540, 420, 4, 'grass');
-    this.addCoinsInRow(1560, 360, 3, 48);
+    this.createElevatedPlatform(1640, 420, 4, 'grass');
+    this.addCoinsInRow(1660, 360, 3, 48);
 
     // -------------------------------------------------------------------------
     // 7. FESTIVAL INFORMATIONAL PAVILIONS
@@ -168,10 +168,11 @@ export class StartingKingdomScene extends BaseKingdomScene {
       venue: 'IIIT Kota Ranpur Campus',
       teamSize: 'All Colleges Welcome',
       eligibility: 'Open to All Students',
-      prizePool: '₹1.5 Lakhs+',
-      rules: ['Experience 18+ events', 'Network with industry leaders', 'Compete across tech and culture'],
-      coordinators: [{ name: 'TechKnow Council', phone: 'techknowcouncil.com' }],
-      registrationLink: 'https://techknowcouncil.com'
+      prizePool: 'Official 2K27 Prizes TBA',
+      rules: ['Experience 18 events across tech and culture', 'Dates: Feb 18–21, 2027 (IIIT Kota)', 'Contact: iiitkotareverie@gmail.com'],
+      coordinators: [{ name: 'TechKnow Council', role: 'techknow@iiitkota.ac.in' }],
+      registrable: false,
+      registrationLink: null
     };
     this.addEventPortal(1840, this.groundY, aboutReverieData);
 
@@ -200,11 +201,19 @@ export class StartingKingdomScene extends BaseKingdomScene {
     };
     this.addEventPortal(2160, this.groundY, aboutKotaData);
 
+    // Express Hub Pipe right to the right of the REVERIE board (Games & All Arenas)
+    this.addWarpPipe(1120, this.groundY, {
+      color: 'cyan',
+      targetScene: 'hub',
+      destinationName: 'GAMES & ARENAS',
+      spawnPoint: { x: 160, y: this.groundY - 60 }
+    });
+
     // -------------------------------------------------------------------------
     // 8. FOUR GRAND WARP PIPES TO FESTIVAL KINGDOMS
     // -------------------------------------------------------------------------
     // 1. GREEN PIPE -> TECH KINGDOM
-    this.addWarpPipe(2420, this.groundY, {
+    this.addWarpPipe(2320, this.groundY, {
       color: 'green',
       targetScene: 'TechKingdomScene',
       destinationName: 'TECH REALM',
@@ -212,15 +221,15 @@ export class StartingKingdomScene extends BaseKingdomScene {
     });
 
     // 2. PINK PIPE -> CULTURE KINGDOM
-    this.addWarpPipe(2660, this.groundY, {
+    this.addWarpPipe(2520, this.groundY, {
       color: 'pink',
       targetScene: 'CultureKingdomScene',
       destinationName: 'CULTURE REALM',
       spawnPoint: { x: 160, y: this.groundY - 60 }
     });
 
-    // 3. GOLD ARCADE PIPE -> RETRO ARCADE UNIVERSE (Replaced Flagship tunnel!)
-    this.addWarpPipe(2900, this.groundY, {
+    // 3. GOLD ARCADE PIPE -> RETRO ARCADE UNIVERSE
+    this.addWarpPipe(2720, this.groundY, {
       color: 'yellow',
       targetScene: 'arcade',
       isArcade: true,
@@ -229,7 +238,7 @@ export class StartingKingdomScene extends BaseKingdomScene {
     });
 
     // 4. WHITE PIPE -> FESTIVAL PLAZA
-    this.addWarpPipe(3140, this.groundY, {
+    this.addWarpPipe(2920, this.groundY, {
       color: 'white',
       targetScene: 'FestivalPlazaScene',
       destinationName: 'FESTIVAL PLAZA',
@@ -242,25 +251,13 @@ export class StartingKingdomScene extends BaseKingdomScene {
     // End-of-level Victory Flagpole
     this.add.image(3300, this.groundY, 'flag').setOrigin(0.5, 1);
 
-    // SECRET BONUS VAULT WARP PIPE (Easter Egg past the flagpole!)
-    const secretPipe = this.addWarpPipe(3400, this.groundY, {
-      color: 'gold',
+    // SECRET BONUS VAULT PORTAL (Camouflaged Easter Egg past the flagpole!)
+    this.addWarpPipe(3400, this.groundY, {
+      color: 'green',
+      hidden: true,
       targetScene: 'SecretBonusRoomScene',
       destinationName: '8-BIT SECRET VAULT',
       spawnPoint: { x: 140, y: this.groundY - 60 }
-    });
-
-    // Golden glow behind secret pipe
-    const secretGlow = this.add.circle(3400, this.groundY - 30, 24, 0xfbbf24, 0.45);
-    secretGlow.setDepth(-1);
-    this.tweens.add({
-      targets: secretGlow,
-      scaleX: 1.4,
-      scaleY: 1.4,
-      alpha: 0.15,
-      duration: 1000,
-      yoyo: true,
-      repeat: -1
     });
   }
 }

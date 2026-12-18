@@ -27,11 +27,13 @@ export class BaseKingdomScene extends Phaser.Scene {
   init(data) {
     this.spawnData = data || {};
     this.isTransitioning = false;
+    this.isGamePaused = false;
     this.pipes = [];
     this.eventPortals = [];
     this.collectibles = [];
     this.npcs = [];
     this.props = [];
+    this.clouds = [];
   }
 
   createBaseWorld(theme = 'grass', zoneName = 'ZONE') {
@@ -75,6 +77,9 @@ export class BaseKingdomScene extends Phaser.Scene {
 
     // Listen to resize
     this.scale.on('resize', this.handleResize, this);
+
+    // Ensure scene cleanup runs when Phaser shuts down or restarts this scene
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
 
     // Proximity check timer
     this.time.addEvent({
@@ -231,19 +236,24 @@ export class BaseKingdomScene extends Phaser.Scene {
     };
     const bgKey = masterBgMap[theme] || 'bg_starting_master';
 
-    // Tile the master artwork horizontally across the world
-    // 1920x1080 scaled to 1280x720 matches worldHeight (720px) perfectly
-    const tileW = 1278; // 2px overlap eliminates seam
+    // Tile the master artwork horizontally across the world with alternating flipX
+    // so non-seamless panoramas meet edge-to-edge without any vertical seam.
+    const tileW = 1278; // 2px overlap eliminates hairline gaps
+    let tileIdx = 0;
     for (let x = 0; x < this.worldWidth + 1200; x += tileW) {
       const bgImg = this.add.image(x, 0, bgKey);
       bgImg.setOrigin(0, 0);
       bgImg.setDisplaySize(1280, 720);
+      if (tileIdx % 2 === 1) {
+        bgImg.setFlipX(true);
+      }
       bgImg.setScrollFactor(0.22, 0.08);
       bgImg.setDepth(-16);
 
       if (theme === 'flagship') {
         bgImg.setTint(0xffd166);
       }
+      tileIdx++;
     }
 
     // -------------------------------------------------------------------------
@@ -461,7 +471,7 @@ export class BaseKingdomScene extends Phaser.Scene {
     capPlatform.refreshBody();
 
     // Bouncy feel when player lands on mushroom
-    this.physics.add.collider(this.player, capPlatform, (player, plat) => {
+    this.physics.add.collider(this.player, capPlatform, (player, _plat) => {
       if (player.body.touching.down && (this.keys.W.isDown || this.keys.SPACE.isDown || player.mobileInput.jump)) {
         player.setVelocityY(-660); // Spring jump!
         soundEngine.playJump();

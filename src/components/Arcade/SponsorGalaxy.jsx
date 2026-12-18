@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Play, Pause, RotateCcw, Award, ExternalLink, ChevronRight, 
-  Zap, Target, Heart, CheckCircle2, X, Eye, Gift, Coins
+  Zap, Target, Heart, CheckCircle2, X, Eye, Gift
 } from 'lucide-react';
 import { pastSponsors } from '../../data/sponsors';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { achievementSystem } from '../../game/systems/AchievementSystem';
 import confetti from 'canvas-confetti';
 
-export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, onSelectSponsor, onClose, onAdvanceStage, onBackToMap }) {
+export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSponsor, onClose, onAdvanceStage, onBackToMap }) {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
 
@@ -17,7 +17,7 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, onSelectSponso
   const [isPaused, setIsPaused] = useState(false);
   const [score, setScore] = useState(0);
   const [health, setHealth] = useState(3);
-  const [level, setLevel] = useState(1);
+  const [_level, setLevel] = useState(1);
   const [gameOver, setGameOver] = useState(false);
   const [victory, setVictory] = useState(false);
   const [unlockedSponsors, setUnlockedSponsors] = useState([]);
@@ -178,7 +178,7 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, onSelectSponso
 
     const loop = () => {
       const now = Date.now();
-      const dt = Math.min(32, now - lastTime);
+      const _dt = Math.min(32, now - lastTime);
       lastTime = now;
 
       const cw = canvas.width;
@@ -315,7 +315,7 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, onSelectSponso
               setScore(st.score);
 
               // Register Unlock & Award Coins
-              const isNewlyUnlocked = !st.unlockedNames.has(t.sponsor.name);
+              const _isNewlyUnlocked = !st.unlockedNames.has(t.sponsor.name);
               st.unlockedNames.add(t.sponsor.name);
               setUnlockedSponsors(prev => {
                 if (prev.some(p => p.name === t.sponsor.name)) return prev;
@@ -334,7 +334,7 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, onSelectSponso
                 achievementSystem.addBonusCoins(50);
                 try {
                   confetti({ particleCount: 80, spread: 90, origin: { y: 0.4 } });
-                } catch(e) {}
+                } catch {}
               }
 
               // Powerup Drop (35% chance)
@@ -579,7 +579,7 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, onSelectSponso
         if (img && img.complete && img.naturalWidth > 0) {
           try {
             ctx.drawImage(img, logoX + 4, logoY + 4, logoSize - 8, logoSize - 8);
-          } catch(e) {}
+          } catch {}
         } else {
           // Fallback initial
           ctx.fillStyle = '#0f172a';
@@ -780,7 +780,7 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, onSelectSponso
             </span>
             <div className="w-16 h-1.5 rounded-full bg-slate-800 overflow-hidden">
               <div 
-                className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all"
+                className="h-full bg-linear-to-r from-cyan-400 to-emerald-400 rounded-full transition-all"
                 style={{ width: `${(unlockedSponsors.length / pastSponsors.length) * 100}%` }}
               />
             </div>

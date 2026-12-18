@@ -1,18 +1,19 @@
 import React, { useState } from 'react';
 import { SonicStageSelector } from './SonicStageSelector';
-import { MarioEventBlocks } from './MarioEventBlocks';
 import { SponsorGalaxy } from './SponsorGalaxy';
-import { SpaceInvadersSponsors } from './SpaceInvadersSponsors';
 import { PacmanScheduleMaze } from './PacmanScheduleMaze';
 import { RpgFaqSanctuary } from './RpgFaqSanctuary';
 import { VictoryStageClear } from './VictoryStageClear';
 import { soundEngine } from '../../game/systems/SoundEngine';
-import { Sparkles, Coins, Zap } from 'lucide-react';
+import { eventBus } from '../../game/EventBus';
+import { Sparkles, Coins } from 'lucide-react';
 
 export function ArcadeAdventureModal({
   initialStage = 1,
   initialView = 'world-map',
+  isInGame = false,
   onClose,
+  onMainMenu,
   onSelectEvent,
   onOpenFullDirectory
 }) {
@@ -23,8 +24,11 @@ export function ArcadeAdventureModal({
   const [soundMuted, setSoundMuted] = useState(soundEngine.muted);
 
   React.useEffect(() => {
-    if (initialView) setCurrentView(initialView);
-  }, [initialView]);
+    eventBus.emit('game-paused', true);
+    return () => {
+      eventBus.emit('game-paused', false);
+    };
+  }, []);
 
   React.useEffect(() => {
     if (initialStage) setSelectedMapStage(initialStage);
@@ -53,7 +57,7 @@ export function ArcadeAdventureModal({
       <div className="relative w-full max-w-6xl h-[98vh] flex flex-col bg-[#05020c] border-[5px] border-[#2e2640] rounded-3xl shadow-[0_0_90px_rgba(168,85,247,0.7)] overflow-hidden">
         
         {/* 1. TOP ILLUMINATED ARCADE CABINET MARQUEE */}
-        <div className="flex-shrink-0 flex items-center justify-between px-3 sm:px-6 py-2 bg-gradient-to-r from-[#18092e] via-[#2d1252] to-[#18092e] border-b-[3px] border-[#fbbf24] shadow-lg">
+        <div className="shrink-0 flex items-center justify-between px-3 sm:px-6 py-2 bg-linear-to-r from-[#18092e] via-[#2d1252] to-[#18092e] border-b-[3px] border-[#fbbf24] shadow-lg">
           
           {/* Left Speaker Grill & Chaser LEDs */}
           <div className="flex items-center gap-2">
@@ -77,20 +81,32 @@ export function ArcadeAdventureModal({
             <Sparkles size={16} className="text-yellow-400 animate-spin" />
           </div>
 
-          {/* Right Coin Counter & Close Button */}
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-black/60 border border-yellow-500/50">
-              <Coins size={13} className="text-yellow-400" />
-              <span className="font-['Press_Start_2P'] text-[8px] text-yellow-300">CREDITS: 99</span>
-            </div>
+          {/* Right Coin Counter & Navigation Buttons */}
+          <div className="flex items-center gap-2">
+            {onMainMenu && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playBlip();
+                  onMainMenu();
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-purple-950 hover:bg-purple-800 border border-purple-400/70 text-purple-100 font-display font-bold text-xs cursor-pointer"
+              >
+                Main Menu
+              </button>
+            )}
 
             {onClose && (
               <button
-                onClick={onClose}
-                className="px-2.5 py-1 rounded-lg bg-red-950 border border-red-500 text-red-300 hover:bg-red-900 font-bold text-xs cursor-pointer shadow-[0_0_10px_rgba(239,68,68,0.5)]"
-                title="Close Cabinet"
+                type="button"
+                onClick={() => {
+                  soundEngine.playBlip();
+                  onClose();
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-red-950 border border-red-500 text-red-200 hover:bg-red-900 font-display font-bold text-xs cursor-pointer shadow-[0_0_10px_rgba(239,68,68,0.5)]"
+                title={isInGame ? 'Back to Game Arena' : 'Close Arcade'}
               >
-                ✕ EXIT
+                {isInGame ? '← Back to Arena' : '✕ Exit'}
               </button>
             )}
           </div>
@@ -98,7 +114,7 @@ export function ArcadeAdventureModal({
 
         {/* 2. CRT SCANLINE EFFECT (TOGGLEABLE) */}
         {crtEnabled && (
-          <div className="absolute inset-0 z-50 pointer-events-none opacity-25 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.7)_50%)] bg-[length:100%_4px]" />
+          <div className="absolute inset-0 z-50 pointer-events-none opacity-25 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.7)_50%)] bg-size-[100%_4px]" />
         )}
 
         {/* 3. MAIN ARCADE MONITOR DISPLAY */}
