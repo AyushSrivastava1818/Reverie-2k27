@@ -72,14 +72,14 @@ function createInitialState() {
       y: 9 * TILE + TILE / 2,
       dir: 'left',
       nextDir: 'left',
-      speed: 2.8,
+      speed: 105, // pixels per second (frame-rate independent)
       mouth: 0.25,
       mouthDir: 1
     },
     ghosts: [
-      { name: 'Blinky', color: '#ef4444', col: 10, row: 6, x: 10 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'left', speed: 2.1 },
-      { name: 'Pinky', color: '#ec4899', col: 9, row: 6, x: 9 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'up', speed: 2.0 },
-      { name: 'Inky', color: '#06b6d4', col: 11, row: 6, x: 11 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'right', speed: 1.9 }
+      { name: 'Blinky', color: '#ef4444', col: 10, row: 6, x: 10 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'left', speed: 82 },
+      { name: 'Pinky', color: '#ec4899', col: 9, row: 6, x: 9 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'up', speed: 76 },
+      { name: 'Inky', color: '#06b6d4', col: 11, row: 6, x: 11 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'right', speed: 72 }
     ],
     frightUntil: 0,
     score: 0,
@@ -175,8 +175,9 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
       st.ghosts[2].lastTurnRow = -1;
     };
 
-    const moveEntity = (ent, grid, isPac, pacTarget, frightened) => {
+    const moveEntity = (ent, grid, isPac, pacTarget, frightened, dt) => {
       const spd = frightened && !isPac ? ent.speed * 0.65 : ent.speed;
+      const step = spd * dt;
 
       // Instant 180-degree reversal for responsive Pac-Man controls
       if (isPac && ent.nextDir && ent.nextDir === OPP[ent.dir]) {
@@ -189,7 +190,8 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
       const centerRow = Math.floor(ent.y / TILE);
       const cx = centerCol * TILE + TILE / 2;
       const cy = centerRow * TILE + TILE / 2;
-      const atCenter = Math.abs(ent.x - cx) <= spd * 0.65 && Math.abs(ent.y - cy) <= spd * 0.65;
+      const snapTol = Math.max(step * 0.85, 1.5);
+      const atCenter = Math.abs(ent.x - cx) <= snapTol && Math.abs(ent.y - cy) <= snapTol;
       const isNewTile = ent.lastTurnCol !== centerCol || ent.lastTurnRow !== centerRow;
 
       if (atCenter && (isNewTile || (isPac && ent.stopped))) {
@@ -237,15 +239,19 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
       if (isPac && ent.stopped) return;
 
       const d = DIRS[ent.dir];
-      ent.x += d.dx * spd;
-      ent.y += d.dy * spd;
+      ent.x += d.dx * step;
+      ent.y += d.dy * step;
 
       // Wrap-around tunnel
       if (ent.x < -TILE / 2) ent.x = COLS * TILE + TILE / 2;
       if (ent.x > COLS * TILE + TILE / 2) ent.x = -TILE / 2;
     };
 
-    const tick = () => {
+    let lastTs = 0;
+    const tick = (timestamp) => {
+      const dt = lastTs ? Math.min((timestamp - lastTs) / 1000, 0.05) : 1 / 60;
+      lastTs = timestamp;
+
       const st = stateRef.current;
       if (!st) {
         rafRef.current = requestAnimationFrame(tick);
@@ -262,10 +268,10 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
 
       if (!paused && !st.over && !st.won) {
         const p = st.pacman;
-        moveEntity(p, st.grid, true, null, false);
+        moveEntity(p, st.grid, true, null, false, dt);
 
-        // Mouth animation
-        p.mouth += 0.03 * p.mouthDir;
+        // Mouth animation (frame-rate independent)
+        p.mouth += 1.6 * dt * p.mouthDir;
         if (p.mouth > 0.35 || p.mouth < 0.05) p.mouthDir *= -1;
 
         // Eat pellets
@@ -308,7 +314,7 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
 
         // Move Ghosts & Check Collisions
         for (const g of st.ghosts) {
-          moveEntity(g, st.grid, false, p, frightened);
+          moveEntity(g, st.grid, false, p, frightened, dt);
           const dist = Math.hypot(g.x - p.x, g.y - p.y);
           if (dist < TILE * 0.65) {
             if (frightened) {
