@@ -200,7 +200,7 @@ export function StartScreen({
   ];
 
   return (
-    <div ref={containerRef} className="relative z-20 w-full flex-1 min-h-[calc(100vh-4rem)] flex items-center justify-center bg-[#070216] overflow-x-hidden select-none animate-fadeIn">
+    <div ref={containerRef} className="relative z-20 w-full flex-1 min-h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-4rem)] sm:min-h-0 flex items-center justify-center bg-[#070216] overflow-x-hidden select-none animate-fadeIn">
       
       {/* --------------------------------------------------------------------- */}
       {/* 1. Ambient Cosmic Starfield & Three.js 3D Floating Voxel Cubes */}

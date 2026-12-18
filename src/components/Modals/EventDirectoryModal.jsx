@@ -45,11 +45,11 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 bg-black/90 backdrop-blur-lg">
       <div className="relative w-[96vw] max-w-5xl h-[90vh] flex flex-col bg-[#080514] border-2 sm:border-3 border-purple-500 rounded-2xl shadow-2xl shadow-purple-500/25 overflow-hidden">
         {/* Header with REVERIE Brand */}
-        <div className="flex items-center justify-between p-5 sm:p-7 border-b border-purple-900/60 bg-[#120826]">
-          <div className="space-y-1">
-            <div className="flex items-center gap-3">
-              <img src="/assets/branding/reverie_logo.png" alt="REVERIE" className="h-6 w-auto object-contain" />
-              <h2 className="font-display text-xl sm:text-3xl font-black text-white">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 p-4 sm:p-6 border-b border-purple-900/60 bg-[#120826] shrink-0">
+          <div className="space-y-1 min-w-0">
+            <div className="flex items-center gap-2.5">
+              <img src="/assets/branding/reverie_logo.png" alt="REVERIE" className="h-5 sm:h-6 w-auto object-contain shrink-0" />
+              <h2 className="font-display text-lg sm:text-3xl font-black text-white truncate">
                 2K27 EVENT DIRECTORY
               </h2>
             </div>
@@ -57,7 +57,7 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
               {eventsData.length} Competitions &amp; Festival Experiences • IIIT Kota
             </p>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 shrink-0 ml-auto">
             {/* View Mode Switcher */}
             <div className="p-1 rounded-xl bg-purple-950/80 border border-purple-600/60 flex items-center gap-1">
               <button
@@ -108,7 +108,7 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
             {/* Filter & Search Bar */}
             <div className="p-4 sm:p-5 bg-[#100722] border-b border-purple-900/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5 shrink-0">
           {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
             {[
               { id: 'all', label: `ALL EVENTS (${categoryCounts.all})` },
               { id: 'flagship', label: `FLAGSHIP (${categoryCounts.flagship})` },

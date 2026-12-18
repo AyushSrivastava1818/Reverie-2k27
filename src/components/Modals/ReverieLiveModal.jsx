@@ -42,17 +42,17 @@ export function ReverieLiveModal({ onClose, onSelectEvent }) {
         {/* ------------------------------------------------------------- */}
         {/* BALANCED TOP HEADER                                           */}
         {/* ------------------------------------------------------------- */}
-        <div className="flex items-center justify-between p-3 sm:px-6 sm:py-4 border-b border-purple-900/60 bg-[#120728] shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="p-2 sm:p-2.5 bg-emerald-950 border border-emerald-400 rounded-2xl text-emerald-400 shadow-md shadow-emerald-500/20">
-              <Radio size={22} className="animate-pulse" />
+        <div className="flex flex-wrap items-center justify-between gap-2.5 p-3 sm:px-6 sm:py-4 border-b border-purple-900/60 bg-[#120728] shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="p-2 sm:p-2.5 bg-emerald-950 border border-emerald-400 rounded-2xl text-emerald-400 shadow-md shadow-emerald-500/20 shrink-0">
+              <Radio size={20} className="animate-pulse" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="font-display text-base sm:text-xl text-white font-black tracking-wider uppercase">
+                <h2 className="font-display text-sm sm:text-xl text-white font-black tracking-wider uppercase truncate">
                   REVERIE LIVE SCHEDULE
                 </h2>
-                <span className="font-display text-[10px] bg-rose-950 text-rose-300 border border-rose-500/60 font-black px-2 py-0.5 rounded-full hidden sm:flex items-center gap-1">
+                <span className="font-display text-[10px] bg-rose-950 text-rose-300 border border-rose-500/60 font-black px-2 py-0.5 rounded-full hidden sm:flex items-center gap-1 shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping" />
                   FEB 18–21
                 </span>
@@ -63,7 +63,7 @@ export function ReverieLiveModal({ onClose, onSelectEvent }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0 ml-auto">
             {/* View Mode Switcher (Circuit vs Timeline) */}
             <div className="p-1 rounded-xl bg-purple-950/80 border border-purple-600/60 flex items-center gap-1">
               <button
@@ -118,7 +118,7 @@ export function ReverieLiveModal({ onClose, onSelectEvent }) {
             <div className="p-3 sm:px-6 sm:py-3 bg-[#0d0722] border-b border-purple-900/40 flex flex-wrap items-center justify-between gap-3 shrink-0">
               
               {/* Day Tabs */}
-              <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-purple-900/60">
+              <div className="flex flex-wrap items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-purple-900/60">
                 {[
                   { id: 'all', label: 'ALL DAYS' },
                   { id: '1', label: 'DAY 1 (FEB 18)' },

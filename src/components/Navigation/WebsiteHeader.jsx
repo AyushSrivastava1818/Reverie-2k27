@@ -138,8 +138,8 @@ export function WebsiteHeader({
         </span>
       </button>
 
-      {/* DESKTOP NAV */}
-      <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1.5 flex-wrap justify-center">
+      {/* DESKTOP NAV — single-row compact bar on xl+ (1280px+) so header stays 64px */}
+      <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1 flex-nowrap justify-center">
         {NAV_ITEMS.map((item) => {
           const IconComp = item.icon;
           return (
@@ -147,9 +147,9 @@ export function WebsiteHeader({
               key={item.label}
               type="button"
               onClick={() => handleNavClick(item.action)}
-              className={`px-2.5 py-2 min-h-9.5 rounded-xl border ${item.border} hover:text-white font-display text-xs font-bold tracking-wide flex items-center gap-1.5 transition cursor-pointer shadow-sm`}
+              className={`px-2 py-1.5 min-h-9 rounded-xl border ${item.border} hover:text-white font-display text-[11px] font-bold tracking-wide whitespace-nowrap flex items-center gap-1 transition cursor-pointer shadow-sm`}
             >
-              <IconComp size={14} className={item.color} />
+              <IconComp size={13} className={`${item.color} shrink-0`} />
               <span>{item.label}</span>
             </button>
           );
