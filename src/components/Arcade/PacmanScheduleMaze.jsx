@@ -72,14 +72,14 @@ function createInitialState() {
       y: 9 * TILE + TILE / 2,
       dir: 'left',
       nextDir: 'left',
-      speed: 105, // pixels per second (frame-rate independent)
+      speed: 126, // pixels per second (frame-rate independent)
       mouth: 0.25,
       mouthDir: 1
     },
     ghosts: [
-      { name: 'Blinky', color: '#ef4444', col: 10, row: 6, x: 10 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'left', speed: 82 },
-      { name: 'Pinky', color: '#ec4899', col: 9, row: 6, x: 9 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'up', speed: 76 },
-      { name: 'Inky', color: '#06b6d4', col: 11, row: 6, x: 11 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'right', speed: 72 }
+      { name: 'Blinky', color: '#ef4444', col: 10, row: 6, x: 10 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'left', speed: 98 },
+      { name: 'Pinky', color: '#ec4899', col: 9, row: 6, x: 9 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'up', speed: 91 },
+      { name: 'Inky', color: '#06b6d4', col: 11, row: 6, x: 11 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'right', speed: 86 }
     ],
     frightUntil: 0,
     score: 0,
