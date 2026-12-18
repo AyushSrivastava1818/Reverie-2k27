@@ -37,26 +37,33 @@ export class WarpPipe extends Phaser.GameObjects.Container {
     });
 
     // 3. Floating 16-Bit Arcade Marquee Sign
-    const signWidth = Math.max(180, this.destinationName.length * 8.5 + 36);
-    this.signContainer = scene.add.container(0, -128);
+    const cleanDest = this.destinationName.replace(/^WARP TUNNEL:\s*/i, '');
+    const signWidth = Math.max(190, cleanDest.length * 10 + 44);
+    this.signContainer = scene.add.container(0, -132);
 
     // Marquee frame with glowing border
-    this.signBg = scene.add.rectangle(0, 0, signWidth, 32, 0x090514, 0.95);
+    this.signBg = scene.add.rectangle(0, 0, signWidth, 38, 0x090514, 0.96);
     this.signBg.setStrokeStyle(2.5, rimColor);
     this.signContainer.add(this.signBg);
 
-    // Animated Header Tag
-    this.signTag = scene.add.text(0, -9, '⚡ WARP TUNNEL ⚡', {
-      fontFamily: '"Press Start 2P", monospace',
-      fontSize: '7px',
-      color: '#facc15'
+    // Crisp Portal Header Tag
+    const tagLabel = (this.isArcade || this.targetScene === 'hub')
+      ? '★ ARCADE PORTAL ★'
+      : '★ STAGE PORTAL ★';
+    this.signTag = scene.add.text(0, -10, tagLabel, {
+      fontFamily: 'Oxanium, system-ui, sans-serif',
+      fontSize: '9px',
+      fontStyle: 'bold',
+      color: '#facc15',
+      letterSpacing: 1
     }).setOrigin(0.5);
     this.signContainer.add(this.signTag);
 
     // Destination Name
-    this.signText = scene.add.text(0, 5, this.destinationName.replace('WARP TUNNEL: ', ''), {
-      fontFamily: '"Press Start 2P", monospace',
-      fontSize: '8px',
+    this.signText = scene.add.text(0, 6, cleanDest, {
+      fontFamily: 'Oxanium, system-ui, sans-serif',
+      fontSize: '12px',
+      fontStyle: 'bold',
       color: '#ffffff',
       align: 'center'
     }).setOrigin(0.5);
