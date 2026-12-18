@@ -365,7 +365,7 @@ export function StartScreen({
         <div 
           className="absolute inset-x-0 bottom-[2.5%] text-center text-xs tracking-widest uppercase font-display text-purple-200/90 font-bold"
         >
-          Feb 18–21, 2027 • 5 Stages • 18 Events • IIIT Kota
+          Feb 18–21, 2027 • 5 Stages • 15+ Events • IIIT Kota
         </div>
 
       </div>
@@ -409,7 +409,7 @@ export function StartScreen({
               4 DAYS • FEB 18–21
             </span>
             <span className="px-2.5 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/60 text-cyan-200 text-xs font-display font-bold tracking-wider flex items-center gap-1 shadow">
-              18 EVENTS
+              15+ EVENTS
             </span>
             <span className="px-2.5 py-1 rounded-full bg-purple-950/80 border border-purple-500/60 text-purple-200 text-xs font-display font-bold tracking-wider flex items-center gap-1 shadow">
               IIIT KOTA
@@ -464,7 +464,7 @@ export function StartScreen({
             className="w-full min-h-11 py-3 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-linear-to-r from-pink-500 via-rose-500 to-pink-600 border-2 border-pink-200 shadow-[0_4px_0_#831843,0_8px_20px_rgba(244,63,94,0.6)] active:translate-y-1 active:shadow-[0_1px_0_#831843]"
           >
             <Compass size={16} className="shrink-0 drop-shadow" />
-            <span className="drop-shadow">EXPLORE EVENTS (18)</span>
+            <span className="drop-shadow">EXPLORE EVENTS (15+)</span>
           </button>
 
           {/* SECONDARY: PLAY PIXELVERSE */}
@@ -584,7 +584,7 @@ export function StartScreen({
 
         {/* Mobile Footer Badge - Centered */}
         <div className="text-center font-display text-[8.5px] text-purple-300/80 font-bold uppercase tracking-widest pt-1 shrink-0">
-          ✦ 5 LIVING KINGDOMS • 18 EVENTS • IIIT KOTA ✦
+          ✦ 5 LIVING KINGDOMS • 15+ EVENTS • IIIT KOTA ✦
         </div>
 
       </div>
