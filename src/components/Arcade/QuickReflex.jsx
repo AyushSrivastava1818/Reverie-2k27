@@ -13,6 +13,7 @@ export function QuickReflex() {
   const startTimeRef = useRef(null);
 
   const startRound = () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
     soundEngine.playBlip();
     setGameState('waiting');
     setReactionTime(null);
@@ -21,15 +22,17 @@ export function QuickReflex() {
     // Random delay between 1.5s and 4s
     const delay = 1500 + Math.random() * 2500;
     timerRef.current = setTimeout(() => {
-      startTimeRef.current = Date.now();
+      startTimeRef.current = performance.now();
       setGameState('ready');
       soundEngine.playLaser();
     }, delay);
   };
 
   useEffect(() => {
-    const saved = localStorage.getItem('reverie_reflex_best');
-    if (saved) setBestTime(parseInt(saved, 10));
+    try {
+      const saved = localStorage.getItem('reverie_reflex_best');
+      if (saved) setBestTime(parseInt(saved, 10));
+    } catch {}
     startRound();
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
@@ -43,7 +46,7 @@ export function QuickReflex() {
       soundEngine.playHit();
       setGameState('early');
     } else if (gameState === 'ready') {
-      const elapsed = Date.now() - startTimeRef.current;
+      const elapsed = Math.max(1, Math.round(performance.now() - startTimeRef.current));
       setReactionTime(elapsed);
       setGameState('result');
       soundEngine.playFanfare();
@@ -58,10 +61,15 @@ export function QuickReflex() {
       achievementSystem.addBonusCoins(bonus);
 
       // Best time
-      if (!bestTime || elapsed < bestTime) {
-        setBestTime(elapsed);
-        localStorage.setItem('reverie_reflex_best', elapsed.toString());
-      }
+      setBestTime((prevBest) => {
+        if (!prevBest || elapsed < prevBest) {
+          try {
+            localStorage.setItem('reverie_reflex_best', String(elapsed));
+          } catch {}
+          return elapsed;
+        }
+        return prevBest;
+      });
     }
   };
 
@@ -88,7 +96,7 @@ export function QuickReflex() {
 
       {/* Main Interactive Screen */}
       <div 
-        onClick={handleTap}
+        onPointerDown={handleTap}
         className={`relative w-full flex-1 p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-colors duration-150 select-none ${
           gameState === 'waiting'
             ? 'bg-rose-950/70 border-rose-600'

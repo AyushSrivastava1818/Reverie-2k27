@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { 
   Play, RotateCcw, Bot, Guitar, Cpu, Trophy, Crown, Sparkles, 
   Coins, CheckCircle2 
 } from 'lucide-react';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { achievementSystem } from '../../game/systems/AchievementSystem';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../utils/confetti';
 
 const ICONS = [
   { name: 'KOTA BOT', icon: Bot, color: 'text-cyan-400 border-cyan-500' },
@@ -23,8 +23,13 @@ export function MemoryMatch() {
   const [moves, setMoves] = useState(0);
   const [gameWon, setGameWon] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const mismatchTimerRef = useRef(null);
 
-  const initGame = () => {
+  const initGame = useCallback(() => {
+    if (mismatchTimerRef.current) {
+      clearTimeout(mismatchTimerRef.current);
+      mismatchTimerRef.current = null;
+    }
     soundEngine.playBlip();
     const deck = [];
     ICONS.forEach((item, idx) => {
@@ -42,12 +47,15 @@ export function MemoryMatch() {
     setMoves(0);
     setGameWon(false);
     setIsPlaying(true);
-  };
+  }, []);
 
   // Auto start immediately
   useEffect(() => {
     initGame();
-  }, []);
+    return () => {
+      if (mismatchTimerRef.current) clearTimeout(mismatchTimerRef.current);
+    };
+  }, [initGame]);
 
   const handleCardClick = (index) => {
     if (!isPlaying || flipped.length >= 2 || flipped.includes(index) || matched.includes(cards[index].pairId)) {
@@ -70,16 +78,16 @@ export function MemoryMatch() {
             setGameWon(true);
             soundEngine.playFanfare();
             achievementSystem.addBonusCoins(15);
-            try {
-              confetti({ particleCount: 50, spread: 70, origin: { y: 0.4 } });
-            } catch {}
+            fireConfetti({ particleCount: 50, spread: 70, origin: { y: 0.4 } });
           }
           return next;
         });
         setFlipped([]);
       } else {
         // No match
-        setTimeout(() => {
+        if (mismatchTimerRef.current) clearTimeout(mismatchTimerRef.current);
+        mismatchTimerRef.current = setTimeout(() => {
+          mismatchTimerRef.current = null;
           setFlipped([]);
         }, 850);
       }

@@ -6,7 +6,7 @@ import {
 import { pastSponsors } from '../../data/sponsors';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { achievementSystem } from '../../game/systems/AchievementSystem';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../utils/confetti';
 
 export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSponsor, onClose, onAdvanceStage, onBackToMap }) {
   const canvasRef = useRef(null);
@@ -102,8 +102,16 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
     };
 
     handleResize();
+    let ro = null;
+    if (window.ResizeObserver && containerRef.current) {
+      ro = new ResizeObserver(handleResize);
+      ro.observe(containerRef.current);
+    }
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', handleResize);
+    };
   }, []);
 
   // Start / Restart game
@@ -167,7 +175,11 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
 
   // Main Canvas Loop
   useEffect(() => {
-    if (!isPlaying || isPaused || activeSponsorPopup) return;
+    if (!isPlaying || isPaused || activeSponsorPopup) {
+      stateRef.current.keys.left = false;
+      stateRef.current.keys.right = false;
+      return;
+    }
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -178,16 +190,17 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
 
     const loop = () => {
       const now = Date.now();
-      const _dt = Math.min(32, now - lastTime);
+      const dtMs = Math.min(32, now - lastTime);
       lastTime = now;
+      const dt60 = dtMs / 16.6667;
 
       const cw = canvas.width;
       const ch = canvas.height;
 
       // 1. UPDATE STARS & PLANETS
       st.stars.forEach(s => {
-        s.y += s.speed * (st.level === 1 ? 1 : st.level === 2 ? 1.4 : 1.8);
-        s.twinkle += 0.05;
+        s.y += s.speed * (st.level === 1 ? 1 : st.level === 2 ? 1.4 : 1.8) * dt60;
+        s.twinkle += 0.05 * dt60;
         if (s.y > ch) {
           s.y = 0;
           s.x = Math.random() * cw;
@@ -195,7 +208,7 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
       });
 
       st.planets.forEach(p => {
-        p.y += p.vy;
+        p.y += p.vy * dt60;
         if (p.y > ch + p.radius + 40) {
           p.y = -p.radius - 40;
           p.x = 40 + Math.random() * (cw - 80);
@@ -203,8 +216,8 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
       });
 
       // 2. PLAYER MOVEMENT
-      if (st.keys.left) st.player.x -= st.player.speed;
-      if (st.keys.right) st.player.x += st.player.speed;
+      if (st.keys.left) st.player.x -= st.player.speed * dt60;
+      if (st.keys.right) st.player.x += st.player.speed * dt60;
       st.player.x = Math.max(8, Math.min(cw - st.player.width - 8, st.player.x));
 
       // 3. SPAWN SPONSOR TARGETS (Large, visible alien carrier ships!)
@@ -229,8 +242,8 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
         });
       }
 
-      // 4. SPAWN FLOATING SPACE DEBRIS / ASTERODS OCCASIONALLY
-      if (Math.random() < 0.008 && st.debris.length < 3) {
+      // 4. SPAWN FLOATING SPACE DEBRIS / ASTEROIDS OCCASIONALLY
+      if (Math.random() < 0.008 * dt60 && st.debris.length < 3) {
         st.debris.push({
           x: 30 + Math.random() * (cw - 60),
           y: -30,
@@ -244,15 +257,15 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
 
       // 5. UPDATE LASERS
       st.lasers.forEach(l => {
-        l.x += l.vx;
-        l.y += l.vy;
+        l.x += l.vx * dt60;
+        l.y += l.vy * dt60;
       });
       st.lasers = st.lasers.filter(l => l.y > -30 && l.x > -10 && l.x < cw + 10);
 
       // 6. UPDATE DEBRIS
       st.debris.forEach(deb => {
-        deb.y += deb.speed;
-        deb.rotation += deb.rotSpeed;
+        deb.y += deb.speed * dt60;
+        deb.rotation += deb.rotSpeed * dt60;
 
         st.lasers.forEach(l => {
           const dx = l.x - deb.x;
@@ -281,9 +294,9 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
 
       // 7. UPDATE SPONSOR TARGETS & LASER COLLISIONS
       st.targets.forEach(t => {
-        t.y += t.speed;
-        t.x += Math.sin(now * 0.0025 + t.bobOffset) * 0.9;
-        if (t.hitFlash > 0) t.hitFlash -= 1;
+        t.y += t.speed * dt60;
+        t.x = Math.max(8, Math.min(cw - t.width - 8, t.x + Math.sin(now * 0.0025 + t.bobOffset) * 0.9 * dt60));
+        if (t.hitFlash > 0) t.hitFlash = Math.max(0, t.hitFlash - dt60);
 
         // Collision with Lasers
         st.lasers.forEach(l => {
@@ -332,9 +345,7 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
                 setVictory(true);
                 soundEngine.playFanfare();
                 achievementSystem.addBonusCoins(50);
-                try {
-                  confetti({ particleCount: 80, spread: 90, origin: { y: 0.4 } });
-                } catch {}
+                fireConfetti({ particleCount: 80, spread: 90, origin: { y: 0.4 } });
               }
 
               // Powerup Drop (35% chance)
@@ -388,7 +399,7 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
 
       // 8. UPDATE POWERUPS
       st.powerups.forEach(p => {
-        p.y += p.vy;
+        p.y += p.vy * dt60;
         if (
           p.x > st.player.x - 12 && p.x < st.player.x + st.player.width + 12 &&
           p.y > st.player.y - 12 && p.y < st.player.y + st.player.height + 12
@@ -411,9 +422,9 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
 
       // 9. UPDATE PARTICLES
       st.particles.forEach(pt => {
-        pt.x += pt.vx;
-        pt.y += pt.vy;
-        pt.life -= 1;
+        pt.x += pt.vx * dt60;
+        pt.y += pt.vy * dt60;
+        pt.life -= dt60;
       });
       st.particles = st.particles.filter(pt => pt.life > 0);
 
@@ -710,10 +721,15 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
     return () => {
       if (st.animationId) cancelAnimationFrame(st.animationId);
     };
-  }, [isPlaying, isPaused, activeSponsorPopup, unlockedSponsors]);
+  }, [isPlaying, isPaused, activeSponsorPopup]);
 
   // Keyboard Listeners
   useEffect(() => {
+    const clearKeys = () => {
+      stateRef.current.keys.left = false;
+      stateRef.current.keys.right = false;
+    };
+
     const handleKeyDown = (e) => {
       if (activeSponsorPopup) {
         if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter' || e.key === 'Escape') {
@@ -749,9 +765,11 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
 
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
+    window.addEventListener('blur', clearKeys);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('keyup', handleKeyUp);
+      window.removeEventListener('blur', clearKeys);
     };
   }, [activeSponsorPopup, isPaused]);
 
@@ -761,7 +779,7 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
       {/* ------------------------------------------------------------- */}
       {/* COMPACT TOP HUD: STATUS, COLLECTION, CONTROLS                 */}
       {/* ------------------------------------------------------------- */}
-      <div className="p-2 sm:px-4 sm:py-2.5 bg-[#0f0724] border-b border-purple-800/60 flex items-center justify-between gap-2 shrink-0 z-10">
+      <div className="p-2 sm:px-4 sm:py-2.5 bg-[#0f0724] border-b border-purple-800/60 flex flex-wrap items-center justify-between gap-2 shrink-0 z-10">
         
         {/* Left: Title & Collection Progress */}
         <div className="flex items-center gap-3">
@@ -908,7 +926,7 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
       {/* ------------------------------------------------------------- */}
       <div 
         ref={containerRef} 
-        className="relative flex-1 w-full h-full bg-[#050212] overflow-hidden flex items-center justify-center"
+        className="relative flex-1 min-h-0 w-full h-full bg-[#050212] overflow-hidden flex items-center justify-center"
       >
         <canvas
           ref={canvasRef}

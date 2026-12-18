@@ -7,6 +7,10 @@ export class CultureKingdomScene extends BaseKingdomScene {
     super('CultureKingdomScene');
   }
 
+  preload() {
+    this.ensureBackgroundLoaded('culture');
+  }
+
   create() {
     // 1. Initialize Base World with 'culture' theme & 3200px width
     this.createBaseWorld('culture', 'CULTURE KINGDOM');

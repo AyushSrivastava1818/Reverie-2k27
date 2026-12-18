@@ -9,6 +9,17 @@ class SoundEngine {
     this.bgmPlaying = false;
     this.bgmTimer = null;
     this.bgmStep = 0;
+
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          this.stopBGM();
+        } else if (!this.muted && !this.bgmPlaying) {
+          this.init();
+          this.startBGM();
+        }
+      });
+    }
   }
 
   init() {

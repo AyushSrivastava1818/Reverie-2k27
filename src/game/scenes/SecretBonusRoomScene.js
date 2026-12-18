@@ -7,6 +7,10 @@ export class SecretBonusRoomScene extends BaseKingdomScene {
     this.worldWidth = 1600;
   }
 
+  preload() {
+    this.ensureBackgroundLoaded('flagship');
+  }
+
   create() {
     // Secret Vault uses 'flagship' arcade theme with golden ambient lighting
     this.createBaseWorld('flagship', 'SECRET BONUS VAULT');

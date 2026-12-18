@@ -102,6 +102,7 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
 
   const stateRef = useRef(null);
   const rafRef = useRef(null);
+  const wallCanvasRef = useRef(null);
 
   const initGameState = useCallback(() => {
     stateRef.current = createInitialState();
@@ -339,32 +340,45 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
         }
       }
 
-      // RENDER
-      ctx.fillStyle = '#05020e';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      // RENDER (blit pre-rendered static maze walls from offscreen cache)
+      if (!wallCanvasRef.current) {
+        const off = document.createElement('canvas');
+        off.width = COLS * TILE;
+        off.height = ROWS * TILE;
+        const octx = off.getContext('2d');
+        octx.fillStyle = '#05020e';
+        octx.fillRect(0, 0, off.width, off.height);
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (BASE_MAP[r][c] === 1) {
+              const x = c * TILE;
+              const y = r * TILE;
+              octx.fillStyle = '#17113b';
+              octx.fillRect(x + 2, y + 2, TILE - 4, TILE - 4);
+              octx.strokeStyle = '#3b82f6';
+              octx.lineWidth = 2;
+              octx.strokeRect(x + 3, y + 3, TILE - 6, TILE - 6);
+            }
+          }
+        }
+        wallCanvasRef.current = off;
+      }
+      ctx.drawImage(wallCanvasRef.current, 0, 0);
 
-      // Draw Maze Walls & Pellets
+      // Draw Pellets only
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
           const val = st.grid[r][c];
-          const x = c * TILE;
-          const y = r * TILE;
-          if (val === 1) {
-            ctx.fillStyle = '#17113b';
-            ctx.fillRect(x + 2, y + 2, TILE - 4, TILE - 4);
-            ctx.strokeStyle = '#3b82f6';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(x + 3, y + 3, TILE - 6, TILE - 6);
-          } else if (val === 0) {
+          if (val === 0) {
             ctx.fillStyle = '#fde047';
             ctx.beginPath();
-            ctx.arc(x + TILE / 2, y + TILE / 2, 4, 0, Math.PI * 2);
+            ctx.arc(c * TILE + TILE / 2, r * TILE + TILE / 2, 4, 0, Math.PI * 2);
             ctx.fill();
           } else if (val === 2) {
             const pulse = 7 + Math.sin(now / 150) * 2;
             ctx.fillStyle = '#f472b6';
             ctx.beginPath();
-            ctx.arc(x + TILE / 2, y + TILE / 2, pulse, 0, Math.PI * 2);
+            ctx.arc(c * TILE + TILE / 2, r * TILE + TILE / 2, pulse, 0, Math.PI * 2);
             ctx.fill();
           }
         }
@@ -552,10 +566,10 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
 
       {/* MOBILE TOUCH D-PAD (hidden on desktop lg+) */}
       <div className="flex lg:hidden items-center justify-center gap-2 shrink-0">
-        <button type="button" onClick={() => setDirection('left')} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold">◀</button>
-        <button type="button" onClick={() => setDirection('up')} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold">▲</button>
-        <button type="button" onClick={() => setDirection('down')} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold">▼</button>
-        <button type="button" onClick={() => setDirection('right')} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold">▶</button>
+        <button type="button" onPointerDown={(e) => { e.preventDefault(); setDirection('left'); }} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold cursor-pointer">◀</button>
+        <button type="button" onPointerDown={(e) => { e.preventDefault(); setDirection('up'); }} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold cursor-pointer">▲</button>
+        <button type="button" onPointerDown={(e) => { e.preventDefault(); setDirection('down'); }} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold cursor-pointer">▼</button>
+        <button type="button" onPointerDown={(e) => { e.preventDefault(); setDirection('right'); }} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold cursor-pointer">▶</button>
       </div>
 
       {/* BOTTOM ACTIVE EVENT DOSSIER & CONTROLS HINT */}

@@ -2,13 +2,22 @@ import Phaser from 'phaser';
 import { soundEngine } from '../systems/SoundEngine';
 import { eventBus } from '../EventBus';
 
-let activePlayerSkin = 'player_mario';
+let activePlayerSkin = null;
+
+function readSavedSkin() {
+  if (activePlayerSkin) return activePlayerSkin;
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const stored = localStorage.getItem('reverie_skin');
+      if (stored) return stored;
+    }
+  } catch {}
+  return 'player_mario';
+}
 
 export class Player extends Phaser.Physics.Arcade.Sprite {
   constructor(scene, x, y) {
-    const savedSkin = activePlayerSkin
-      || (typeof localStorage !== 'undefined' && localStorage.getItem('reverie_skin')) 
-      || 'player_mario';
+    const savedSkin = readSavedSkin();
     super(scene, x, y, savedSkin, 0);
 
     scene.add.existing(this);
@@ -31,9 +40,10 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     this.currentSkin = savedSkin;
     activePlayerSkin = savedSkin;
 
-    // Jump feel improvements (Coyote time + Jump buffering)
-    this.jumpBuffer = 0;
-    this.coyoteCounter = 0;
+    // Jump feel improvements (Time-based Coyote time + Jump buffering in ms)
+    this.jumpBufferMs = 0;
+    this.coyoteTimeMs = 0;
+    this.jumpCutApplied = false;
 
     // Mobile / External input state
     this.mobileInput = { left: false, right: false, jump: false, interact: false };
@@ -41,6 +51,13 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     // Register mobile input listener
     this.unbindInput = eventBus.on('mobile-input', (input) => {
       this.mobileInput = { ...this.mobileInput, ...input };
+    });
+
+    // Clear stuck touch inputs when game pauses
+    this.unbindPause = eventBus.on('game-paused', (paused) => {
+      if (paused) {
+        this.mobileInput = { left: false, right: false, jump: false, interact: false };
+      }
     });
 
     // Register skin change listener
@@ -105,18 +122,20 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     }
   }
 
-  update(cursors, keys) {
+  update(cursors, keys, delta = 16.67) {
     if (this.isEnteringPipe) {
       return;
     }
 
+    const dtMs = Math.min(delta, 50);
     const onGround = this.body.blocked.down || this.body.touching.down;
 
-    // Coyote time tracking
+    // Time-based Coyote time tracking (130ms, identical across 60Hz/120Hz/144Hz)
     if (onGround) {
-      this.coyoteCounter = 8;
-    } else if (this.coyoteCounter > 0) {
-      this.coyoteCounter--;
+      this.coyoteTimeMs = 130;
+      this.jumpCutApplied = false;
+    } else if (this.coyoteTimeMs > 0) {
+      this.coyoteTimeMs = Math.max(0, this.coyoteTimeMs - dtMs);
     }
 
     // Input checking (Keyboard + On-screen mobile controls)
@@ -148,22 +167,24 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
 
     // Variable Jump (hold for higher jump)
     if (jumpPressed) {
-      this.jumpBuffer = 10;
-    } else if (this.jumpBuffer > 0) {
-      this.jumpBuffer--;
+      this.jumpBufferMs = 150;
+    } else if (this.jumpBufferMs > 0) {
+      this.jumpBufferMs = Math.max(0, this.jumpBufferMs - dtMs);
     }
 
-    if (this.jumpBuffer > 0 && this.coyoteCounter > 0) {
+    if (this.jumpBufferMs > 0 && this.coyoteTimeMs > 0) {
       this.setVelocityY(this.jumpSpeed);
-      this.jumpBuffer = 0;
-      this.coyoteCounter = 0;
+      this.jumpBufferMs = 0;
+      this.coyoteTimeMs = 0;
+      this.jumpCutApplied = false;
       soundEngine.playJump();
       this.anims.play(`${this.currentSkin}-jump`, true);
     }
 
-    // Cut jump height when button is released early (Mario-style variable jump)
-    if (!jumpPressed && this.body.velocity.y < -220) {
-      this.setVelocityY(this.body.velocity.y * 0.65);
+    // Cut jump height once when button is released early (framerate-independent)
+    if (!jumpPressed && !this.jumpCutApplied && this.body.velocity.y < -220) {
+      this.setVelocityY(this.body.velocity.y * 0.55);
+      this.jumpCutApplied = true;
     }
 
     // Air animation
@@ -219,9 +240,10 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     });
   }
 
-  destroy() {
-    if (this.unbindInput) this.unbindInput();
-    if (this.unbindSkin) this.unbindSkin();
-    super.destroy();
+  destroy(fromScene) {
+    if (this.unbindInput) { this.unbindInput(); this.unbindInput = null; }
+    if (this.unbindPause) { this.unbindPause(); this.unbindPause = null; }
+    if (this.unbindSkin) { this.unbindSkin(); this.unbindSkin = null; }
+    super.destroy(fromScene);
   }
 }

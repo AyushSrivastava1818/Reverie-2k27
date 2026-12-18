@@ -12,8 +12,8 @@ export function createGameConfig(parentContainer) {
   return {
     type: Phaser.AUTO,
     parent: parentContainer,
-    width: window.innerWidth,
-    height: window.innerHeight,
+    width: parentContainer?.clientWidth || window.innerWidth,
+    height: parentContainer?.clientHeight || window.innerHeight,
     backgroundColor: '#0a0614',
     pixelArt: true,
     roundPixels: true,

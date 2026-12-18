@@ -7,6 +7,7 @@ import { NPC } from '../entities/NPC';
 import { eventBus } from '../EventBus';
 import { soundEngine } from '../systems/SoundEngine';
 import { achievementSystem } from '../systems/AchievementSystem';
+import { SCENE_BG_MAP } from '../assets';
 
 export class BaseKingdomScene extends Phaser.Scene {
   constructor(key) {
@@ -34,6 +35,14 @@ export class BaseKingdomScene extends Phaser.Scene {
     this.npcs = [];
     this.props = [];
     this.clouds = [];
+    this.ambientParticles = [];
+  }
+
+  ensureBackgroundLoaded(theme = 'grass') {
+    const bg = SCENE_BG_MAP[theme] || SCENE_BG_MAP.grass;
+    if (bg && !this.textures.exists(bg.key)) {
+      this.load.image(bg.key, bg.url);
+    }
   }
 
   createBaseWorld(theme = 'grass', zoneName = 'ZONE') {
@@ -57,6 +66,7 @@ export class BaseKingdomScene extends Phaser.Scene {
       S: Phaser.Input.Keyboard.KeyCodes.S,
       D: Phaser.Input.Keyboard.KeyCodes.D,
       E: Phaser.Input.Keyboard.KeyCodes.E,
+      ENTER: Phaser.Input.Keyboard.KeyCodes.ENTER,
       SPACE: Phaser.Input.Keyboard.KeyCodes.SPACE
     });
 
@@ -89,8 +99,9 @@ export class BaseKingdomScene extends Phaser.Scene {
       loop: true
     });
 
-    // Key E interaction listener
+    // Key E / Enter interaction listener
     this.keys.E.on('down', () => this.handleInteraction());
+    this.keys.ENTER.on('down', () => this.handleInteraction());
 
     // Mobile interact listener
     this.unbindMobileInteract = eventBus.on('mobile-interact', () => {
@@ -147,23 +158,22 @@ export class BaseKingdomScene extends Phaser.Scene {
     };
     const colors = particleColors[theme] || particleColors.grass;
 
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 24; i++) {
       const px = Phaser.Math.Between(0, this.worldWidth);
       const py = Phaser.Math.Between(100, this.groundY);
       const col = Phaser.Utils.Array.GetRandom(colors);
       const dot = this.add.circle(px, py, Phaser.Math.Between(1.5, 3), col, 0.75);
       dot.setDepth(-2);
 
-      this.tweens.add({
-        targets: dot,
-        y: py - Phaser.Math.Between(30, 80),
-        x: px + Phaser.Math.Between(-30, 30),
-        alpha: { from: 0.85, to: 0.15 },
-        duration: Phaser.Math.Between(2400, 4200),
-        yoyo: true,
-        repeat: -1,
-        ease: 'Sine.easeInOut',
-        delay: Phaser.Math.Between(0, 2000)
+      this.ambientParticles.push({
+        obj: dot,
+        baseX: px,
+        baseY: py,
+        ampY: Phaser.Math.Between(15, 40),
+        ampX: Phaser.Math.Between(10, 24),
+        speed: 0.0008 + Math.random() * 0.001,
+        phase: Math.random() * Math.PI * 2,
+        rotateSpeed: 0
       });
     }
 
@@ -171,7 +181,7 @@ export class BaseKingdomScene extends Phaser.Scene {
     this.time.addEvent({
       delay: 5500,
       callback: () => {
-        if (!this.cameras || !this.cameras.main) return;
+        if (this.isGamePaused || !this.cameras || !this.cameras.main) return;
         const camX = this.cameras.main.scrollX;
         const startX = camX + Phaser.Math.Between(100, 700);
         const startY = Phaser.Math.Between(30, 110);
@@ -260,17 +270,15 @@ export class BaseKingdomScene extends Phaser.Scene {
     // 2. THEME-SPECIFIC DYNAMIC ATMOSPHERIC OVERLAYS
     // -------------------------------------------------------------------------
     if (theme === 'tech') {
-      // Animated Falling Matrix Code Rain / Data Streams in Sky
-      for (let i = 0; i < 24; i++) {
+      // Animated Falling Matrix Code Rain / Data Streams in Sky (batched rectangles)
+      for (let i = 0; i < 20; i++) {
         const streamX = Phaser.Math.Between(50, this.worldWidth - 50);
-        const stream = this.add.graphics();
+        const col = i % 2 === 0 ? 0x06b6d4 : 0x10b981;
+        const len = Phaser.Math.Between(30, 80);
+        const stream = this.add.rectangle(streamX, -100, 2.5, len, col, 0.85);
+        stream.setOrigin(0.5, 0);
         stream.setDepth(-10);
         stream.setScrollFactor(0.25, 0);
-
-        const col = i % 2 === 0 ? 0x06b6d4 : 0x10b981;
-        stream.fillStyle(col, 0.85);
-        const len = Phaser.Math.Between(30, 80);
-        stream.fillRect(streamX, -100, 2.5, len);
 
         this.tweens.add({
           targets: stream,
@@ -304,22 +312,23 @@ export class BaseKingdomScene extends Phaser.Scene {
         });
       }
 
-      // Floating Concert Confetti / Glitter
-      for (let c = 0; c < 40; c++) {
+      // Floating Concert Confetti / Glitter (lightweight update-driven)
+      for (let c = 0; c < 20; c++) {
         const cx = Phaser.Math.Between(0, this.worldWidth);
         const cy = Phaser.Math.Between(100, this.groundY);
         const col = Phaser.Utils.Array.GetRandom([0xec4899, 0xfacc15, 0x06b6d4, 0xffffff, 0xa855f7]);
         const rect = this.add.rectangle(cx, cy, 4, 3, col, 0.85);
         rect.setDepth(-5);
 
-        this.tweens.add({
-          targets: rect,
-          y: cy + Phaser.Math.Between(30, 80),
-          x: cx + Phaser.Math.Between(-30, 30),
-          angle: Phaser.Math.Between(0, 360),
-          duration: Phaser.Math.Between(2500, 4500),
-          yoyo: true,
-          repeat: -1
+        this.ambientParticles.push({
+          obj: rect,
+          baseX: cx,
+          baseY: cy,
+          ampY: Phaser.Math.Between(18, 40),
+          ampX: Phaser.Math.Between(12, 26),
+          speed: 0.001 + Math.random() * 0.001,
+          phase: Math.random() * Math.PI * 2,
+          rotateSpeed: 0.08
         });
       }
 
@@ -328,7 +337,7 @@ export class BaseKingdomScene extends Phaser.Scene {
       this.time.addEvent({
         delay: 2600,
         callback: () => {
-          if (!this.cameras?.main) return;
+          if (this.isGamePaused || !this.cameras?.main) return;
           const camX = this.cameras.main.scrollX;
           const fxX = camX + Phaser.Math.Between(80, 1000);
           const fxY = Phaser.Math.Between(80, 220);
@@ -388,17 +397,30 @@ export class BaseKingdomScene extends Phaser.Scene {
   createGround(theme) {
     const blockKey = theme === 'tech' ? 'block_tech' : (theme === 'culture' ? 'block_stage' : 'block_grass');
 
-    // Build solid tiled ground using 48x48 blocks
-    for (let x = 0; x < this.worldWidth; x += this.blockSize) {
-      const block = this.platforms.create(x + this.blockSize / 2, this.groundY + this.blockSize / 2, blockKey);
-      block.setOrigin(0.5, 0.5);
-      block.refreshBody();
+    // Single solid static ground collider spanning the entire world (replaces 73 separate colliders!)
+    const groundCollider = this.platforms.create(
+      this.worldWidth / 2,
+      this.groundY + this.blockSize / 2,
+      blockKey
+    );
+    groundCollider.setDisplaySize(this.worldWidth, this.blockSize);
+    groundCollider.setVisible(false);
+    groundCollider.refreshBody();
 
-      // Lower ground bedrock filler
-      for (let y = this.groundY + this.blockSize * 1.5; y < this.worldHeight + this.blockSize; y += this.blockSize) {
-        const under = this.add.image(x + this.blockSize / 2, y, blockKey);
-        under.setTint(0x334155);
-      }
+    // Solid dark bedrock backing rectangle + surface & upper bedrock tiles
+    const bedrockH = Math.max(80, this.worldHeight - (this.groundY + this.blockSize));
+    this.add.rectangle(
+      this.worldWidth / 2,
+      this.groundY + this.blockSize + bedrockH / 2,
+      this.worldWidth,
+      bedrockH,
+      0x0e0a1f
+    ).setDepth(-2);
+
+    for (let x = 0; x < this.worldWidth; x += this.blockSize) {
+      const cx = x + this.blockSize / 2;
+      this.add.image(cx, this.groundY + this.blockSize / 2, blockKey);
+      this.add.image(cx, this.groundY + this.blockSize * 1.5, blockKey).setTint(0x334155);
     }
   }
 
@@ -466,7 +488,7 @@ export class BaseKingdomScene extends Phaser.Scene {
     const capY = y - 66;
 
     const capPlatform = this.platforms.create(x, capY);
-    capPlatform.setSize(capWidth, capHeight);
+    capPlatform.setDisplaySize(capWidth, capHeight);
     capPlatform.setVisible(false); // Mushroom sprite shows visual
     capPlatform.refreshBody();
 
@@ -519,7 +541,7 @@ export class BaseKingdomScene extends Phaser.Scene {
         });
 
         // Spawn popping coin
-        const popCoin = this.add.image(x, y - 28, 'coin');
+        const popCoin = this.add.image(x, y - 28, 'coin', 0);
         popCoin.setScale(1.2);
         this.tweens.add({
           targets: popCoin,
@@ -550,7 +572,7 @@ export class BaseKingdomScene extends Phaser.Scene {
   }
 
   checkProximities() {
-    if (!this.player || this.player.isEnteringPipe) return;
+    if (this.isGamePaused || !this.player || this.player.isEnteringPipe) return;
 
     this.activePipe = null;
     this.activePortal = null;
@@ -589,17 +611,31 @@ export class BaseKingdomScene extends Phaser.Scene {
     }
   }
 
-  update() {
+  update(time, delta = 16.67) {
     if (this.isGamePaused) return;
     if (this.player) {
-      this.player.update(this.cursors, this.keys);
+      this.player.update(this.cursors, this.keys, delta);
     }
-    // Drift clouds across sky
+    const dtFactor = Math.min(delta, 50) / 16.6667;
+    // Drift clouds across sky at framerate-independent speed
     if (this.clouds && this.clouds.length > 0) {
       for (const cloud of this.clouds) {
-        cloud.x += cloud.speed;
+        cloud.x += cloud.speed * dtFactor;
         if (cloud.x > this.worldWidth + 100) {
           cloud.x = -100;
+        }
+      }
+    }
+    // Lightweight ambient orbs & confetti update (no tween allocation overhead)
+    if (this.ambientParticles && this.ambientParticles.length > 0) {
+      for (const p of this.ambientParticles) {
+        const t = time * p.speed + p.phase;
+        p.obj.y = p.baseY - Math.sin(t) * p.ampY;
+        p.obj.x = p.baseX + Math.cos(t * 0.7) * p.ampX;
+        if (p.rotateSpeed) {
+          p.obj.angle += p.rotateSpeed * dtFactor;
+        } else {
+          p.obj.alpha = 0.25 + (Math.sin(t) + 1) * 0.3;
         }
       }
     }
@@ -607,9 +643,16 @@ export class BaseKingdomScene extends Phaser.Scene {
 
   shutdown() {
     this.scale.off('resize', this.handleResize, this);
-    if (this.unbindMobileInteract) this.unbindMobileInteract();
-    if (this.unbindSwitchZone) this.unbindSwitchZone();
-    if (this.unbindGamePaused) this.unbindGamePaused();
-    if (this.player) this.player.destroy();
+    if (this.unbindMobileInteract) { this.unbindMobileInteract(); this.unbindMobileInteract = null; }
+    if (this.unbindSwitchZone) { this.unbindSwitchZone(); this.unbindSwitchZone = null; }
+    if (this.unbindGamePaused) { this.unbindGamePaused(); this.unbindGamePaused = null; }
+    eventBus.emit('pipe-near', { near: false });
+    eventBus.emit('event-portal-near', { near: false });
+    eventBus.emit('npc-near', { near: false });
+    this.ambientParticles = [];
+    if (this.player) {
+      this.player.destroy();
+      this.player = null;
+    }
   }
 }
