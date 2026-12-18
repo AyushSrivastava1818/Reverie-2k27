@@ -116,26 +116,26 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
         {/* ========================================================================= */}
         {/* TOP BAR: Logo, Title, Kingdoms Explored & Close [X]                       */}
         {/* ========================================================================= */}
-        <div className="flex items-center justify-between p-3.5 sm:p-5 border-b border-purple-900/60 bg-linear-to-r from-[#170933] via-[#0d0720] to-[#170933] shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2">
+        <div className="flex items-start sm:items-center justify-between gap-2 p-3 sm:p-5 border-b border-purple-900/60 bg-linear-to-r from-[#170933] via-[#0d0720] to-[#170933] shrink-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 min-w-0">
+            <div className="flex items-center gap-2 shrink-0">
               <img 
                 src="/assets/branding/reverie_logo.png" 
                 alt="REVERIE" 
-                className="h-6 sm:h-7 w-auto object-contain filter drop-shadow-[0_0_8px_rgba(255,255,255,0.7)]"
+                className="h-5 sm:h-7 w-auto object-contain filter drop-shadow-[0_0_8px_rgba(255,255,255,0.7)]"
               />
               <span className="font-display text-xs sm:text-sm text-yellow-400 font-black tracking-wider">
                 2K27
               </span>
             </div>
-            <div className="h-4 w-px bg-purple-800 hidden sm:block" />
-            <div>
-              <h2 className="font-display text-sm sm:text-xl text-white font-black tracking-wider uppercase">
+            <div className="h-4 w-px bg-purple-800 hidden sm:block shrink-0" />
+            <div className="min-w-0">
+              <h2 className="font-display text-xs sm:text-xl text-white font-black tracking-wider uppercase truncate">
                 INTERACTIVE FESTIVAL MAP
               </h2>
-              <div className="flex items-center gap-2 font-display text-[10px] sm:text-xs text-purple-300 font-bold uppercase tracking-wider">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-display text-[10px] sm:text-xs text-purple-300 font-bold uppercase tracking-wider">
                 <span className="text-pink-400">STAGE TRANSIT NETWORK</span>
-                <span>•</span>
+                <span className="hidden xs:inline">•</span>
                 <span className="text-yellow-400">{visitedZones.length} / 5 KINGDOMS EXPLORED</span>
               </div>
             </div>
@@ -146,17 +146,20 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
               soundEngine.playBlip();
               onClose();
             }}
-            className="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-900/90 hover:bg-rose-950 text-slate-300 hover:text-white border border-slate-700/80 hover:border-rose-500/80 transition-all cursor-pointer flex items-center gap-1.5 font-display text-xs font-bold"
+            className="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-900/90 hover:bg-rose-950 text-slate-300 hover:text-white border border-slate-700/80 hover:border-rose-500/80 transition-all cursor-pointer flex items-center gap-1.5 font-display text-xs font-bold shrink-0"
           >
             <span className="hidden sm:inline">CLOSE [ESC]</span>
             <X size={18} />
           </button>
         </div>
 
+        {/* Unified scrollable body on mobile (< lg); split scroll+footer on desktop (lg+) */}
+        <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden flex flex-col">
+
         {/* ========================================================================= */}
         {/* MAIN VISUAL: 5 FLOATING ISLANDS RESPONSIVE GRID (ZERO OVERLAP)            */}
         {/* ========================================================================= */}
-        <div className="relative w-full flex-1 min-h-75 bg-[#070312] overflow-y-auto p-4 sm:p-6">
+        <div className="relative w-full lg:flex-1 lg:min-h-0 bg-[#070312] lg:overflow-y-auto p-3 sm:p-6 shrink-0">
           
           {/* Starry Sky & Nebula Background */}
           <div 
@@ -580,6 +583,8 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
               )}
             </div>
           </div>
+        </div>
+
         </div>
 
       </div>
