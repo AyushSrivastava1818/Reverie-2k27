@@ -71,8 +71,8 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
   };
 
   return (
-    // md:hidden hides these virtual touch buttons on PC widescreen so PC gamers have a clean cinematic experience!
-    <div className="md:hidden absolute inset-x-0 bottom-0 z-40 px-2.5 pt-2 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pointer-events-none select-none flex items-end justify-between gap-1.5">
+    // Shown on narrow screens AND touch phones in landscape (coarse pointer up to 1024px)
+    <div className="mobile-controls-bar absolute inset-x-0 bottom-0 z-40 px-2.5 pt-2 pb-[calc(0.85rem+env(safe-area-inset-bottom,0px))] pointer-events-none select-none items-end justify-between gap-1.5">
       {/* LEFT CLUSTER: D-Pad Directional Controls */}
       <div className="flex items-center gap-1.5 pointer-events-auto shrink-0">
         <button
@@ -110,8 +110,8 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
         </button>
       </div>
 
-      {/* CENTER CLUSTER: Compact Quick Mobile Directory & Map (fits 360px screens) */}
-      <div className="flex flex-col sm:flex-row items-center gap-1 pointer-events-auto min-w-0 shrink">
+      {/* CENTER CLUSTER: Compact Quick Mobile Directory & Map (hidden on short landscape to avoid overlap) */}
+      <div className="mobile-controls-center flex flex-col sm:flex-row items-center gap-1 pointer-events-auto min-w-0 shrink">
         <button
           type="button"
           onClick={onOpenDirectory}

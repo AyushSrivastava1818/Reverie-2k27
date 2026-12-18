@@ -81,7 +81,7 @@ export function InGameHUD({ currentZone, coinCount, nearPrompt, onOpenQuests, on
     </div>
 
     {nearPrompt && (
-      <div className="absolute bottom-24 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-auto max-w-[calc(100vw-2rem)]">
+      <div className="hud-near-prompt absolute bottom-24 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-auto max-w-[calc(100vw-2rem)]">
         <button
           type="button"
           onClick={() => eventBus.emit('mobile-interact')}

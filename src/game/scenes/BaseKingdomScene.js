@@ -208,28 +208,38 @@ export class BaseKingdomScene extends Phaser.Scene {
     });
   }
 
-  setupCamera() {
+  getCameraMetrics(height) {
+    const h = height || this.scale.height || window.innerHeight;
     const isMobile = window.innerWidth < 768;
-    const height = this.scale.height || window.innerHeight;
-    const targetZoom = isMobile 
-      ? Math.min(1.15, Math.max(0.85, height / 580)) 
-      : Math.min(1.25, Math.max(0.95, height / 560));
+    const isShortLandscape = h < 500;
+    const zoom = isShortLandscape
+      ? Math.min(0.85, Math.max(0.42, h / 520))
+      : isMobile
+        ? Math.min(1.15, Math.max(0.85, h / 580))
+        : Math.min(1.25, Math.max(0.95, h / 560));
+    return {
+      zoom,
+      followOffsetY: isShortLandscape ? 12 : 65
+    };
+  }
+
+  setupCamera() {
+    const { zoom, followOffsetY } = this.getCameraMetrics(this.scale.height);
 
     this.cameras.main.setBounds(0, 0, this.worldWidth, this.worldHeight);
-    this.cameras.main.setZoom(targetZoom);
-    // Vertical offset (65px) anchors player in lower third, giving full headroom to upper platforms & question blocks!
-    this.cameras.main.startFollow(this.player, true, 0.08, 0.08, 0, 65);
+    this.cameras.main.setZoom(zoom);
+    // Vertical offset anchors player in lower third while fitting short landscape screens
+    this.cameras.main.startFollow(this.player, true, 0.08, 0.08, 0, followOffsetY);
     this.cameras.main.fadeIn(400, 10, 6, 20);
   }
 
   handleResize(gameSize) {
     if (this.cameras && this.cameras.main) {
-      const height = gameSize ? gameSize.height : this.scale.height;
-      const isMobile = window.innerWidth < 768;
-      const targetZoom = isMobile 
-        ? Math.min(1.15, Math.max(0.85, height / 580)) 
-        : Math.min(1.25, Math.max(0.95, height / 560));
-      this.cameras.main.setZoom(targetZoom);
+      const { zoom, followOffsetY } = this.getCameraMetrics(gameSize ? gameSize.height : this.scale.height);
+      this.cameras.main.setZoom(zoom);
+      if (this.cameras.main.followOffset) {
+        this.cameras.main.followOffset.y = followOffsetY;
+      }
     }
   }
 

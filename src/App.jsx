@@ -429,19 +429,21 @@ export function App() {
       {/* Real-Time Achievement Unlock Toasts */}
       <AchievementToast />
 
-      {/* LAYER 1: Unified Website Header */}
-      <WebsiteHeader
-        onGoHome={handleCloseToHome}
-        onOpenDirectory={() => handleOpenDirectory('all')}
-        onOpenLive={() => applyRoute('/schedule', { push: true })}
-        onOpenGallery={() => applyRoute('/gallery', { push: true })}
-        onOpenSponsors={() => applyRoute('/sponsors', { push: true })}
-        onOpenAboutFaq={() => applyRoute('/about', { push: true })}
-        onOpenTeam={() => applyRoute('/team', { push: true })}
-        onOpenContacts={() => applyRoute('/contact', { push: true })}
-        onOpenMap={() => applyRoute('/map', { push: true })}
-        onOpenArcade={() => handleOpenArcadeAdventure(1)}
-      />
+      {/* LAYER 1: Unified Website Header (hidden on short phone landscape during gameplay for extra vertical space) */}
+      <div className={gameStarted ? 'hide-on-short-landscape' : undefined}>
+        <WebsiteHeader
+          onGoHome={handleCloseToHome}
+          onOpenDirectory={() => handleOpenDirectory('all')}
+          onOpenLive={() => applyRoute('/schedule', { push: true })}
+          onOpenGallery={() => applyRoute('/gallery', { push: true })}
+          onOpenSponsors={() => applyRoute('/sponsors', { push: true })}
+          onOpenAboutFaq={() => applyRoute('/about', { push: true })}
+          onOpenTeam={() => applyRoute('/team', { push: true })}
+          onOpenContacts={() => applyRoute('/contact', { push: true })}
+          onOpenMap={() => applyRoute('/map', { push: true })}
+          onOpenArcade={() => handleOpenArcadeAdventure(1)}
+        />
+      </div>
 
       {/* LAYER 2: Main Viewport (StartScreen + Footer when browsing; GameCanvas only when playing) */}
       <div className={`relative flex-1 min-h-0 w-full ${gameStarted ? 'overflow-hidden' : 'flex flex-col'} bg-[#0a0614]`}>

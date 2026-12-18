@@ -263,3 +263,32 @@
     animation: none !important;
   }
 }
+
+/* Mobile & phone-landscape gameplay layout helpers */
+.mobile-controls-bar {
+  display: none;
+}
+
+@media (max-width: 767px), ((pointer: coarse) and (max-width: 1024px)) {
+  .mobile-controls-bar {
+    display: flex;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hide-on-short-landscape {
+    display: none !important;
+  }
+
+  .mobile-controls-bar {
+    padding-bottom: max(0.35rem, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .mobile-controls-center {
+    display: none !important;
+  }
+
+  .hud-near-prompt {
+    bottom: 0.5rem !important;
+  }
+}
