@@ -23,6 +23,9 @@ export const PLAYER_SKINS = [
   'player_special'
 ];
 
+export const TEXT_RESOLUTION =
+  typeof window !== 'undefined' ? Math.max(2, Math.min(window.devicePixelRatio || 2, 3)) : 2;
+
 let pendingStartZone = null;
 
 export function setPendingStartZone(sceneKey) {

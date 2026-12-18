@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { soundEngine } from '../systems/SoundEngine';
 import { eventBus } from '../EventBus';
+import { TEXT_RESOLUTION } from '../assets';
 
 export class EventPortal extends Phaser.GameObjects.Container {
   constructor(scene, x, y, eventData) {
@@ -36,10 +37,12 @@ export class EventPortal extends Phaser.GameObjects.Container {
     this.add(this.bannerBg);
 
     this.bannerText = scene.add.text(0, bannerY, eventData.title, {
-      fontFamily: '"Press Start 2P", monospace',
-      fontSize: '8.5px',
+      fontFamily: 'Oxanium, system-ui, sans-serif',
+      fontSize: '12px',
+      fontStyle: 'bold',
       color: '#ffffff',
-      align: 'center'
+      align: 'center',
+      resolution: TEXT_RESOLUTION
     }).setOrigin(0.5);
     this.add(this.bannerText);
 
@@ -51,7 +54,8 @@ export class EventPortal extends Phaser.GameObjects.Container {
       fontFamily: 'Oxanium, system-ui, sans-serif',
       fontSize: '11px',
       fontStyle: 'bold',
-      color: '#0f172a'
+      color: '#0f172a',
+      resolution: TEXT_RESOLUTION
     }).setOrigin(0.5);
     this.promptContainer.add([this.promptBg, this.promptText]);
     this.promptContainer.setAlpha(0);

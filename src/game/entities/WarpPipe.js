@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { eventBus } from '../EventBus';
 import { soundEngine } from '../systems/SoundEngine';
+import { TEXT_RESOLUTION } from '../assets';
 
 export class WarpPipe extends Phaser.GameObjects.Container {
   constructor(scene, x, y, options = {}) {
@@ -63,7 +64,8 @@ export class WarpPipe extends Phaser.GameObjects.Container {
       fontSize: '9px',
       fontStyle: 'bold',
       color: '#facc15',
-      letterSpacing: 1
+      letterSpacing: 1,
+      resolution: TEXT_RESOLUTION
     }).setOrigin(0.5);
     this.signContainer.add(this.signTag);
 
@@ -73,7 +75,8 @@ export class WarpPipe extends Phaser.GameObjects.Container {
       fontSize: '12px',
       fontStyle: 'bold',
       color: '#ffffff',
-      align: 'center'
+      align: 'center',
+      resolution: TEXT_RESOLUTION
     }).setOrigin(0.5);
     this.signContainer.add(this.signText);
     if (this.isHidden) {
@@ -100,7 +103,8 @@ export class WarpPipe extends Phaser.GameObjects.Container {
       fontFamily: 'Oxanium, system-ui, sans-serif',
       fontSize: '11px',
       color: '#ffffff',
-      fontStyle: 'bold'
+      fontStyle: 'bold',
+      resolution: TEXT_RESOLUTION
     }).setOrigin(0.5);
     this.promptContainer.add([this.promptBg, this.promptText]);
     this.promptContainer.setAlpha(0);
