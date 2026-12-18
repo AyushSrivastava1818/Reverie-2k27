@@ -3,7 +3,7 @@ import { X, Sparkles, Check, Shirt, Lock, Unlock, Coins } from 'lucide-react';
 import { eventBus } from '../../game/EventBus';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { achievementSystem } from '../../game/systems/AchievementSystem';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../utils/confetti';
 
 export function SkinsModal({ currentSkin, onSelectSkin, onClose }) {
   const [balance, setBalance] = useState(achievementSystem.getBalance());
@@ -107,14 +107,12 @@ export function SkinsModal({ currentSkin, onSelectSkin, onClose }) {
       setToastMsg(`${skin.name} UNLOCKED & EQUIPPED!`);
       setTimeout(() => setToastMsg(null), 3000);
       soundEngine.playFanfare();
-      try {
-        confetti({
-          particleCount: 50,
-          spread: 70,
-          origin: { y: 0.4 },
-          colors: ['#fbbf24', '#f59e0b', '#ec4899', '#06b6d4']
-        });
-      } catch {}
+      fireConfetti({
+        particleCount: 50,
+        spread: 70,
+        origin: { y: 0.4 },
+        colors: ['#fbbf24', '#f59e0b', '#ec4899', '#06b6d4']
+      });
     } else {
       soundEngine.playHit();
       setToastMsg(`COULD NOT UNLOCK SKIN`);
@@ -134,7 +132,7 @@ export function SkinsModal({ currentSkin, onSelectSkin, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn select-none">
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#0d081f] border-3 border-cyan-500 rounded-3xl shadow-2xl shadow-cyan-500/25 overflow-hidden">
+      <div className="relative w-full max-w-4xl max-h-[92vh] max-h-[92dvh] flex flex-col bg-[#0d081f] border-3 border-cyan-500 rounded-3xl shadow-2xl shadow-cyan-500/25 overflow-hidden">
         
         {/* Header */}
         <div className="flex items-center justify-between p-4 sm:p-6 border-b border-purple-900/60 bg-[#140c2e]">
@@ -183,7 +181,7 @@ export function SkinsModal({ currentSkin, onSelectSkin, onClose }) {
         </div>
 
         {/* Skins Grid */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {skins.map((skin) => {
               const isSelected = currentSkin === skin.id;

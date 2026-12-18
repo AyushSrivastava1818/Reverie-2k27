@@ -25,21 +25,21 @@ export function InGameHUD({ currentZone, coinCount, nearPrompt, onOpenQuests, on
 
   return (
     <>
-    <div className="absolute top-3 left-3 right-3 pointer-events-none z-40 flex items-center justify-between gap-2 select-none">
+    <div className="absolute top-2.5 sm:top-3 left-2.5 sm:left-3 right-2.5 sm:right-3 pointer-events-none z-40 flex items-center justify-between gap-1.5 sm:gap-2 select-none">
       
       {/* Current Zone Badge + Main Menu + Controls Hint */}
-      <div className="pointer-events-auto flex items-center gap-2 flex-wrap">
+      <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 flex-wrap min-w-0">
         {onExitGame && (
           <button
             type="button"
             onClick={onExitGame}
-            className="bg-[#150a2e]/95 hover:bg-purple-900 border-2 border-purple-400/80 px-3 py-1.5 rounded-xl shadow-xl font-display text-xs text-purple-100 font-bold uppercase tracking-wider cursor-pointer transition"
+            className="bg-[#150a2e]/95 hover:bg-purple-900 border-2 border-purple-400/80 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl shadow-xl font-display text-[10px] sm:text-xs text-purple-100 font-bold uppercase tracking-wider cursor-pointer transition whitespace-nowrap"
           >
-            ← Main Menu
+            ← <span className="hidden sm:inline">Main </span>Menu
           </button>
         )}
-        <div className="bg-[#100724]/95 border-2 border-cyan-400/80 px-3 sm:px-3.5 py-1.5 rounded-xl shadow-xl shadow-cyan-950/60 backdrop-blur-md flex items-center gap-1.5 sm:gap-2">
-          <span className="font-display text-xs text-cyan-300 font-extrabold uppercase tracking-wider">
+        <div className="bg-[#100724]/95 border-2 border-cyan-400/80 px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-xl shadow-xl shadow-cyan-950/60 backdrop-blur-md flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <span className="font-display text-[10px] sm:text-xs text-cyan-300 font-extrabold uppercase tracking-wider truncate max-w-[125px] sm:max-w-none">
             {currentZone || 'Starting Stage'}
           </span>
         </div>
@@ -49,30 +49,31 @@ export function InGameHUD({ currentZone, coinCount, nearPrompt, onOpenQuests, on
       </div>
 
       {/* Right Controls: Quests Progress & Coin Counter */}
-      <div className="flex items-center gap-2 pointer-events-auto">
+      <div className="flex items-center gap-1.5 sm:gap-2 pointer-events-auto shrink-0">
         {/* Integrated Quests Status Pill */}
         {onOpenQuests && (
           <button
+            type="button"
             onClick={onOpenQuests}
-            className="bg-[#150a2e]/95 hover:bg-purple-900 border-2 border-purple-500/70 hover:border-yellow-400 px-2.5 sm:px-3 py-1.5 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5 transition-all cursor-pointer"
+            className="bg-[#150a2e]/95 hover:bg-purple-900 border-2 border-purple-500/70 hover:border-yellow-400 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1 sm:gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0"
             title="View Quests & Achievements"
           >
-            <Sparkles size={14} className="text-yellow-400" />
+            <Sparkles size={13} className="text-yellow-400 shrink-0" />
             <span className="font-display text-[10px] sm:text-xs text-purple-200 hover:text-white font-bold uppercase tracking-wider">
-              QUESTS: {questsCount}/6
+              <span className="hidden xs:inline">QUESTS: </span>{questsCount}/6
             </span>
           </button>
         )}
 
         {/* Live Coin Counter */}
-        <div className="bg-[#1a0e36]/95 border-2 border-yellow-400 px-3 sm:px-3.5 py-1.5 rounded-xl shadow-xl shadow-yellow-500/20 backdrop-blur-md flex items-center gap-1.5 sm:gap-2">
+        <div className="bg-[#1a0e36]/95 border-2 border-yellow-400 px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-xl shadow-xl shadow-yellow-500/20 backdrop-blur-md flex items-center gap-1 sm:gap-2 whitespace-nowrap shrink-0">
           <img 
             src="/assets/sprites/coin.png" 
             alt="Coin" 
-            className="w-4 h-4 sm:w-5 sm:h-5 object-contain image-rendering-pixelated animate-bounce"
+            className="w-4 h-4 sm:w-5 sm:h-5 object-contain image-rendering-pixelated animate-bounce shrink-0"
             style={{ imageRendering: 'pixelated' }}
           />
-          <span className="font-display text-xs sm:text-sm text-yellow-300 font-black tracking-wider">
+          <span className="font-display text-[11px] sm:text-sm text-yellow-300 font-black tracking-wider">
             × {formatCoins(coinCount)}
           </span>
         </div>
@@ -80,7 +81,7 @@ export function InGameHUD({ currentZone, coinCount, nearPrompt, onOpenQuests, on
     </div>
 
     {nearPrompt && (
-      <div className="absolute bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-auto">
+      <div className="absolute bottom-24 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-auto max-w-[calc(100vw-2rem)]">
         <button
           type="button"
           onClick={() => eventBus.emit('mobile-interact')}

@@ -39,7 +39,7 @@ export function ContactsModal({ onClose }) {
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-7 space-y-6 select-text">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-7 space-y-6 select-text">
           {/* Official Email */}
           <div className="p-4 sm:p-5 rounded-2xl bg-[#120826] border border-yellow-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>

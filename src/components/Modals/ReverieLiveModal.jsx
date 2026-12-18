@@ -37,7 +37,7 @@ export function ReverieLiveModal({ onClose, onSelectEvent }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 md:p-6 bg-black/90 backdrop-blur-md animate-fadeIn select-none">
-      <div className="relative w-full max-w-5xl h-[92vh] flex flex-col bg-[#0b061a] border-2 sm:border-3 border-emerald-500 rounded-3xl shadow-2xl shadow-emerald-950/60 overflow-hidden">
+      <div className="relative w-full max-w-5xl h-[92vh] h-[92dvh] flex flex-col bg-[#0b061a] border-2 sm:border-3 border-emerald-500 rounded-3xl shadow-2xl shadow-emerald-950/60 overflow-hidden">
         
         {/* ------------------------------------------------------------- */}
         {/* BALANCED TOP HEADER                                           */}
@@ -166,7 +166,7 @@ export function ReverieLiveModal({ onClose, onSelectEvent }) {
             </div>
 
             {/* Timeline Cards List */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3.5">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-3.5">
               {filteredItems.length === 0 ? (
                 <div className="text-center py-16 text-purple-300">
                   <Calendar size={36} className="mx-auto mb-2 opacity-50" />

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUp, Sparkles, Menu, Compass } from 'lucide-react';
 import { eventBus } from '../../game/EventBus';
 import { soundEngine } from '../../game/systems/SoundEngine';
@@ -8,8 +8,26 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
   const [rightActive, setRightActive] = useState(false);
   const [jumpActive, setJumpActive] = useState(false);
 
+  useEffect(() => {
+    const resetAll = () => {
+      setLeftActive(false);
+      setRightActive(false);
+      setJumpActive(false);
+      eventBus.emit('mobile-input', { left: false, right: false, jump: false });
+    };
+    const unbindPause = eventBus.on('game-paused', (paused) => {
+      if (paused) resetAll();
+    });
+    window.addEventListener('blur', resetAll);
+    return () => {
+      unbindPause?.();
+      window.removeEventListener('blur', resetAll);
+    };
+  }, []);
+
   const handleLeftDown = (e) => {
     e.preventDefault();
+    e.currentTarget.setPointerCapture?.(e.pointerId);
     setLeftActive(true);
     eventBus.emit('mobile-input', { left: true });
   };
@@ -22,6 +40,7 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
 
   const handleRightDown = (e) => {
     e.preventDefault();
+    e.currentTarget.setPointerCapture?.(e.pointerId);
     setRightActive(true);
     eventBus.emit('mobile-input', { right: true });
   };
@@ -34,6 +53,7 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
 
   const handleJumpDown = (e) => {
     e.preventDefault();
+    e.currentTarget.setPointerCapture?.(e.pointerId);
     setJumpActive(true);
     eventBus.emit('mobile-input', { jump: true });
   };
@@ -60,7 +80,7 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
           onPointerDown={handleLeftDown}
           onPointerUp={handleLeftUp}
           onPointerCancel={handleLeftUp}
-          onPointerLeave={handleLeftUp}
+          onLostPointerCapture={handleLeftUp}
           style={{ touchAction: 'none' }}
           className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-all ${
             leftActive 
@@ -77,7 +97,7 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
           onPointerDown={handleRightDown}
           onPointerUp={handleRightUp}
           onPointerCancel={handleRightUp}
-          onPointerLeave={handleRightUp}
+          onLostPointerCapture={handleRightUp}
           style={{ touchAction: 'none' }}
           className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-all ${
             rightActive 
@@ -115,7 +135,7 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
         {/* INTERACT / ENTER PIPE BUTTON */}
         <button
           type="button"
-          onClick={handleInteract}
+          onPointerDown={handleInteract}
           style={{ touchAction: 'none' }}
           className={`w-12 h-12 rounded-2xl border-2 flex flex-col items-center justify-center transition-all backdrop-blur-sm ${
             isPipeNear || isEventNear || isNpcNear
@@ -136,7 +156,7 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
           onPointerDown={handleJumpDown}
           onPointerUp={handleJumpUp}
           onPointerCancel={handleJumpUp}
-          onPointerLeave={handleJumpUp}
+          onLostPointerCapture={handleJumpUp}
           style={{ touchAction: 'none' }}
           className={`w-13 h-13 rounded-2xl border-2 flex flex-col items-center justify-center transition-all backdrop-blur-sm ${
             jumpActive 

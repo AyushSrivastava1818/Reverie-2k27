@@ -122,7 +122,7 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
   const isRegistrable = event.registrable !== false;
 
   return (
-    <div className="fixed inset-0 z-50 w-full h-[100dvh] overflow-y-auto bg-[#070311]/98 backdrop-blur-2xl animate-fadeIn select-none">
+    <div className="fixed inset-0 z-50 w-full h-[100dvh] overflow-y-auto overscroll-contain bg-[#070311]/98 backdrop-blur-2xl animate-fadeIn select-none">
       
       {/* ========================================================================= */}
       {/* TOP HEADER: Back, Brand, Share, Favorite & Close                          */}
@@ -282,11 +282,12 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
             >
               <div className="rounded-2xl overflow-hidden bg-[#060210] flex items-center justify-center">
                 <img 
-                  src={event.image || '/assets/page_4_glimpses.png'} 
+                  src={event.image || '/assets/branding/reverie_emblem.png'} 
                   alt={event.title}
+                  decoding="async"
                   className="block w-auto h-auto max-w-full max-h-95 sm:max-h-110 object-contain"
                   onError={(e) => {
-                    e.currentTarget.src = '/assets/page_4_glimpses.png';
+                    e.currentTarget.src = '/assets/branding/reverie_emblem.png';
                   }}
                 />
               </div>

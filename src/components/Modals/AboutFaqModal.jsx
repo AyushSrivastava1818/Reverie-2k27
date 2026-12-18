@@ -85,7 +85,7 @@ export function AboutFaqModal({ initialTab = 'about', onClose, onNavigate }) {
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6 select-text">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-7 space-y-6 select-text">
           {tab === 'about' && (
             <div className="space-y-5">
               <div>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Play, Compass, Castle, Cpu, Music, Landmark, Gamepad2 } from 'lucide-react';
 import { soundEngine } from '../../game/systems/SoundEngine';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../utils/confetti';
 
 /**
  * StartScreen — The Grand Pixelverse Entrance (High-Definition Flagship Edition)
@@ -22,7 +22,8 @@ export function StartScreen({
   onOpenBot,
   onOpenStats,
   onOpenLive,
-  onOpenArcade
+  onOpenArcade,
+  isModalOpen = false
 }) {
   const containerRef = useRef(null);
 
@@ -57,7 +58,11 @@ export function StartScreen({
         h = ph;
         w = ph * targetRatio;
       }
-      setStageSize({ width: Math.floor(w), height: Math.floor(h) });
+      const nextW = Math.floor(w);
+      const nextH = Math.floor(h);
+      setStageSize((prev) =>
+        prev.width === nextW && prev.height === nextH ? prev : { width: nextW, height: nextH }
+      );
     };
 
     updateStageSize();
@@ -81,41 +86,36 @@ export function StartScreen({
     }
     soundEngine.playFanfare();
 
-    if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      try {
-        confetti({
-          particleCount: 90,
-          spread: 95,
-          origin: { y: 0.65 },
-          colors: ['#ffffff', '#ec4899', '#8b5cf6', '#fbbf24', '#06b6d4']
-        });
-      } catch {}
-    }
+    fireConfetti({
+      particleCount: 90,
+      spread: 95,
+      origin: { y: 0.65 },
+      colors: ['#ffffff', '#ec4899', '#8b5cf6', '#fbbf24', '#06b6d4']
+    });
 
     onStart();
   }, [onStart]);
 
   useEffect(() => {
+    if (isModalOpen) return;
     const handleKeyDown = (e) => {
-      if ((e.key === 'Enter' || e.key === ' ') && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+      if (e.key === 'Enter' && document.activeElement === document.body) {
         e.preventDefault();
         handlePressStart();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handlePressStart]);
+  }, [handlePressStart, isModalOpen]);
 
   const handleKingdomClick = (sceneKey) => {
     soundEngine.playPipe();
-    try {
-      confetti({
-        particleCount: 55,
-        spread: 75,
-        origin: { y: 0.85 },
-        colors: ['#fbbf24', '#06b6d4', '#ec4899', '#10b981']
-      });
-    } catch {}
+    fireConfetti({
+      particleCount: 55,
+      spread: 75,
+      origin: { y: 0.85 },
+      colors: ['#fbbf24', '#06b6d4', '#ec4899', '#10b981']
+    });
 
     if (sceneKey === 'arcade' || sceneKey === 'FlagshipScene') {
       if (onOpenArcade) {
@@ -200,7 +200,7 @@ export function StartScreen({
   ];
 
   return (
-    <div ref={containerRef} className="relative z-20 w-full flex-1 min-h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-4rem)] sm:min-h-0 flex items-center justify-center bg-[#070216] overflow-x-hidden select-none animate-fadeIn">
+    <div ref={containerRef} className="relative z-20 w-full flex-1 min-h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-4rem)] sm:min-h-0 flex items-center justify-center bg-[#070216] overflow-x-clip select-none animate-fadeIn">
       
       {/* --------------------------------------------------------------------- */}
       {/* 1. Ambient Cosmic Starfield & Three.js 3D Floating Voxel Cubes */}
@@ -228,14 +228,13 @@ export function StartScreen({
         }}
       >
         {/* High-Definition 2K Master Artwork Backdrop */}
-        <div 
-          className="absolute inset-0 w-full h-full pointer-events-none"
-          style={{ 
-            backgroundImage: `url('/assets/landing_clean_master_2k.jpg')`,
-            backgroundSize: '100% 100%',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat'
-          }}
+        <img
+          src="/assets/landing_clean_master_2k.jpg"
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-fill pointer-events-none"
         />
 
         {/* HERO DATES & VENUE PILL (Desktop) */}
@@ -373,7 +372,7 @@ export function StartScreen({
       {/* --------------------------------------------------------------------- */}
       {/* 3. MOBILE PRESENTATION (Touch-Optimized Flagship Stack for < 640px) */}
       {/* --------------------------------------------------------------------- */}
-      <div className="sm:hidden relative z-30 w-full h-full flex flex-col items-center justify-between py-2 px-3 overflow-y-auto bg-linear-to-b from-[#080214]/95 via-[#15072e]/90 to-[#080214]/98">
+      <div className="sm:hidden relative z-30 w-full min-h-[calc(100dvh-4rem)] flex flex-col items-center justify-between py-2 px-3 bg-linear-to-b from-[#080214]/95 via-[#15072e]/90 to-[#080214]/98">
         
         {/* Mobile Hero Header - 100% Symmetrically Centered */}
         <div className="flex flex-col items-center text-center pt-1 shrink-0 w-full max-w-xs mx-auto self-center">
@@ -385,6 +384,7 @@ export function StartScreen({
           <img 
             src="/assets/branding/reverie_logo.png" 
             alt="REVERIE 2K27" 
+            decoding="async"
             className="w-52 max-w-[80vw] h-auto object-contain mx-auto filter drop-shadow-[0_0_20px_rgba(168,85,247,0.8)]"
           />
 
@@ -436,6 +436,8 @@ export function StartScreen({
             <img 
               src="/assets/portal_stage.png" 
               alt="Pixelverse Entrance Portal" 
+              fetchPriority="high"
+              decoding="async"
               className="w-64 max-w-[78vw] h-auto object-contain image-rendering-pixelated block mx-auto"
               style={{ imageRendering: 'pixelated' }}
             />
