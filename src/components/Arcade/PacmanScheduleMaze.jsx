@@ -151,29 +151,52 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
     }
     const ctx = canvas.getContext('2d');
 
+    const OPP = { left: 'right', right: 'left', up: 'down', down: 'up' };
+    let lastFrightSec = 0;
+
     const resetPositions = (st) => {
       st.pacman.x = 10 * TILE + TILE / 2;
       st.pacman.y = 9 * TILE + TILE / 2;
       st.pacman.dir = 'left';
       st.pacman.nextDir = 'left';
+      st.pacman.lastTurnCol = -1;
+      st.pacman.lastTurnRow = -1;
       st.ghosts[0].x = 10 * TILE + TILE / 2;
       st.ghosts[0].y = 6 * TILE + TILE / 2;
+      st.ghosts[0].lastTurnCol = -1;
+      st.ghosts[0].lastTurnRow = -1;
       st.ghosts[1].x = 9 * TILE + TILE / 2;
       st.ghosts[1].y = 6 * TILE + TILE / 2;
+      st.ghosts[1].lastTurnCol = -1;
+      st.ghosts[1].lastTurnRow = -1;
       st.ghosts[2].x = 11 * TILE + TILE / 2;
       st.ghosts[2].y = 6 * TILE + TILE / 2;
+      st.ghosts[2].lastTurnCol = -1;
+      st.ghosts[2].lastTurnRow = -1;
     };
 
     const moveEntity = (ent, grid, isPac, pacTarget, frightened) => {
+      const spd = frightened && !isPac ? ent.speed * 0.65 : ent.speed;
+
+      // Instant 180-degree reversal for responsive Pac-Man controls
+      if (isPac && ent.nextDir && ent.nextDir === OPP[ent.dir]) {
+        ent.dir = ent.nextDir;
+        ent.lastTurnCol = -1;
+        ent.lastTurnRow = -1;
+      }
+
       const centerCol = Math.floor(ent.x / TILE);
       const centerRow = Math.floor(ent.y / TILE);
       const cx = centerCol * TILE + TILE / 2;
       const cy = centerRow * TILE + TILE / 2;
-      const atCenter = Math.abs(ent.x - cx) <= ent.speed && Math.abs(ent.y - cy) <= ent.speed;
+      const atCenter = Math.abs(ent.x - cx) <= spd * 0.65 && Math.abs(ent.y - cy) <= spd * 0.65;
+      const isNewTile = ent.lastTurnCol !== centerCol || ent.lastTurnRow !== centerRow;
 
-      if (atCenter) {
+      if (atCenter && (isNewTile || (isPac && ent.stopped))) {
         ent.x = cx;
         ent.y = cy;
+        ent.lastTurnCol = centerCol;
+        ent.lastTurnRow = centerRow;
 
         if (isPac) {
           const nd = DIRS[ent.nextDir];
@@ -182,11 +205,12 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
           }
           const cd = DIRS[ent.dir];
           if (isWall(grid, centerCol + cd.dx, centerRow + cd.dy)) {
-            return; // Stop at wall
+            ent.stopped = true;
+            return;
           }
+          ent.stopped = false;
         } else {
-          // Ghost AI: choose valid direction at intersection (avoid immediate 180 flip unless dead end)
-          const opp = { left: 'right', right: 'left', up: 'down', down: 'up' }[ent.dir];
+          const opp = OPP[ent.dir];
           const choices = Object.keys(DIRS).filter((d) => {
             if (d === opp) return false;
             const vec = DIRS[d];
@@ -196,25 +220,23 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
           if (valid.length > 0) {
             if (frightened) {
               ent.dir = valid[Math.floor(Math.random() * valid.length)];
+            } else if (Math.random() < 0.7 && pacTarget) {
+              valid.sort((a, b) => {
+                const da = Math.hypot((centerCol + DIRS[a].dx) * TILE - pacTarget.x, (centerRow + DIRS[a].dy) * TILE - pacTarget.y);
+                const db = Math.hypot((centerCol + DIRS[b].dx) * TILE - pacTarget.x, (centerRow + DIRS[b].dy) * TILE - pacTarget.y);
+                return da - db;
+              });
+              ent.dir = valid[0];
             } else {
-              // 70% chase Pac-Man, 30% scatter/random
-              if (Math.random() < 0.7 && pacTarget) {
-                valid.sort((a, b) => {
-                  const da = Math.hypot((centerCol + DIRS[a].dx) * TILE - pacTarget.x, (centerRow + DIRS[a].dy) * TILE - pacTarget.y);
-                  const db = Math.hypot((centerCol + DIRS[b].dx) * TILE - pacTarget.x, (centerRow + DIRS[b].dy) * TILE - pacTarget.y);
-                  return da - db;
-                });
-                ent.dir = valid[0];
-              } else {
-                ent.dir = valid[Math.floor(Math.random() * valid.length)];
-              }
+              ent.dir = valid[Math.floor(Math.random() * valid.length)];
             }
           }
         }
       }
 
+      if (isPac && ent.stopped) return;
+
       const d = DIRS[ent.dir];
-      const spd = frightened && !isPac ? ent.speed * 0.65 : ent.speed;
       ent.x += d.dx * spd;
       ent.y += d.dy * spd;
 
@@ -232,7 +254,11 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
 
       const now = Date.now();
       const frightened = now < st.frightUntil;
-      setFrightTimer(frightened ? Math.ceil((st.frightUntil - now) / 1000) : 0);
+      const nextSec = frightened ? Math.ceil((st.frightUntil - now) / 1000) : 0;
+      if (nextSec !== lastFrightSec) {
+        lastFrightSec = nextSec;
+        setFrightTimer(nextSec);
+      }
 
       if (!paused && !st.over && !st.won) {
         const p = st.pacman;

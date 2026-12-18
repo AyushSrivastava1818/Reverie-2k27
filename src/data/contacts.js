@@ -1,4 +1,4 @@
-export const FESTIVAL_EMAIL = 'techknow@iiitkota.ac.in';
+export const FESTIVAL_EMAIL = 'iiitkotareverie@gmail.com';
 
 export const contactPersons = [
   {

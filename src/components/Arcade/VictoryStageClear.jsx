@@ -99,7 +99,7 @@ export function VictoryStageClear({ onRestartQuest, onEnterWorld, onOpenDirector
               <div className="flex items-start gap-2.5">
                 <Mail size={16} className="text-cyan-400 shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-bold text-white">techknow@iiitkota.ac.in</div>
+                  <div className="font-bold text-white">iiitkotareverie@gmail.com</div>
                   <div className="text-xs text-slate-300">Official Secretariat &amp; Inquiries</div>
                 </div>
               </div>

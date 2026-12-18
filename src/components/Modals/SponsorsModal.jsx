@@ -80,11 +80,11 @@ export function SponsorsModal({ onClose, initialTab = 'directory' }) {
                 </p>
                 <div className="pt-2">
                   <a
-                    href="mailto:techknow@iiitkota.ac.in?subject=Sponsorship%20Inquiry%20REVERIE%202K27"
+                    href="mailto:iiitkotareverie@gmail.com?subject=Sponsorship%20Inquiry%20REVERIE%202K27"
                     className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-display text-xs font-black uppercase tracking-wider shadow-[0_0_15px_rgba(250,204,21,0.4)] transition"
                   >
                     <Mail size={15} />
-                    <span>Request Prospectus (techknow@iiitkota.ac.in)</span>
+                    <span>Request Prospectus (iiitkotareverie@gmail.com)</span>
                   </a>
                 </div>
               </div>

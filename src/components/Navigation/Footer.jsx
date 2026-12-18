@@ -74,11 +74,11 @@ export function Footer({ onNavigate }) {
             Contact &amp; Organizing Body
           </h3>
           <a
-            href="mailto:techknow@iiitkota.ac.in"
+            href="mailto:iiitkotareverie@gmail.com"
             className="inline-flex items-center gap-2 text-sm font-body font-semibold text-yellow-300 hover:text-yellow-200 underline underline-offset-4"
           >
             <Mail size={15} />
-            <span>techknow@iiitkota.ac.in</span>
+            <span>iiitkotareverie@gmail.com</span>
           </a>
           <p className="text-xs font-body text-slate-400">
             Social channels below belong to TechKnow Council (Organizing Body):

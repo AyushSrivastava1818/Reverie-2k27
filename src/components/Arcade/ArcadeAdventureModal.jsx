@@ -10,7 +10,9 @@ import { Sparkles, Coins } from 'lucide-react';
 export function ArcadeAdventureModal({
   initialStage = 1,
   initialView = 'world-map',
+  isInGame = false,
   onClose,
+  onMainMenu,
   onSelectEvent,
   onOpenFullDirectory
 }) {
@@ -75,20 +77,32 @@ export function ArcadeAdventureModal({
             <Sparkles size={16} className="text-yellow-400 animate-spin" />
           </div>
 
-          {/* Right Coin Counter & Close Button */}
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-black/60 border border-yellow-500/50">
-              <Coins size={13} className="text-yellow-400" />
-              <span className="font-['Press_Start_2P'] text-[8px] text-yellow-300">CREDITS: 99</span>
-            </div>
+          {/* Right Coin Counter & Navigation Buttons */}
+          <div className="flex items-center gap-2">
+            {onMainMenu && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playBlip();
+                  onMainMenu();
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-purple-950 hover:bg-purple-800 border border-purple-400/70 text-purple-100 font-display font-bold text-xs cursor-pointer"
+              >
+                Main Menu
+              </button>
+            )}
 
             {onClose && (
               <button
-                onClick={onClose}
-                className="px-2.5 py-1 rounded-lg bg-red-950 border border-red-500 text-red-300 hover:bg-red-900 font-bold text-xs cursor-pointer shadow-[0_0_10px_rgba(239,68,68,0.5)]"
-                title="Close Cabinet"
+                type="button"
+                onClick={() => {
+                  soundEngine.playBlip();
+                  onClose();
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-red-950 border border-red-500 text-red-200 hover:bg-red-900 font-display font-bold text-xs cursor-pointer shadow-[0_0_10px_rgba(239,68,68,0.5)]"
+                title={isInGame ? 'Back to Game Arena' : 'Close Arcade'}
               >
-                ✕ EXIT
+                {isInGame ? '← Back to Arena' : '✕ Exit'}
               </button>
             )}
           </div>

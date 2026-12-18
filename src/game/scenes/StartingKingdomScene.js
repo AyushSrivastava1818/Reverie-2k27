@@ -169,7 +169,7 @@ export class StartingKingdomScene extends BaseKingdomScene {
       teamSize: 'All Colleges Welcome',
       eligibility: 'Open to All Students',
       prizePool: 'Official 2K27 Prizes TBA',
-      rules: ['Experience 18 events across tech and culture', 'Dates: Feb 18–21, 2027 (IIIT Kota)', 'Contact: techknow@iiitkota.ac.in'],
+      rules: ['Experience 18 events across tech and culture', 'Dates: Feb 18–21, 2027 (IIIT Kota)', 'Contact: iiitkotareverie@gmail.com'],
       coordinators: [{ name: 'TechKnow Council', role: 'techknow@iiitkota.ac.in' }],
       registrable: false,
       registrationLink: null
@@ -201,11 +201,19 @@ export class StartingKingdomScene extends BaseKingdomScene {
     };
     this.addEventPortal(2160, this.groundY, aboutKotaData);
 
+    // Express Pipe to Festival Plaza right near the starting area (easy to reach!)
+    this.addWarpPipe(680, this.groundY, {
+      color: 'white',
+      targetScene: 'FestivalPlazaScene',
+      destinationName: 'FESTIVAL PLAZA',
+      spawnPoint: { x: 160, y: this.groundY - 60 }
+    });
+
     // -------------------------------------------------------------------------
     // 8. FOUR GRAND WARP PIPES TO FESTIVAL KINGDOMS
     // -------------------------------------------------------------------------
     // 1. GREEN PIPE -> TECH KINGDOM
-    this.addWarpPipe(2420, this.groundY, {
+    this.addWarpPipe(2320, this.groundY, {
       color: 'green',
       targetScene: 'TechKingdomScene',
       destinationName: 'TECH REALM',
@@ -213,15 +221,15 @@ export class StartingKingdomScene extends BaseKingdomScene {
     });
 
     // 2. PINK PIPE -> CULTURE KINGDOM
-    this.addWarpPipe(2660, this.groundY, {
+    this.addWarpPipe(2520, this.groundY, {
       color: 'pink',
       targetScene: 'CultureKingdomScene',
       destinationName: 'CULTURE REALM',
       spawnPoint: { x: 160, y: this.groundY - 60 }
     });
 
-    // 3. GOLD ARCADE PIPE -> RETRO ARCADE UNIVERSE (Replaced Flagship tunnel!)
-    this.addWarpPipe(2900, this.groundY, {
+    // 3. GOLD ARCADE PIPE -> RETRO ARCADE UNIVERSE
+    this.addWarpPipe(2720, this.groundY, {
       color: 'yellow',
       targetScene: 'arcade',
       isArcade: true,
@@ -230,7 +238,7 @@ export class StartingKingdomScene extends BaseKingdomScene {
     });
 
     // 4. WHITE PIPE -> FESTIVAL PLAZA
-    this.addWarpPipe(3140, this.groundY, {
+    this.addWarpPipe(2920, this.groundY, {
       color: 'white',
       targetScene: 'FestivalPlazaScene',
       destinationName: 'FESTIVAL PLAZA',

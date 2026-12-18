@@ -113,7 +113,7 @@ export class FestivalPlazaScene extends BaseKingdomScene {
       id: 'plaza-sponsors',
       title: 'SPONSOR GALLERY',
       category: 'technical',
-      tagline: '30+ PARTNER BRANDS • RECRUITMENT • PERKS MATRIX',
+      tagline: 'PAST PARTNERS • SPONSORSHIP TIERS & PERKS',
       shortDesc: 'Explore national partner brands supporting REVERIE 2K27, internship pipelines, and official sponsorship benefits.',
       description: 'Explore national partner brands supporting REVERIE 2K27, internship pipelines, and official sponsorship benefits.',
       customModal: 'sponsors'
@@ -133,9 +133,9 @@ export class FestivalPlazaScene extends BaseKingdomScene {
       id: 'plaza-honors',
       title: 'HONOR PAVILION',
       category: 'flagship',
-      tagline: '₹1,50,000+ CASH POOL • TROPHIES • REVERIE HALL OF FAME',
-      shortDesc: 'Complete prize distribution matrix, official trophies, developer grants, and certificates awarded across all 18 events.',
-      description: 'Complete prize distribution matrix, official trophies, developer grants, and certificates awarded across all 18 events.',
+      tagline: 'FEB 18–21, 2027 • STATS • HALL OF FAME',
+      shortDesc: 'Festival statistics, local arcade scores, and quest progress across REVERIE 2K27.',
+      description: 'Festival statistics, local arcade scores, and quest progress across REVERIE 2K27.',
       customModal: 'stats'
     };
     this.addEventPortal(1800, 410, honorData);
@@ -158,7 +158,7 @@ export class FestivalPlazaScene extends BaseKingdomScene {
     this.addEventPortal(2240, this.groundY, contactData);
 
     // Plaza Oracle Bot (Second NPC near Secretariat)
-    this.addNPC(2440, this.groundY, 'ORACLE BOT', 'You have visited the grand centers of REVERIE! Step into the white pipe to warp directly to Tech Kingdom!');
+    this.addNPC(2440, this.groundY, 'ORACLE BOT', 'You have explored the Festival Plaza! Step into the cyan pipe ahead to visit Tech Kingdom!');
 
     // =========================================================================
     // 11. FORWARD WARP PIPES
@@ -188,52 +188,85 @@ export class FestivalPlazaScene extends BaseKingdomScene {
   // ARCHITECTURAL HELPERS: GRAND FOUNTAIN, ARCHWAY & GARDEN PROPS
   // ===========================================================================
   createCentralFountain(x, y) {
-    // Multi-tier stone fountain basin
-    const baseWidth = 140;
-    const baseHeight = 36;
-    
-    // Outer stone pool
-    const pool = this.add.rectangle(x, y - baseHeight / 2, baseWidth, baseHeight, 0x1e1b4b, 0.95);
-    pool.setStrokeStyle(3, 0x38bdf8);
-    pool.setDepth(-1);
+    // Ground reflection glow
+    const glow = this.add.ellipse(x, y - 4, 210, 26, 0x38bdf8, 0.22).setDepth(-2);
+    this.tweens.add({
+      targets: glow,
+      alpha: { from: 0.16, to: 0.34 },
+      scaleX: { from: 0.96, to: 1.04 },
+      duration: 1600,
+      yoyo: true,
+      repeat: -1
+    });
 
-    // Inner glowing water
-    const water = this.add.rectangle(x, y - baseHeight / 2 - 2, baseWidth - 12, baseHeight - 10, 0x0284c7, 0.85);
-    water.setDepth(-1);
+    // Stepped marble plinth
+    const plinth = this.add.rectangle(x, y - 6, 192, 12, 0x1e293b).setStrokeStyle(2, 0xfbbf24).setDepth(-1);
+    const pool = this.add.rectangle(x, y - 24, 168, 28, 0x0f172a, 0.96).setStrokeStyle(2.5, 0x38bdf8).setDepth(-1);
+    const poolWater = this.add.rectangle(x, y - 24, 156, 18, 0x0284c7, 0.9).setDepth(-1);
 
-    // Central marble pillar
-    const pillar = this.add.rectangle(x, y - 48, 36, 44, 0x334155);
-    pillar.setStrokeStyle(2, 0x38bdf8);
-    pillar.setDepth(-1);
+    // Animated water surface shimmer bars
+    const shimmer = this.add.rectangle(x, y - 28, 120, 4, 0x7dd3fc, 0.65).setDepth(-1);
+    this.tweens.add({
+      targets: shimmer,
+      scaleX: { from: 0.75, to: 1.1 },
+      alpha: { from: 0.35, to: 0.85 },
+      duration: 900,
+      yoyo: true,
+      repeat: -1
+    });
 
-    // Top water bowl
-    const bowl = this.add.rectangle(x, y - 72, 70, 16, 0x1e293b);
-    bowl.setStrokeStyle(2, 0x38bdf8);
-    bowl.setDepth(-1);
+    // Fluted central marble column + gold rings
+    this.add.rectangle(x, y - 56, 30, 44, 0x475569).setStrokeStyle(2, 0x94a3b8).setDepth(-1);
+    this.add.rectangle(x - 6, y - 56, 3, 40, 0x94a3b8, 0.45).setDepth(-1);
+    this.add.rectangle(x + 6, y - 56, 3, 40, 0x94a3b8, 0.45).setDepth(-1);
+    this.add.rectangle(x, y - 38, 42, 6, 0xfbbf24).setDepth(-1);
 
-    // Animated water spray particles (rising cyan/white jets)
-    for (let i = 0; i < 18; i++) {
-      const drop = this.add.circle(x + Phaser.Math.Between(-24, 24), y - 76, Phaser.Math.Between(1.5, 3), 0x7dd3fc, 0.9);
-      drop.setDepth(1);
-      
+    // Middle tier bowl + cascading side waterfalls
+    this.add.rectangle(x, y - 78, 96, 16, 0x1e293b).setStrokeStyle(2, 0x38bdf8).setDepth(-1);
+    this.add.rectangle(x, y - 84, 84, 5, 0x38bdf8, 0.9).setDepth(-1);
+    for (const side of [-42, 42]) {
+      const stream = this.add.rectangle(x + side, y - 58, 5, 42, 0x7dd3fc, 0.55).setDepth(0);
       this.tweens.add({
-        targets: drop,
-        y: y - Phaser.Math.Between(110, 150),
-        x: x + Phaser.Math.Between(-35, 35),
-        alpha: { from: 1, to: 0.1 },
-        duration: Phaser.Math.Between(700, 1300),
-        repeat: -1,
-        yoyo: false,
-        ease: 'Cubic.easeOut',
-        delay: Phaser.Math.Between(0, 1000)
+        targets: stream,
+        alpha: { from: 0.35, to: 0.85 },
+        duration: 450,
+        yoyo: true,
+        repeat: -1
       });
     }
 
+    // Upper spire + top bowl + golden finial
+    this.add.rectangle(x, y - 98, 18, 24, 0x475569).setStrokeStyle(1.5, 0xfbbf24).setDepth(-1);
+    this.add.rectangle(x, y - 110, 56, 12, 0x1e293b).setStrokeStyle(2, 0xfbbf24).setDepth(-1);
+    this.add.circle(x, y - 120, 6, 0xfacc15).setDepth(0);
+
+    // Animated arching water spray jets & droplets
+    for (let i = 0; i < 24; i++) {
+      const spreadX = Phaser.Math.Between(-48, 48);
+      const drop = this.add.circle(x + Phaser.Math.Between(-12, 12), y - 122, Phaser.Math.Between(1.8, 3.2), i % 3 === 0 ? 0xfef08a : 0x7dd3fc, 0.95);
+      drop.setDepth(1);
+
+      this.tweens.add({
+        targets: drop,
+        y: y - Phaser.Math.Between(142, 175),
+        x: x + spreadX,
+        alpha: { from: 1, to: 0.05 },
+        duration: Phaser.Math.Between(750, 1250),
+        repeat: -1,
+        ease: 'Cubic.easeOut',
+        delay: Phaser.Math.Between(0, 1100)
+      });
+    }
+
+    void plinth;
+    void pool;
+    void poolWater;
+
     // Fountain title label
-    this.add.text(x, y - 88, '✦ GRAND FOUNTAIN ✦', {
+    this.add.text(x, y - 188, '✦ GRAND PLAZA FOUNTAIN ✦', {
       fontFamily: '"Oxanium", sans-serif',
-      fontSize: '11px',
-      color: '#38bdf8',
+      fontSize: '12px',
+      color: '#7dd3fc',
       fontStyle: 'bold'
     }).setOrigin(0.5).setDepth(2);
   }
@@ -300,14 +333,22 @@ export class FestivalPlazaScene extends BaseKingdomScene {
   }
 
   createPixelTree(x, y) {
-    // Decorative pixel pine/cypress garden tree
+    // Grounded layered pixel garden tree (rendered cleanly above platform surface)
     const trunk = this.add.rectangle(x, y - 16, 12, 32, 0x78350f);
-    trunk.setDepth(-2);
+    trunk.setStrokeStyle(1, 0x451a03).setDepth(1);
 
-    const foliage1 = this.add.triangle(x, y - 48, 0, -28, -26, 14, 26, 14, 0x065f46);
-    foliage1.setStrokeStyle(1.5, 0x10b981).setDepth(-2);
+    const foliage1 = this.add.triangle(x, y - 38, 0, -24, -26, 14, 26, 14, 0x065f46);
+    foliage1.setStrokeStyle(1.5, 0x10b981).setDepth(1);
 
-    const foliage2 = this.add.triangle(x, y - 68, 0, -24, -20, 12, 20, 12, 0x047857);
-    foliage2.setStrokeStyle(1.5, 0x34d399).setDepth(-2);
+    const foliage2 = this.add.triangle(x, y - 56, 0, -22, -21, 12, 21, 12, 0x047857);
+    foliage2.setStrokeStyle(1.5, 0x34d399).setDepth(1);
+
+    const foliage3 = this.add.triangle(x, y - 72, 0, -18, -15, 10, 15, 10, 0x059669);
+    foliage3.setStrokeStyle(1.5, 0x6ee7b7).setDepth(1);
+
+    // Subtle warm fairy-light accents matching plaza trees
+    this.add.circle(x - 10, y - 36, 2, 0xfef08a, 0.9).setDepth(2);
+    this.add.circle(x + 9, y - 48, 2, 0xfef08a, 0.9).setDepth(2);
+    this.add.circle(x - 4, y - 62, 2, 0xfef08a, 0.9).setDepth(2);
   }
 }

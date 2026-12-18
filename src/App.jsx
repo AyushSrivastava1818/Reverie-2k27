@@ -383,6 +383,12 @@ export function App() {
               coinCount={coinCount} 
               nearPrompt={nearPrompt}
               onOpenQuests={() => setStatsModalState({ open: true, tab: 'quests' })}
+              onExitGame={() => {
+                closeAllModals();
+                setGameStarted(false);
+                navigateTo('/');
+                updateDocumentMeta({ type: 'home' });
+              }}
             />
 
             {/* Touch Controls (Mobile Only) */}
@@ -552,7 +558,14 @@ export function App() {
         <ArcadeAdventureModal
           initialStage={arcadeAdventureStage}
           initialView={arcadeAdventureView}
+          isInGame={gameStarted}
           onClose={handleCloseToHome}
+          onMainMenu={() => {
+            closeAllModals();
+            setGameStarted(false);
+            navigateTo('/');
+            updateDocumentMeta({ type: 'home' });
+          }}
           onSelectEvent={handleSelectEventWithRoute}
           onOpenFullDirectory={() => handleOpenDirectory('all')}
           onOpenRewards={() => applyRoute('/sponsors', { push: true })}

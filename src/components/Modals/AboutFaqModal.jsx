@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: 'Who can I contact for queries or sponsorships?',
-    a: 'Email techknow@iiitkota.ac.in or reach out to the student coordinators listed in the Contact (Box Office) section.'
+    a: 'Email iiitkotareverie@gmail.com or reach out to the student coordinators listed in the Contact (Box Office) section.'
   },
   {
     q: 'What about accommodation and travel from Kota Junction?',
@@ -172,11 +172,11 @@ export function AboutFaqModal({ initialTab = 'about', onClose, onNavigate }) {
 
               <div>
                 <a
-                  href="mailto:techknow@iiitkota.ac.in"
+                  href="mailto:iiitkotareverie@gmail.com"
                   className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-display text-xs font-bold uppercase"
                 >
                   <Mail size={15} />
-                  <span>Email Secretariat (techknow@iiitkota.ac.in)</span>
+                  <span>Email Secretariat (iiitkotareverie@gmail.com)</span>
                 </a>
               </div>
             </div>

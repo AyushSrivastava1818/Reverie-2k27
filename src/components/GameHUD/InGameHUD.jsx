@@ -3,7 +3,7 @@ import { Sparkles } from 'lucide-react';
 import { achievementSystem } from '../../game/systems/AchievementSystem';
 import { eventBus } from '../../game/EventBus';
 
-export function InGameHUD({ currentZone, coinCount, nearPrompt, onOpenQuests }) {
+export function InGameHUD({ currentZone, coinCount, nearPrompt, onOpenQuests, onExitGame }) {
   const formatCoins = (count) => {
     return String(count || 0).padStart(3, '0');
   };
@@ -27,8 +27,17 @@ export function InGameHUD({ currentZone, coinCount, nearPrompt, onOpenQuests }) 
     <>
     <div className="absolute top-3 left-3 right-3 pointer-events-none z-40 flex items-center justify-between gap-2 select-none">
       
-      {/* Current Zone Badge + Controls Hint */}
+      {/* Current Zone Badge + Main Menu + Controls Hint */}
       <div className="pointer-events-auto flex items-center gap-2 flex-wrap">
+        {onExitGame && (
+          <button
+            type="button"
+            onClick={onExitGame}
+            className="bg-[#150a2e]/95 hover:bg-purple-900 border-2 border-purple-400/80 px-3 py-1.5 rounded-xl shadow-xl font-display text-xs text-purple-100 font-bold uppercase tracking-wider cursor-pointer transition"
+          >
+            ← Main Menu
+          </button>
+        )}
         <div className="bg-[#100724]/95 border-2 border-cyan-400/80 px-3 sm:px-3.5 py-1.5 rounded-xl shadow-xl shadow-cyan-950/60 backdrop-blur-md flex items-center gap-1.5 sm:gap-2">
           <span className="font-display text-xs text-cyan-300 font-extrabold uppercase tracking-wider">
             {currentZone || 'Starting Stage'}
