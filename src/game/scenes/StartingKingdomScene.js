@@ -201,11 +201,11 @@ export class StartingKingdomScene extends BaseKingdomScene {
     };
     this.addEventPortal(2160, this.groundY, aboutKotaData);
 
-    // Express Pipe to Festival Plaza right near the starting area (easy to reach!)
-    this.addWarpPipe(680, this.groundY, {
-      color: 'white',
-      targetScene: 'FestivalPlazaScene',
-      destinationName: 'FESTIVAL PLAZA',
+    // Express Hub Pipe right to the right of the REVERIE board (Games & All Arenas)
+    this.addWarpPipe(1060, this.groundY, {
+      color: 'cyan',
+      targetScene: 'hub',
+      destinationName: 'GAMES & ARENAS',
       spawnPoint: { x: 160, y: this.groundY - 60 }
     });
 

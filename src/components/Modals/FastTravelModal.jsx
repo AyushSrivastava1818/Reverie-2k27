@@ -6,7 +6,7 @@ import { achievementSystem } from '../../game/systems/AchievementSystem';
 import { eventsData } from '../../data/events';
 import { Tilt3DCard } from '../ThreeD/Tilt3DCard';
 
-export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClose, _onOpenDirectory, onSelectEvent }) {
+export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClose, _onOpenDirectory, onSelectEvent, onOpenArcade, onOpenMiniGames }) {
   const [selectedKingdomId, setSelectedKingdomId] = useState(currentZoneKey);
   const visitedZones = achievementSystem.state.visitedZones || ['StartingKingdomScene'];
 
@@ -530,6 +530,51 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
                 </Tilt3DCard>
               );
             })}
+          </div>
+
+          {/* Direct Links to Games & Interactive Arcades */}
+          <div className="mt-3 pt-3 border-t border-purple-900/60 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-display text-xs font-black text-yellow-300 uppercase tracking-wider">
+              Games &amp; Interactive Arcades:
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {onOpenArcade && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playBlip();
+                    onOpenArcade();
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-display text-xs font-black uppercase tracking-wider cursor-pointer"
+                >
+                  Arcade Universe (Pac-Man / Spotlight / FAQ)
+                </button>
+              )}
+              {onOpenMiniGames && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playBlip();
+                    onOpenMiniGames();
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-display text-xs font-black uppercase tracking-wider cursor-pointer"
+                >
+                  5 Mini-Games (Runner / Snake / Reflex / Memory / Claw)
+                </button>
+              )}
+              {_onOpenDirectory && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playBlip();
+                    _onOpenDirectory();
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-purple-950 hover:bg-purple-900 border border-purple-500/70 text-purple-100 font-display text-xs font-bold uppercase tracking-wider cursor-pointer"
+                >
+                  All 18 Events
+                </button>
+              )}
+            </div>
           </div>
         </div>
 

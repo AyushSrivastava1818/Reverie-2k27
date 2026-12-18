@@ -149,8 +149,8 @@ export class WarpPipe extends Phaser.GameObjects.Container {
 
     // Trigger player duck into pipe
     player.enterPipe(this, () => {
-      // If this is the ARCADE WARP TUNNEL, restore player above pipe & open Arcade!
-      if (this.isArcade || this.targetScene === 'arcade') {
+      // If this is the ARCADE or GAMES HUB pipe, restore player above pipe & open modal!
+      if (this.isArcade || this.targetScene === 'arcade' || this.targetScene === 'hub') {
         player.isEnteringPipe = false;
         player.setAlpha(1);
         player.setPosition(this.x, this.y - 105);
@@ -159,7 +159,11 @@ export class WarpPipe extends Phaser.GameObjects.Container {
         player.anims.play(`${player.currentSkin}-idle`, true);
         this.scene.isTransitioning = false;
         soundEngine.playFanfare();
-        eventBus.emit('open-arcade-modal', { stage: 1, view: 'world-map' });
+        if (this.targetScene === 'hub') {
+          eventBus.emit('open-fast-travel-modal');
+        } else {
+          eventBus.emit('open-arcade-modal', { stage: 1, view: 'world-map' });
+        }
         return;
       }
 

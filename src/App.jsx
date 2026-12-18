@@ -269,9 +269,13 @@ export function App() {
       }
     });
 
-    // 3b. Direct Arcade Modal trigger from in-game Warp Tunnel
+    // 3b. Direct Arcade & Hub Modal triggers from in-game pipes
     const unbindOpenArcade = eventBus.on('open-arcade-modal', (data) => {
       handleOpenArcadeAdventure(data?.stage || 1, data?.view || 'world-map');
+    });
+
+    const unbindOpenHub = eventBus.on('open-fast-travel-modal', () => {
+      setMapOpen(true);
     });
 
     // 4. Kota Bot dialogue trigger
@@ -343,6 +347,7 @@ export function App() {
       unbindPortalNear();
       unbindNpcNear();
       if (unbindOpenArcade) unbindOpenArcade();
+      if (unbindOpenHub) unbindOpenHub();
       if (unbindWarp) unbindWarp();
       window.removeEventListener('keydown', handleGlobalKeyDown);
     };
@@ -500,13 +505,18 @@ export function App() {
         />
       )}
 
-      {/* 7. Interactive World Map */}
+      {/* 7. Interactive World Map & Games Hub */}
       {mapOpen && (
         <FastTravelModal 
           currentZoneKey={currentZoneKey}
           onClose={handleCloseToHome} 
-          onOpenDirectory={() => handleOpenDirectory('all')}
+          _onOpenDirectory={() => handleOpenDirectory('all')}
           onSelectEvent={handleSelectEventWithRoute}
+          onOpenArcade={() => handleOpenArcadeAdventure(1)}
+          onOpenMiniGames={() => {
+            setMapOpen(false);
+            setArcadeOpen(true);
+          }}
         />
       )}
 
