@@ -12,7 +12,7 @@ export function SponsorsModal({ onClose, initialTab = 'directory' }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/95 select-none animate-in fade-in duration-200">
       <div className="relative w-full max-w-6xl h-[94vh] max-h-[94dvh] flex flex-col bg-[#07050e] border-2 sm:border-4 border-[#2b2738] rounded-2xl sm:rounded-3xl shadow-[0_0_80px_rgba(168,85,247,0.45)] overflow-hidden">
         {/* TOP BAR: DIRECTORY DEFAULT + OPTIONAL GAME */}
-        <div className="flex-shrink-0 flex flex-wrap items-center justify-between gap-2 px-3 sm:px-6 py-3 bg-[#090514] border-b-2 border-purple-500/50 shadow-md">
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-3 sm:px-6 py-3 bg-[#090514] border-b-2 border-purple-500/50 shadow-md">
           <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
@@ -69,7 +69,7 @@ export function SponsorsModal({ onClose, initialTab = 'directory' }) {
               onAdvanceStage={() => setViewMode('perks')}
             />
           ) : (
-            <div className="w-full h-full p-4 sm:p-8 overflow-y-auto bg-gradient-to-b from-[#090516] to-[#04020a] text-white space-y-8">
+            <div className="w-full h-full p-4 sm:p-8 overflow-y-auto bg-linear-to- from-[#090516] to-[#04020a] text-white space-y-8">
               {/* Header */}
               <div className="text-center space-y-2">
                 <h2 className="font-display text-xl sm:text-3xl text-yellow-400 font-black uppercase tracking-wider">

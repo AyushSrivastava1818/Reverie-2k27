@@ -68,7 +68,7 @@ export function SonicStageSelector({
       {/* ------------------------------------------------------------- */}
       {/* CRT ARCADE SCREEN BEZEL: EXACT REPLICA OF 22.11.17 (1).jpeg   */}
       {/* ------------------------------------------------------------- */}
-      <div className="relative w-full max-w-lg flex-1 flex flex-col bg-gradient-to-b from-[#218ae3] via-[#48acf5] to-[#79ccfa] rounded-t-3xl border-4 border-b-0 border-[#1c1926] shadow-[inset_0_0_60px_rgba(0,0,0,0.4)] overflow-hidden">
+      <div className="relative w-full max-w-lg flex-1 flex flex-col bg-linear-to- from-[#218ae3] via-[#48acf5] to-[#79ccfa] rounded-t-3xl border-4 border-b-0 border-[#1c1926] shadow-[inset_0_0_60px_rgba(0,0,0,0.4)] overflow-hidden">
         
         {/* CRT Glass Reflection & Curvature */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.25)_0%,transparent_70%)] z-30" />
@@ -102,8 +102,8 @@ export function SonicStageSelector({
         <div className="absolute top-44 left-10 text-white text-2xl opacity-70 pointer-events-none z-0">☁️</div>
 
         {/* Distant Waterfalls in background */}
-        <div className="absolute top-28 left-4 w-3.5 h-60 bg-gradient-to-b from-cyan-200 via-cyan-300 to-transparent opacity-80 pointer-events-none z-0" />
-        <div className="absolute top-36 right-4 w-4 h-72 bg-gradient-to-b from-cyan-200 via-cyan-300 to-transparent opacity-85 pointer-events-none z-0" />
+        <div className="absolute top-28 left-4 w-3.5 h-60 bg-linear-to- from-cyan-200 via-cyan-300 to-transparent opacity-80 pointer-events-none z-0" />
+        <div className="absolute top-36 right-4 w-4 h-72 bg-linear-to- from-cyan-200 via-cyan-300 to-transparent opacity-85 pointer-events-none z-0" />
 
         {/* ------------------------------------------------------------- */}
         {/* SVG LAYER: CONNECTING DOTTED TRAJECTORIES & GOLDEN RINGS       */}
@@ -332,7 +332,7 @@ export function SonicStageSelector({
       {/* ------------------------------------------------------------- */}
       {/* AUTHENTIC ARCADE GAMEPAD CONSOLE: EXACT REPLICA OF 22.11.17 (1) */}
       {/* ------------------------------------------------------------- */}
-      <div className="relative w-full max-w-lg bg-gradient-to-b from-[#242131] via-[#1a1726] to-[#110e1c] rounded-b-3xl border-4 border-[#12101b] p-3 sm:p-4 shadow-[0_12px_30px_rgba(0,0,0,0.8)] flex flex-col gap-2.5">
+      <div className="relative w-full max-w-lg bg-linear-to- from-[#242131] via-[#1a1726] to-[#110e1c] rounded-b-3xl border-4 border-[#12101b] p-3 sm:p-4 shadow-[0_12px_30px_rgba(0,0,0,0.8)] flex flex-col gap-2.5">
         
         {/* Top Control Bar: LED Digital Marquee + System Toggles */}
         <div className="w-full flex items-center justify-between gap-2">
@@ -384,7 +384,7 @@ export function SonicStageSelector({
           <button
             type="button"
             onClick={onEnterActiveStage}
-            className="px-4 py-2 rounded-xl bg-gradient-to-b from-[#ec4899] to-[#be185d] border border-white/80 text-white font-display text-xs font-black uppercase tracking-wider cursor-pointer hover:scale-105 transition-transform shrink-0"
+            className="px-4 py-2 rounded-xl bg-linear-to- from-[#ec4899] to-[#be185d] border border-white/80 text-white font-display text-xs font-black uppercase tracking-wider cursor-pointer hover:scale-105 transition-transform shrink-0"
           >
             Enter Stage ➔
           </button>
@@ -435,7 +435,7 @@ export function SonicStageSelector({
             {/* PREV Button (Blue Arcade Button) */}
             <button
               onClick={handlePrev}
-              className="px-3.5 py-2.5 rounded-2xl bg-gradient-to-b from-[#3b82f6] to-[#1d4ed8] hover:from-[#60a5fa] hover:to-[#2563eb] border-2 border-[#93c5fd] shadow-[0_4px_0_#1e3a8a,0_6px_10px_rgba(0,0,0,0.6)] text-white text-[10px] font-black tracking-wider cursor-pointer active:translate-y-1 active:shadow-none transition-transform"
+              className="px-3.5 py-2.5 rounded-2xl bg-linear-to- from-[#3b82f6] to-[#1d4ed8] hover:from-[#60a5fa] hover:to-[#2563eb] border-2 border-[#93c5fd] shadow-[0_4px_0_#1e3a8a,0_6px_10px_rgba(0,0,0,0.6)] text-white text-[10px] font-black tracking-wider cursor-pointer active:translate-y-1 active:shadow-none transition-transform"
             >
               PREV
             </button>
@@ -443,7 +443,7 @@ export function SonicStageSelector({
             {/* JUMP / NEXT Button (Red/Pink Arcade Button) */}
             <button
               onClick={handleNext}
-              className="px-4 py-2.5 rounded-2xl bg-gradient-to-b from-[#ef4444] to-[#b91c1c] hover:from-[#f87171] hover:to-[#dc2626] border-2 border-[#fca5a5] shadow-[0_4px_0_#7f1d1d,0_6px_10px_rgba(0,0,0,0.6)] text-white text-[10px] font-black tracking-wider cursor-pointer active:translate-y-1 active:shadow-none transition-transform"
+              className="px-4 py-2.5 rounded-2xl bg-linear-to- from-[#ef4444] to-[#b91c1c] hover:from-[#f87171] hover:to-[#dc2626] border-2 border-[#fca5a5] shadow-[0_4px_0_#7f1d1d,0_6px_10px_rgba(0,0,0,0.6)] text-white text-[10px] font-black tracking-wider cursor-pointer active:translate-y-1 active:shadow-none transition-transform"
             >
               JUMP/NEXT
             </button>
@@ -451,7 +451,7 @@ export function SonicStageSelector({
             {/* Glowing Action Button: ENTER ACTIVE STAGE (Up Arrow) */}
             <button
               onClick={onEnterActiveStage}
-              className="w-11 h-11 rounded-xl bg-gradient-to-b from-[#ec4899] to-[#be185d] border-2 border-white shadow-[0_0_15px_rgba(236,72,153,0.8),0_4px_0_#831843] flex items-center justify-center text-white text-base font-black cursor-pointer hover:scale-105 active:translate-y-1 active:shadow-none transition-all"
+              className="w-11 h-11 rounded-xl bg-linear-to- from-[#ec4899] to-[#be185d] border-2 border-white shadow-[0_0_15px_rgba(236,72,153,0.8),0_4px_0_#831843] flex items-center justify-center text-white text-base font-black cursor-pointer hover:scale-105 active:translate-y-1 active:shadow-none transition-all"
               title="Enter Active Stage!"
             >
               ➔

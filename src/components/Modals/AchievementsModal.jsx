@@ -284,7 +284,7 @@ export function AchievementsModal({ onClose, _onOpenWardrobe, _onOpenMap }) {
         {/* ========================================================================= */}
         {/* HEADER: Title, Tabs & Close                                               */}
         {/* ========================================================================= */}
-        <div className="flex items-center justify-between p-3.5 sm:p-5 border-b border-purple-900/60 bg-gradient-to-r from-[#170933] via-[#0d0720] to-[#170933] shrink-0">
+        <div className="flex items-center justify-between p-3.5 sm:p-5 border-b border-purple-900/60 bg-linear-to- from-[#170933] via-[#0d0720] to-[#170933] shrink-0">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
               <img 
@@ -312,7 +312,7 @@ export function AchievementsModal({ onClose, _onOpenWardrobe, _onOpenMap }) {
                 }}
                 className={`px-3 py-1 rounded-lg font-display text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
                   activeTab === 'all'
-                    ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-md'
+                    ? 'bg-linear-to- from-pink-500 to-purple-600 text-white shadow-md'
                     : 'text-purple-300 hover:text-white'
                 }`}
               >
@@ -326,7 +326,7 @@ export function AchievementsModal({ onClose, _onOpenWardrobe, _onOpenMap }) {
                 }}
                 className={`px-3 py-1 rounded-lg font-display text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
                   activeTab === 'quests'
-                    ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-md'
+                    ? 'bg-linear-to- from-pink-500 to-purple-600 text-white shadow-md'
                     : 'text-purple-300 hover:text-white'
                 }`}
               >
@@ -340,7 +340,7 @@ export function AchievementsModal({ onClose, _onOpenWardrobe, _onOpenMap }) {
                 }}
                 className={`px-3 py-1 rounded-lg font-display text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
                   activeTab === 'passport'
-                    ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-md'
+                    ? 'bg-linear-to- from-pink-500 to-purple-600 text-white shadow-md'
                     : 'text-purple-300 hover:text-white'
                 }`}
               >
@@ -442,8 +442,8 @@ export function AchievementsModal({ onClose, _onOpenWardrobe, _onOpenMap }) {
                           <div 
                             className={`h-full transition-all duration-500 ${
                               isUnlocked 
-                                ? 'bg-gradient-to-r from-yellow-400 to-amber-500' 
-                                : 'bg-gradient-to-r from-purple-600 to-pink-600'
+                                ? 'bg-linear-to- from-yellow-400 to-amber-500' 
+                                : 'bg-linear-to- from-purple-600 to-pink-600'
                             }`}
                             style={{ width: `${prog.percent}%` }}
                           />
@@ -453,7 +453,7 @@ export function AchievementsModal({ onClose, _onOpenWardrobe, _onOpenMap }) {
                         {isUnlocked && !isClaimed && (
                           <button
                             onClick={() => handleClaim(ach.id)}
-                            className="mt-1 w-full py-1.5 px-2 rounded-lg bg-gradient-to-r from-yellow-400 to-amber-500 text-slate-950 font-display text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 shadow animate-pulse cursor-pointer"
+                            className="mt-1 w-full py-1.5 px-2 rounded-lg bg-linear-to- from-yellow-400 to-amber-500 text-slate-950 font-display text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 shadow animate-pulse cursor-pointer"
                           >
                             <Gift size={12} />
                             <span>CLAIM REWARD</span>
@@ -499,7 +499,7 @@ export function AchievementsModal({ onClose, _onOpenWardrobe, _onOpenMap }) {
                 perspective={950}
                 scale={1.02}
                 glareOpacity={0.35}
-                className="p-4 sm:p-5 rounded-3xl bg-gradient-to-b from-[#1b0b38] via-[#14082c] to-[#0d0520] border-2 border-purple-500/70 shadow-2xl flex flex-col justify-between h-full"
+                className="p-4 sm:p-5 rounded-3xl bg-linear-to- from-[#1b0b38] via-[#14082c] to-[#0d0520] border-2 border-purple-500/70 shadow-2xl flex flex-col justify-between h-full"
               >
                 {/* Passport Card Header with Wavy Cancellation Lines */}
                 <div style={{ transform: 'translateZ(15px)' }}>
@@ -606,7 +606,7 @@ export function AchievementsModal({ onClose, _onOpenWardrobe, _onOpenMap }) {
                 <div className="pt-4 border-t border-purple-900/60 mt-3" style={{ transform: 'translateZ(25px)' }}>
                   <button
                     onClick={handleDownloadPassport}
-                    className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-purple-950/60 active:scale-95 transition-all cursor-pointer"
+                    className="w-full py-3.5 px-4 rounded-2xl bg-linear-to- from-purple-600 via-pink-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-purple-950/60 active:scale-95 transition-all cursor-pointer"
                   >
                     <Download size={16} />
                     <span>DOWNLOAD PASSPORT</span>

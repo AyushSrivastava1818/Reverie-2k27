@@ -24,7 +24,10 @@ export function VictoryStageClear({ onRestartQuest, onEnterWorld, onOpenDirector
   const culturalCount = eventsData.filter((e) => e.category === 'cultural').length;
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between p-4 sm:p-6 bg-[radial-gradient(ellipse_at_top,_#250c4a_0%,_#100622_55%,_#05020c_100%)] text-white select-none overflow-y-auto gap-4">
+    <div
+      className="relative w-full h-full flex flex-col justify-between p-4 sm:p-6 text-white select-none overflow-y-auto gap-4"
+      style={{ background: 'radial-gradient(ellipse at top, #250c4a 0%, #100622 55%, #05020c 100%)' }}
+    >
       {/* TOP BAR */}
       <div className="flex items-center justify-between w-full max-w-5xl mx-auto shrink-0">
         <div>
@@ -62,7 +65,7 @@ export function VictoryStageClear({ onRestartQuest, onEnterWorld, onOpenDirector
           <span>ARCADE TOUR COMPLETE</span>
           <Sparkles size={15} />
         </div>
-        <h1 className="font-display text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-400 to-cyan-300 tracking-wide uppercase">
+        <h1 className="font-display text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-linear-to- from-yellow-300 via-pink-400 to-cyan-300 tracking-wide uppercase">
           Ready for REVERIE 2K27
         </h1>
         <p className="font-body text-sm sm:text-base text-slate-200 leading-relaxed">
@@ -140,7 +143,7 @@ export function VictoryStageClear({ onRestartQuest, onEnterWorld, onOpenDirector
                 soundEngine.playBlip();
                 onOpenDirectory?.();
               }}
-              className="p-4 rounded-2xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white border border-pink-300/60 flex items-center gap-3 text-left cursor-pointer transition shadow-lg"
+              className="p-4 rounded-2xl bg-linear-to- from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white border border-pink-300/60 flex items-center gap-3 text-left cursor-pointer transition shadow-lg"
             >
               <Compass size={22} className="shrink-0" />
               <div>
@@ -155,7 +158,7 @@ export function VictoryStageClear({ onRestartQuest, onEnterWorld, onOpenDirector
                 soundEngine.playBlip();
                 onEnterWorld?.();
               }}
-              className="p-4 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white border border-cyan-300/60 flex items-center gap-3 text-left cursor-pointer transition shadow-lg"
+              className="p-4 rounded-2xl bg-linear-to- from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white border border-cyan-300/60 flex items-center gap-3 text-left cursor-pointer transition shadow-lg"
             >
               <Gamepad2 size={22} className="shrink-0" />
               <div>

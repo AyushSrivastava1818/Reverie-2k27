@@ -101,7 +101,7 @@ export function GalleryModal({ onClose }) {
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-2.5 flex items-center justify-between">
+                <div className="absolute inset-x-0 bottom-0 bg-linear-to- from-black/90 via-black/50 to-transparent p-2.5 flex items-center justify-between">
                   <span className="font-display text-xs text-cyan-200 font-bold truncate">
                     {photo.title}
                   </span>

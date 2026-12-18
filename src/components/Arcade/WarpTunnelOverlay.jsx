@@ -111,7 +111,7 @@ export function WarpTunnelOverlay({ data, onComplete }) {
       <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none" />
 
       {/* 2. Neon CRT Scanline Grid */}
-      <div className="absolute inset-0 z-10 pointer-events-none opacity-40 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.7)_50%)] bg-[length:100%_4px]" />
+      <div className="absolute inset-0 z-10 pointer-events-none opacity-40 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.7)_50%)] bg-size-[]" />
 
       {/* 3. Central Hyperspace Warp Tube & Flying Mario */}
       <div className="relative z-20 flex flex-col items-center">

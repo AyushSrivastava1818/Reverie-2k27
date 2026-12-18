@@ -23,7 +23,7 @@ export function SpaceInvadersSponsors({ onAdvanceStage, onClose, onBackToMap }) 
   };
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between p-3 sm:p-5 bg-gradient-to-b from-[#060214] via-[#0b0321] to-[#04010d] font-pixel text-white select-none overflow-y-auto">
+    <div className="relative w-full h-full flex flex-col justify-between p-3 sm:p-5 bg-linear-to- from-[#060214] via-[#0b0321] to-[#04010d] font-pixel text-white select-none overflow-y-auto">
       
       {/* ------------------------------------------------------------- */}
       {/* TOP HEADER: STAGE 02 - SPACE INVADERS | PARTNERS: 08          */}
@@ -70,7 +70,7 @@ export function SpaceInvadersSponsors({ onAdvanceStage, onClose, onBackToMap }) 
 
         {/* Center 3D Pixel Headline */}
         <div className="text-center px-2">
-          <h2 className="font-pixel text-xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-300 tracking-wider drop-shadow-[0_2px_0_#000]">
+          <h2 className="font-pixel text-xl sm:text-3xl font-black text-transparent bg-clip-text bg-linear-to- from-purple-400 via-pink-400 to-cyan-300 tracking-wider drop-shadow-[0_2px_0_#000]">
             OUR GALAXY OF PARTNERS
           </h2>
           <p className="text-[9px] sm:text-[11px] text-purple-200/90 font-sans font-semibold tracking-wider mt-1 max-w-lg mx-auto">
@@ -90,12 +90,12 @@ export function SpaceInvadersSponsors({ onAdvanceStage, onClose, onBackToMap }) 
       <div className="relative flex-1 my-auto flex flex-col items-center justify-center max-w-5xl mx-auto w-full py-2">
         
         {/* Planet Earth on the Left (with Continents & Glow) */}
-        <div className="absolute top-4 left-2 sm:left-6 w-24 h-24 sm:w-36 sm:h-36 rounded-full bg-gradient-to-tr from-[#1d4ed8] via-[#0284c7] to-[#10b981] opacity-80 shadow-[0_0_40px_rgba(6,182,212,0.7)] pointer-events-none flex items-center justify-center overflow-hidden">
+        <div className="absolute top-4 left-2 sm:left-6 w-24 h-24 sm:w-36 sm:h-36 rounded-full bg-linear-to- from-[#1d4ed8] via-[#0284c7] to-[#10b981] opacity-80 shadow-[0_0_40px_rgba(6,182,212,0.7)] pointer-events-none flex items-center justify-center overflow-hidden">
           <div className="w-16 h-8 bg-emerald-400/50 rounded-full blur-[2px] -rotate-12" />
         </div>
 
         {/* Purple Ringed Planet Saturn on the Right */}
-        <div className="absolute top-6 right-2 sm:right-8 w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-gradient-to-tr from-[#701a75] via-[#a21caf] to-[#c026d3] opacity-75 shadow-[0_0_35px_rgba(192,38,211,0.6)] pointer-events-none flex items-center justify-center">
+        <div className="absolute top-6 right-2 sm:right-8 w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-linear-to- from-[#701a75] via-[#a21caf] to-[#c026d3] opacity-75 shadow-[0_0_35px_rgba(192,38,211,0.6)] pointer-events-none flex items-center justify-center">
           <div className="w-32 sm:w-48 h-3 border-t-3 border-[#f0abfc] -rotate-12 rounded-full blur-[0.5px]" />
         </div>
 
@@ -112,7 +112,7 @@ export function SpaceInvadersSponsors({ onAdvanceStage, onClose, onBackToMap }) 
             {/* Giant Mothership Cruiser Hull */}
             <div className="relative w-80 sm:w-120 h-28 sm:h-36 flex items-center justify-center">
               {/* Pulsing Tractor Beam Glow underneath */}
-              <div className="absolute bottom-0 w-44 h-8 bg-gradient-to-t from-yellow-400/90 to-transparent blur-md rounded-full animate-pulse" />
+              <div className="absolute bottom-0 w-44 h-8 bg-linear-to- from-yellow-400/90 to-transparent blur-md rounded-full animate-pulse" />
 
               <svg width="100%" height="100%" viewBox="0 0 320 110" className="filter drop-shadow-[0_0_30px_rgba(59,130,246,0.9)]">
                 {/* Main Saucer Wings */}
@@ -239,7 +239,7 @@ export function SpaceInvadersSponsors({ onAdvanceStage, onClose, onBackToMap }) 
 
         <button
           onClick={onAdvanceStage}
-          className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 border-2 border-white text-black font-pixel text-xs font-black uppercase tracking-wider shadow-[0_4px_0_#78350f] hover:scale-105 active:translate-y-1 active:shadow-none cursor-pointer flex items-center gap-1.5"
+          className="px-6 py-2.5 rounded-xl bg-linear-to- from-yellow-400 via-amber-400 to-yellow-500 border-2 border-white text-black font-pixel text-xs font-black uppercase tracking-wider shadow-[0_4px_0_#78350f] hover:scale-105 active:translate-y-1 active:shadow-none cursor-pointer flex items-center gap-1.5"
         >
           <span>NEXT STAGE</span>
           <span>➔</span>
@@ -251,7 +251,7 @@ export function SpaceInvadersSponsors({ onAdvanceStage, onClose, onBackToMap }) 
       {/* ------------------------------------------------------------- */}
       {activeModalSponsor && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in zoom-in-95 duration-200">
-          <div className="relative w-full max-w-xl bg-gradient-to-b from-[#180a36] via-[#100526] to-[#080214] rounded-2xl border-4 border-purple-500 shadow-[0_0_50px_rgba(168,85,247,0.8)] p-4 sm:p-6 flex flex-col">
+          <div className="relative w-full max-w-xl bg-linear-to- from-[#180a36] via-[#100526] to-[#080214] rounded-2xl border-4 border-purple-500 shadow-[0_0_50px_rgba(168,85,247,0.8)] p-4 sm:p-6 flex flex-col">
             
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3 border-b-2 border-purple-800 mb-4">
@@ -330,7 +330,7 @@ export function SpaceInvadersSponsors({ onAdvanceStage, onClose, onBackToMap }) 
             <div className="flex justify-center pt-3 border-t border-purple-800 mt-2">
               <button
                 onClick={() => setActiveModalSponsor(null)}
-                className="px-8 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 border-2 border-white text-black font-pixel text-xs font-black uppercase tracking-wider shadow-[0_4px_0_#78350f] hover:scale-105 active:translate-y-1 cursor-pointer"
+                className="px-8 py-2.5 rounded-xl bg-linear-to- from-yellow-400 via-amber-400 to-yellow-500 border-2 border-white text-black font-pixel text-xs font-black uppercase tracking-wider shadow-[0_4px_0_#78350f] hover:scale-105 active:translate-y-1 cursor-pointer"
               >
                 CLOSE
               </button>

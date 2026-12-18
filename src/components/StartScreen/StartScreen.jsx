@@ -274,7 +274,7 @@ export function StartScreen({
             onOpenDirectory();
           }}
           onMouseEnter={() => soundEngine.playBlip()}
-          className="absolute z-40 rounded-full font-display font-black tracking-widest uppercase text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 border-2 border-pink-200 shadow-[0_5px_0_#831843,0_10px_20px_rgba(244,63,94,0.6)] hover:shadow-[0_8px_0_#831843,0_14px_28px_rgba(244,63,94,0.9)] hover:-translate-y-1 hover:scale-[1.02] active:translate-y-1.5 active:shadow-[0_2px_0_#831843,0_4px_10px_rgba(244,63,94,0.5)] active:scale-[0.98]"
+          className="absolute z-40 rounded-full font-display font-black tracking-widest uppercase text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-linear-to- from-pink-500 via-rose-500 to-pink-600 border-2 border-pink-200 shadow-[0_5px_0_#831843,0_10px_20px_rgba(244,63,94,0.6)] hover:shadow-[0_8px_0_#831843,0_14px_28px_rgba(244,63,94,0.9)] hover:-translate-y-1 hover:scale-[1.02] active:translate-y-1.5 active:shadow-[0_2px_0_#831843,0_4px_10px_rgba(244,63,94,0.5)] active:scale-[0.98]"
           style={{
             left: '17.2%',
             top: '69.0%',
@@ -293,7 +293,7 @@ export function StartScreen({
           type="button"
           onClick={handlePressStart}
           onMouseEnter={() => soundEngine.playBlip()}
-          className="absolute z-40 rounded-full font-display font-black tracking-widest uppercase text-yellow-300 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-gradient-to-r from-[#2a1052] via-[#3b1275] to-[#2a1052] hover:from-[#3c1775] hover:to-[#4e199c] border-2 border-yellow-400 hover:border-yellow-200 shadow-[0_5px_0_#78350f,0_10px_20px_rgba(250,204,21,0.6)] hover:shadow-[0_8px_0_#78350f,0_14px_28px_rgba(250,204,21,0.9)] hover:-translate-y-1 hover:scale-[1.02] active:translate-y-1.5 active:shadow-[0_2px_0_#78350f,0_4px_10px_rgba(250,204,21,0.5)] active:scale-[0.98]"
+          className="absolute z-40 rounded-full font-display font-black tracking-widest uppercase text-yellow-300 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-linear-to- from-[#2a1052] via-[#3b1275] to-[#2a1052] hover:from-[#3c1775] hover:to-[#4e199c] border-2 border-yellow-400 hover:border-yellow-200 shadow-[0_5px_0_#78350f,0_10px_20px_rgba(250,204,21,0.6)] hover:shadow-[0_8px_0_#78350f,0_14px_28px_rgba(250,204,21,0.9)] hover:-translate-y-1 hover:scale-[1.02] active:translate-y-1.5 active:shadow-[0_2px_0_#78350f,0_4px_10px_rgba(250,204,21,0.5)] active:scale-[0.98]"
           style={{
             left: '40.8%',
             top: '69.0%',
@@ -373,7 +373,7 @@ export function StartScreen({
       {/* --------------------------------------------------------------------- */}
       {/* 3. MOBILE PRESENTATION (Touch-Optimized Flagship Stack for < 640px) */}
       {/* --------------------------------------------------------------------- */}
-      <div className="sm:hidden relative z-30 w-full h-full flex flex-col items-center justify-between py-2 px-3 overflow-y-auto bg-gradient-to-b from-[#080214]/95 via-[#15072e]/90 to-[#080214]/98">
+      <div className="sm:hidden relative z-30 w-full h-full flex flex-col items-center justify-between py-2 px-3 overflow-y-auto bg-linear-to- from-[#080214]/95 via-[#15072e]/90 to-[#080214]/98">
         
         {/* Mobile Hero Header - 100% Symmetrically Centered */}
         <div className="flex flex-col items-center text-center pt-1 shrink-0 w-full max-w-xs mx-auto self-center">
@@ -461,7 +461,7 @@ export function StartScreen({
               onOpenDirectory();
             }}
             onMouseEnter={() => soundEngine.playBlip()}
-            className="w-full min-h-11 py-3 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 border-2 border-pink-200 shadow-[0_4px_0_#831843,0_8px_20px_rgba(244,63,94,0.6)] active:translate-y-1 active:shadow-[0_1px_0_#831843]"
+            className="w-full min-h-11 py-3 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-linear-to- from-pink-500 via-rose-500 to-pink-600 border-2 border-pink-200 shadow-[0_4px_0_#831843,0_8px_20px_rgba(244,63,94,0.6)] active:translate-y-1 active:shadow-[0_1px_0_#831843]"
           >
             <Compass size={16} className="shrink-0 drop-shadow" />
             <span className="drop-shadow">EXPLORE EVENTS (18)</span>
@@ -486,7 +486,7 @@ export function StartScreen({
               onOpenArcade?.();
             }}
             onMouseEnter={() => soundEngine.playBlip()}
-            className="w-full min-h-11 py-2.5 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-yellow-200 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-gradient-to-r from-purple-950 via-indigo-950 to-purple-950 border-2 border-yellow-400 shadow-[0_4px_0_#78350f,0_0_15px_rgba(250,204,21,0.4)] active:translate-y-1 active:shadow-none"
+            className="w-full min-h-11 py-2.5 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-yellow-200 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-linear-to- from-purple-950 via-indigo-950 to-purple-950 border-2 border-yellow-400 shadow-[0_4px_0_#78350f,0_0_15px_rgba(250,204,21,0.4)] active:translate-y-1 active:shadow-none"
           >
             <Gamepad2 size={16} className="text-yellow-400 shrink-0" />
             <span className="drop-shadow">ARCADE STAGES</span>

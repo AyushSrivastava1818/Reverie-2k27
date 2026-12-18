@@ -81,7 +81,8 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
           setIsTyping(false);
         }
       }}
-      className="relative w-full h-full flex flex-col items-center justify-between p-3 sm:p-5 bg-[radial-gradient(ellipse_at_top,_#220b45_0%,_#110624_55%,_#06020e_100%)] text-white select-none overflow-y-auto"
+      className="relative w-full h-full flex flex-col items-center justify-between p-3 sm:p-5 text-white select-none overflow-y-auto"
+      style={{ background: 'radial-gradient(ellipse at top, #220b45 0%, #110624 55%, #06020e 100%)' }}
     >
       {/* Subtle Arcane Grid Backdrop */}
       <div
@@ -134,7 +135,10 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
         {/* Top Half: Oracle Character + Question Selector */}
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
           {/* Left: Oracle Sanctuary Frame */}
-          <div className="sm:col-span-5 relative flex flex-col items-center justify-center p-4 rounded-2xl bg-[radial-gradient(circle_at_center,_#3b1578_0%,_#1e0b3b_70%)] border-2 border-amber-400/80 shadow-inner overflow-hidden">
+          <div
+            className="sm:col-span-5 relative flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-amber-400/80 shadow-inner overflow-hidden"
+            style={{ background: 'radial-gradient(circle at center, #3b1578 0%, #1e0b3b 70%)' }}
+          >
             <div className="px-3.5 py-1 rounded-full bg-purple-950/90 border border-pink-400 text-pink-200 font-display text-xs font-black tracking-widest uppercase mb-2 shadow-[0_0_12px_rgba(244,114,182,0.5)]">
               FESTIVAL ORACLE
             </div>
@@ -220,7 +224,7 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
         <button
           type="button"
           onClick={handleNextQuestion}
-          className="px-6 py-2.5 min-h-11 rounded-xl bg-gradient-to-b from-yellow-400 to-amber-500 border-2 border-yellow-200 text-slate-950 font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#78350f] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
+          className="px-6 py-2.5 min-h-11 rounded-xl bg-linear-to- from-yellow-400 to-amber-500 border-2 border-yellow-200 text-slate-950 font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#78350f] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
         >
           Next Question
         </button>
@@ -229,7 +233,7 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
           <button
             type="button"
             onClick={onAdvanceStage}
-            className="px-6 py-2.5 min-h-11 rounded-xl bg-gradient-to-b from-pink-500 to-rose-600 border-2 border-pink-300 text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#831843] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
+            className="px-6 py-2.5 min-h-11 rounded-xl bg-linear-to- from-pink-500 to-rose-600 border-2 border-pink-300 text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#831843] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
           >
             Next Stage ➔
           </button>

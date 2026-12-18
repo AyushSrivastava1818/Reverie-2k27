@@ -780,7 +780,7 @@ export function SponsorGalaxy({ onSkipToDirectory, onOpenRewards, _onSelectSpons
             </span>
             <div className="w-16 h-1.5 rounded-full bg-slate-800 overflow-hidden">
               <div 
-                className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all"
+                className="h-full bg-linear-to- from-cyan-400 to-emerald-400 rounded-full transition-all"
                 style={{ width: `${(unlockedSponsors.length / pastSponsors.length) * 100}%` }}
               />
             </div>
