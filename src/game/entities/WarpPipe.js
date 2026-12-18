@@ -13,8 +13,9 @@ export class WarpPipe extends Phaser.GameObjects.Container {
     this.spawnPoint = options.spawnPoint || { x: 160, y: 440 };
     this.isArcade = !!options.isArcade || this.targetScene === 'arcade';
 
-    // 1. Pipe Sprite (76x100)
-    const spriteKey = `pipe_${this.color}`;
+    // 1. Pipe Sprite (76x100) with safe fallback if a color asset isn't preloaded
+    const rawKey = `pipe_${this.color}`;
+    const spriteKey = scene.textures.exists(rawKey) ? rawKey : 'pipe_yellow';
     this.pipeSprite = scene.add.image(0, 0, spriteKey);
     this.pipeSprite.setOrigin(0.5, 1);
     this.add(this.pipeSprite);

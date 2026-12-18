@@ -251,9 +251,9 @@ export class StartingKingdomScene extends BaseKingdomScene {
     // End-of-level Victory Flagpole
     this.add.image(3300, this.groundY, 'flag').setOrigin(0.5, 1);
 
-    // SECRET BONUS VAULT WARP PIPE (Easter Egg past the flagpole!)
+    // SECRET BONUS VAULT PORTAL (Easter Egg past the flagpole!)
     this.addWarpPipe(3400, this.groundY, {
-      color: 'gold',
+      color: 'yellow',
       targetScene: 'SecretBonusRoomScene',
       destinationName: '8-BIT SECRET VAULT',
       spawnPoint: { x: 140, y: this.groundY - 60 }
