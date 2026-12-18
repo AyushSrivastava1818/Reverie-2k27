@@ -12,30 +12,37 @@ export class WarpPipe extends Phaser.GameObjects.Container {
     this.destinationName = options.destinationName || 'WARP TUNNEL: TECH REALM';
     this.spawnPoint = options.spawnPoint || { x: 160, y: 440 };
     this.isArcade = !!options.isArcade || this.targetScene === 'arcade';
+    this.isHidden = !!options.hidden;
 
     // 1. Pipe Sprite (76x100) with safe fallback if a color asset isn't preloaded
     const rawKey = `pipe_${this.color}`;
     const spriteKey = scene.textures.exists(rawKey) ? rawKey : 'pipe_yellow';
     this.pipeSprite = scene.add.image(0, 0, spriteKey);
     this.pipeSprite.setOrigin(0.5, 1);
+    if (this.isHidden) {
+      this.pipeSprite.setAlpha(0.35);
+      this.pipeSprite.setTint(0x4d7c5b);
+    }
     this.add(this.pipeSprite);
 
     // 2. Glowing Energy Rim at Pipe Lip
     const rimColor = this.getBorderColor(this.color);
-    this.energyRim = scene.add.ellipse(0, -96, 68, 14, rimColor, 0.45);
+    this.energyRim = scene.add.ellipse(0, -96, 68, 14, rimColor, this.isHidden ? 0.06 : 0.45);
     this.add(this.energyRim);
 
-    // Pulsing energy rim animation
-    scene.tweens.add({
-      targets: this.energyRim,
-      scaleX: 1.15,
-      scaleY: 1.25,
-      alpha: 0.8,
-      duration: 800,
-      yoyo: true,
-      repeat: -1,
-      ease: 'Sine.easeInOut'
-    });
+    // Pulsing energy rim animation (subtle when camouflaged)
+    if (!this.isHidden) {
+      scene.tweens.add({
+        targets: this.energyRim,
+        scaleX: 1.15,
+        scaleY: 1.25,
+        alpha: 0.8,
+        duration: 800,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut'
+      });
+    }
 
     // 3. Floating 16-Bit Arcade Marquee Sign
     const cleanDest = this.destinationName.replace(/^WARP TUNNEL:\s*/i, '');
@@ -69,6 +76,9 @@ export class WarpPipe extends Phaser.GameObjects.Container {
       align: 'center'
     }).setOrigin(0.5);
     this.signContainer.add(this.signText);
+    if (this.isHidden) {
+      this.signContainer.setAlpha(0);
+    }
 
     this.add(this.signContainer);
 
@@ -126,6 +136,20 @@ export class WarpPipe extends Phaser.GameObjects.Container {
     this.isNear = dist < 95;
 
     if (this.isNear && !wasNear) {
+      if (this.isHidden) {
+        this.pipeSprite.clearTint();
+        this.scene.tweens.add({
+          targets: [this.pipeSprite, this.signContainer],
+          alpha: 1,
+          duration: 240,
+          ease: 'Sine.easeOut'
+        });
+        this.scene.tweens.add({
+          targets: this.energyRim,
+          alpha: 0.55,
+          duration: 240
+        });
+      }
       this.scene.tweens.add({
         targets: this.promptContainer,
         alpha: 1,
@@ -139,6 +163,19 @@ export class WarpPipe extends Phaser.GameObjects.Container {
         pipe: this
       });
     } else if (!this.isNear && wasNear) {
+      if (this.isHidden) {
+        this.pipeSprite.setTint(0x4d7c5b);
+        this.scene.tweens.add({
+          targets: this.pipeSprite,
+          alpha: 0.35,
+          duration: 200
+        });
+        this.scene.tweens.add({
+          targets: [this.signContainer, this.energyRim],
+          alpha: 0,
+          duration: 200
+        });
+      }
       this.scene.tweens.add({
         targets: this.promptContainer,
         alpha: 0,
