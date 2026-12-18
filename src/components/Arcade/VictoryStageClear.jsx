@@ -2,21 +2,17 @@ import React, { useEffect } from 'react';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { eventsData } from '../../data/events';
 import { Calendar, MapPin, Compass, Gamepad2, RotateCcw, Mail, Sparkles } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../utils/confetti';
 
 export function VictoryStageClear({ onRestartQuest, onEnterWorld, onOpenDirectory, onClose, onBackToMap }) {
   useEffect(() => {
     soundEngine.playFanfare();
-    if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      try {
-        confetti({
-          particleCount: 90,
-          spread: 95,
-          origin: { y: 0.35 },
-          colors: ['#ec4899', '#fbbf24', '#06b6d4', '#a855f7']
-        });
-      } catch {}
-    }
+    fireConfetti({
+      particleCount: 90,
+      spread: 95,
+      origin: { y: 0.35 },
+      colors: ['#ec4899', '#fbbf24', '#06b6d4', '#a855f7']
+    });
   }, []);
 
   const flagshipCount = eventsData.filter((e) => e.category === 'flagship').length;
