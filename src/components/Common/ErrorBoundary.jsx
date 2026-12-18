@@ -47,6 +47,11 @@ export class ErrorBoundary extends React.Component {
             <p className="font-body text-sm text-slate-300">
               An unexpected error occurred while rendering this view. No progress was lost.
             </p>
+            {this.state.error?.message && (
+              <p className="font-mono text-[11px] text-rose-300/80 bg-black/40 border border-rose-500/30 rounded-lg px-3 py-1.5 break-words">
+                {this.state.error.message}
+              </p>
+            )}
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <button
                 type="button"

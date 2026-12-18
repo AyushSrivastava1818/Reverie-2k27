@@ -26,9 +26,9 @@ const EventDirectoryModal = lazy(() => import('./components/Modals/EventDirector
 const SkinsModal = lazy(() => import('./components/Modals/SkinsModal').then(m => ({ default: m.SkinsModal })));
 const KotaBotModal = lazy(() => import('./components/Modals/KotaBotModal').then(m => ({ default: m.KotaBotModal })));
 const ReverieLiveModal = lazy(() => import('./components/Modals/ReverieLiveModal').then(m => ({ default: m.ReverieLiveModal })));
+import { WarpTunnelOverlay } from './components/Arcade/WarpTunnelOverlay';
 const MiniGameArcade = lazy(() => import('./components/Arcade/MiniGameArcade').then(m => ({ default: m.MiniGameArcade })));
 const ArcadeAdventureModal = lazy(() => import('./components/Arcade/ArcadeAdventureModal').then(m => ({ default: m.ArcadeAdventureModal })));
-const WarpTunnelOverlay = lazy(() => import('./components/Arcade/WarpTunnelOverlay').then(m => ({ default: m.WarpTunnelOverlay })));
 
 export function App() {
   const [gameStarted, setGameStarted] = useState(false);
