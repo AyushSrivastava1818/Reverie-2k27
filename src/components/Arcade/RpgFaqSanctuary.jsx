@@ -224,7 +224,7 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
         <button
           type="button"
           onClick={handleNextQuestion}
-          className="px-6 py-2.5 min-h-11 rounded-xl bg-linear-to- from-yellow-400 to-amber-500 border-2 border-yellow-200 text-slate-950 font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#78350f] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
+          className="px-6 py-2.5 min-h-11 rounded-xl bg-linear-to-b from-yellow-400 to-amber-500 border-2 border-yellow-200 text-slate-950 font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#78350f] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
         >
           Next Question
         </button>
@@ -233,7 +233,7 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
           <button
             type="button"
             onClick={onAdvanceStage}
-            className="px-6 py-2.5 min-h-11 rounded-xl bg-linear-to- from-pink-500 to-rose-600 border-2 border-pink-300 text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#831843] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
+            className="px-6 py-2.5 min-h-11 rounded-xl bg-linear-to-b from-pink-500 to-rose-600 border-2 border-pink-300 text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#831843] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
           >
             Next Stage ➔
           </button>

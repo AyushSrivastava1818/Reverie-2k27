@@ -141,7 +141,7 @@ export function MarioEventBlocks({ onSelectEvent, onOpenFullDirectory, onClose, 
   };
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between bg-linear-to- from-[#299fed] via-[#52b3f7] to-[#8ed6fd] font-pixel select-none overflow-hidden">
+    <div className="relative w-full h-full flex flex-col justify-between bg-linear-to-b from-[#299fed] via-[#52b3f7] to-[#8ed6fd] font-pixel select-none overflow-hidden">
       
       {/* ------------------------------------------------------------- */}
       {/* TOP HUD: WORLD 1-1, WOODEN SIGNBOARD, HEARTS (Ref: 22.11.17(2))*/}
@@ -291,7 +291,7 @@ export function MarioEventBlocks({ onSelectEvent, onOpenFullDirectory, onClose, 
                   </div>
 
                   {/* Golden Question Mark Block (3D Metallic Bevels & Screws) */}
-                  <div className="relative w-16 h-16 sm:w-22 sm:h-22 rounded-xl bg-linear-to- from-[#fef08a] via-[#eab308] to-[#92400e] border-3 sm:border-4 border-[#78350f] shadow-[inset_4px_4px_0_#ffffff,inset_-4px_-4px_0_#78350f,0_8px_0_#451a03,0_12px_20px_rgba(0,0,0,0.6)] flex items-center justify-center group-hover:brightness-110 transition-all">
+                  <div className="relative w-16 h-16 sm:w-22 sm:h-22 rounded-xl bg-linear-to-b from-[#fef08a] via-[#eab308] to-[#92400e] border-3 sm:border-4 border-[#78350f] shadow-[inset_4px_4px_0_#ffffff,inset_-4px_-4px_0_#78350f,0_8px_0_#451a03,0_12px_20px_rgba(0,0,0,0.6)] flex items-center justify-center group-hover:brightness-110 transition-all">
                     {/* 4 Corner Rivet Screws */}
                     <span className="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-[#78350f] shadow-[inset_1px_1px_0_#451a03]" />
                     <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#78350f] shadow-[inset_1px_1px_0_#451a03]" />
@@ -305,7 +305,7 @@ export function MarioEventBlocks({ onSelectEvent, onOpenFullDirectory, onClose, 
                   </div>
 
                   {/* Wood Plaque with Category Number & Name */}
-                  <div className="w-full mt-2.5 py-1.5 px-1 rounded-lg bg-linear-to- from-[#92400e] to-[#78350f] border-2 border-[#451a03] shadow-[0_4px_0_#270e02] flex flex-col items-center">
+                  <div className="w-full mt-2.5 py-1.5 px-1 rounded-lg bg-linear-to-b from-[#92400e] to-[#78350f] border-2 border-[#451a03] shadow-[0_4px_0_#270e02] flex flex-col items-center">
                     <span className="text-[8px] text-yellow-300 font-bold tracking-widest">{cat.number}</span>
                     <span className="text-[8px] sm:text-[10px] text-white font-black truncate w-full text-center tracking-tight">
                       {cat.name}
@@ -328,8 +328,8 @@ export function MarioEventBlocks({ onSelectEvent, onOpenFullDirectory, onClose, 
         <div className="relative w-full h-24 sm:h-28 px-6 sm:px-10 flex items-end justify-between">
           
           {/* Green Glossy Nintendo Warp Pipe */}
-          <div className="w-20 sm:w-26 h-20 sm:h-24 bg-linear-to- from-emerald-600 via-green-400 to-emerald-700 border-4 border-emerald-950 rounded-t-2xl shadow-[0_8px_16px_rgba(0,0,0,0.6)] flex flex-col items-center relative z-10">
-            <div className="w-full h-5 sm:h-6 bg-linear-to- from-emerald-400 via-green-300 to-emerald-600 border-b-3 border-emerald-950 rounded-t-xl" />
+          <div className="w-20 sm:w-26 h-20 sm:h-24 bg-linear-to-r from-emerald-600 via-green-400 to-emerald-700 border-4 border-emerald-950 rounded-t-2xl shadow-[0_8px_16px_rgba(0,0,0,0.6)] flex flex-col items-center relative z-10">
+            <div className="w-full h-5 sm:h-6 bg-linear-to-r from-emerald-400 via-green-300 to-emerald-600 border-b-3 border-emerald-950 rounded-t-xl" />
           </div>
 
           {/* Authentic 16-Bit Super Mario World Sprite (HERO SIZE - Bold & Prominent!) */}
@@ -346,7 +346,7 @@ export function MarioEventBlocks({ onSelectEvent, onOpenFullDirectory, onClose, 
           {/* Right Side: Wooden signpost "ALL 18 EVENTS ➔" */}
           <button
             onClick={onOpenFullDirectory}
-            className="px-4 sm:px-6 py-2.5 rounded-xl bg-linear-to- from-[#b45309] to-[#78350f] hover:from-[#d97706] hover:to-[#92400e] border-3 border-[#451a03] text-yellow-300 text-xs sm:text-sm font-black shadow-[0_5px_0_#290f02,0_8px_15px_rgba(0,0,0,0.5)] active:translate-y-1 cursor-pointer flex items-center gap-2.5 z-20 transition-transform hover:scale-105"
+            className="px-4 sm:px-6 py-2.5 rounded-xl bg-linear-to-b from-[#b45309] to-[#78350f] hover:from-[#d97706] hover:to-[#92400e] border-3 border-[#451a03] text-yellow-300 text-xs sm:text-sm font-black shadow-[0_5px_0_#290f02,0_8px_15px_rgba(0,0,0,0.5)] active:translate-y-1 cursor-pointer flex items-center gap-2.5 z-20 transition-transform hover:scale-105"
           >
             <span>ALL 18 EVENTS</span>
             <span>➔</span>
@@ -354,7 +354,7 @@ export function MarioEventBlocks({ onSelectEvent, onOpenFullDirectory, onClose, 
         </div>
 
         {/* Lush Green Grass Strip with Flowers */}
-        <div className="relative w-full h-5 bg-linear-to- from-green-500 via-emerald-400 to-green-600 border-t-3 border-green-300 shadow">
+        <div className="relative w-full h-5 bg-linear-to-r from-green-500 via-emerald-400 to-green-600 border-t-3 border-green-300 shadow">
           <div className="absolute inset-0 flex items-center justify-around text-xs pointer-events-none">
             <span>🌸</span>
             <span>🌼</span>
@@ -378,7 +378,7 @@ export function MarioEventBlocks({ onSelectEvent, onOpenFullDirectory, onClose, 
       {/* ------------------------------------------------------------- */}
       {selectedCategory && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in zoom-in-95 duration-200">
-          <div className="relative w-full max-w-2xl bg-linear-to- from-[#1c1236] via-[#140b29] to-[#0a0518] rounded-2xl border-4 border-yellow-400 shadow-[0_0_60px_rgba(250,204,21,0.8)] overflow-hidden flex flex-col p-4 sm:p-6">
+          <div className="relative w-full max-w-2xl bg-linear-to-b from-[#1c1236] via-[#140b29] to-[#0a0518] rounded-2xl border-4 border-yellow-400 shadow-[0_0_60px_rgba(250,204,21,0.8)] overflow-hidden flex flex-col p-4 sm:p-6">
             
             {/* Header: Yellow Pixel Plaque + Red [X] */}
             <div className="flex items-center justify-between pb-3 border-b-2 border-purple-800/80 mb-3">
@@ -403,7 +403,7 @@ export function MarioEventBlocks({ onSelectEvent, onOpenFullDirectory, onClose, 
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center my-2">
               
               {/* Left Column: Big Glowing Pixel Art Display on Stone Altar */}
-              <div className="sm:col-span-5 flex flex-col items-center justify-center p-5 rounded-2xl bg-linear-to- from-[#251052] to-[#120726] border-2 border-cyan-400 shadow-[0_0_30px_rgba(6,182,212,0.5)]">
+              <div className="sm:col-span-5 flex flex-col items-center justify-center p-5 rounded-2xl bg-linear-to-b from-[#251052] to-[#120726] border-2 border-cyan-400 shadow-[0_0_30px_rgba(6,182,212,0.5)]">
                 <div className="my-2 filter drop-shadow-[0_0_25px_rgba(6,182,212,0.95)] animate-pulse">
                   {selectedCategory.iconType === 'laptop' && <PixelHackathonIcon size={84} />}
                   {selectedCategory.iconType === 'robot' && <PixelRoboticsIcon size={84} />}
@@ -489,7 +489,7 @@ export function MarioEventBlocks({ onSelectEvent, onOpenFullDirectory, onClose, 
                         onOpenFullDirectory();
                       }
                     }}
-                    className="w-full py-3 rounded-xl bg-linear-to- from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-300 hover:to-amber-400 border-3 border-white text-black font-pixel text-xs sm:text-sm font-black shadow-[0_5px_0_#b45309,0_8px_20px_rgba(250,204,21,0.6)] active:translate-y-1 cursor-pointer flex items-center justify-center gap-2 transition-transform hover:scale-102"
+                    className="w-full py-3 rounded-xl bg-linear-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-300 hover:to-amber-400 border-3 border-white text-black font-pixel text-xs sm:text-sm font-black shadow-[0_5px_0_#b45309,0_8px_20px_rgba(250,204,21,0.6)] active:translate-y-1 cursor-pointer flex items-center justify-center gap-2 transition-transform hover:scale-102"
                   >
                     <span>START MISSION & REGISTER</span>
                     <span>➔</span>

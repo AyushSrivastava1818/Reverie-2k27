@@ -112,7 +112,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
         {/* ========================================================================= */}
         {/* TOP BAR: Logo, Title, Kingdoms Explored & Close [X]                       */}
         {/* ========================================================================= */}
-        <div className="flex items-center justify-between p-3.5 sm:p-5 border-b border-purple-900/60 bg-linear-to- from-[#170933] via-[#0d0720] to-[#170933] shrink-0">
+        <div className="flex items-center justify-between p-3.5 sm:p-5 border-b border-purple-900/60 bg-linear-to-r from-[#170933] via-[#0d0720] to-[#170933] shrink-0">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
               <img 
@@ -166,7 +166,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
           </div>
 
           {/* Glowing Full Moon in Top-Right */}
-          <div className="absolute top-6 right-12 w-16 h-16 rounded-full bg-linear-to- from-purple-200 via-pink-300 to-indigo-900 opacity-60 shadow-[0_0_30px_rgba(236,72,153,0.3)] pointer-events-none" />
+          <div className="absolute top-6 right-12 w-16 h-16 rounded-full bg-linear-to-br from-purple-200 via-pink-300 to-indigo-900 opacity-60 shadow-[0_0_30px_rgba(236,72,153,0.3)] pointer-events-none" />
 
           {/* Cityscape Glow Silhouette on Horizon */}
           <div 
@@ -227,7 +227,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
             }`}
           >
             {/* Floating Island Graphic Card */}
-            <div className="relative rounded-2xl bg-linear-to- from-[#1b2a1a]/90 via-[#180f2d] to-[#0c061a] border-2 border-yellow-400/80 p-3 shadow-[0_0_25px_rgba(250,204,21,0.3)]">
+            <div className="relative rounded-2xl bg-linear-to-b from-[#1b2a1a]/90 via-[#180f2d] to-[#0c061a] border-2 border-yellow-400/80 p-3 shadow-[0_0_25px_rgba(250,204,21,0.3)]">
               {/* Waterfall & Castle Graphic Details */}
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-1.5">
@@ -247,7 +247,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
               </div>
 
               {/* Island illustration content */}
-              <div className="relative h-16 sm:h-20 bg-linear-to- from-emerald-950/60 to-purple-950/30 rounded-xl border border-emerald-500/40 overflow-hidden flex items-end justify-between px-2 pb-1.5">
+              <div className="relative h-16 sm:h-20 bg-linear-to-t from-emerald-950/60 to-purple-950/30 rounded-xl border border-emerald-500/40 overflow-hidden flex items-end justify-between px-2 pb-1.5">
                 {/* Pixel Mario with Location Marker */}
                 <div className="flex flex-col items-center">
                   <span className="font-display text-[8px] bg-yellow-400 text-slate-950 font-black px-1 rounded animate-bounce">
@@ -282,7 +282,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
               selectedKingdomId === 'TechKingdomScene' ? 'scale-[1.02] ring-2 ring-cyan-400' : 'hover:scale-[1.01]'
             }`}
           >
-            <div className="relative rounded-2xl bg-linear-to- from-[#0d2a33]/90 via-[#180f2d] to-[#0c061a] border-2 border-cyan-400/80 p-3 shadow-[0_0_25px_rgba(6,182,212,0.3)]">
+            <div className="relative rounded-2xl bg-linear-to-b from-[#0d2a33]/90 via-[#180f2d] to-[#0c061a] border-2 border-cyan-400/80 p-3 shadow-[0_0_25px_rgba(6,182,212,0.3)]">
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xl">💻</span>
@@ -294,7 +294,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
               </div>
 
               {/* Cyber Skyline & Code Marquee Illustration */}
-              <div className="relative h-16 sm:h-20 bg-linear-to- from-cyan-950/60 to-purple-950/30 rounded-xl border border-cyan-500/40 overflow-hidden flex items-end justify-between px-2 pb-1.5">
+              <div className="relative h-16 sm:h-20 bg-linear-to-t from-cyan-950/60 to-purple-950/30 rounded-xl border border-cyan-500/40 overflow-hidden flex items-end justify-between px-2 pb-1.5">
                 <div className="flex items-center gap-1">
                   <span className="font-display text-[9px] text-cyan-300 bg-black/80 px-1.5 py-0.5 rounded border border-cyan-400 font-black">
                     &lt;/&gt;
@@ -327,7 +327,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
               selectedKingdomId === 'CultureKingdomScene' ? 'scale-[1.02] ring-2 ring-pink-400' : 'hover:scale-[1.01]'
             }`}
           >
-            <div className="relative rounded-2xl bg-linear-to- from-[#330d28]/90 via-[#180f2d] to-[#0c061a] border-2 border-pink-400/80 p-3 shadow-[0_0_25px_rgba(236,72,153,0.3)]">
+            <div className="relative rounded-2xl bg-linear-to-b from-[#330d28]/90 via-[#180f2d] to-[#0c061a] border-2 border-pink-400/80 p-3 shadow-[0_0_25px_rgba(236,72,153,0.3)]">
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xl">🎵</span>
@@ -339,7 +339,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
               </div>
 
               {/* Amphitheater Stage & Equalizer Illustration */}
-              <div className="relative h-16 sm:h-20 bg-linear-to- from-pink-950/60 to-purple-950/30 rounded-xl border border-pink-500/40 overflow-hidden flex items-end justify-between px-2 pb-1.5">
+              <div className="relative h-16 sm:h-20 bg-linear-to-t from-pink-950/60 to-purple-950/30 rounded-xl border border-pink-500/40 overflow-hidden flex items-end justify-between px-2 pb-1.5">
                 <span className="text-lg">📢</span>
                 <div className="flex flex-col items-center">
                   <span className="text-pink-300 text-xs font-bold animate-pulse">♪ ♫</span>
@@ -368,7 +368,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
               selectedKingdomId === 'FlagshipScene' ? 'scale-[1.02] ring-2 ring-purple-400' : 'hover:scale-[1.01]'
             }`}
           >
-            <div className="relative rounded-2xl bg-linear-to- from-[#2e123a]/90 via-[#180f2d] to-[#0c061a] border-2 border-purple-400/80 p-3 shadow-[0_0_25px_rgba(168,85,247,0.3)]">
+            <div className="relative rounded-2xl bg-linear-to-b from-[#2e123a]/90 via-[#180f2d] to-[#0c061a] border-2 border-purple-400/80 p-3 shadow-[0_0_25px_rgba(168,85,247,0.3)]">
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xl">🎪</span>
@@ -380,7 +380,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
               </div>
 
               {/* Carnival Ferris Wheel & Tents Illustration */}
-              <div className="relative h-16 sm:h-20 bg-linear-to- from-purple-950/60 to-amber-950/30 rounded-xl border border-purple-500/40 overflow-hidden flex items-end justify-between px-2 pb-1.5">
+              <div className="relative h-16 sm:h-20 bg-linear-to-t from-purple-950/60 to-amber-950/30 rounded-xl border border-purple-500/40 overflow-hidden flex items-end justify-between px-2 pb-1.5">
                 <div className="text-2xl animate-spin" style={{ animationDuration: '10s' }}>
                   🎡
                 </div>
@@ -408,7 +408,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
               selectedKingdomId === 'FestivalPlazaScene' ? 'scale-[1.02] ring-2 ring-emerald-400' : 'hover:scale-[1.01]'
             }`}
           >
-            <div className="relative rounded-2xl bg-linear-to- from-[#123326]/90 via-[#180f2d] to-[#0c061a] border-2 border-emerald-400/80 p-3 shadow-[0_0_25px_rgba(16,185,129,0.35)]">
+            <div className="relative rounded-2xl bg-linear-to-b from-[#123326]/90 via-[#180f2d] to-[#0c061a] border-2 border-emerald-400/80 p-3 shadow-[0_0_25px_rgba(16,185,129,0.35)]">
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xl">🏛️</span>
@@ -420,7 +420,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
               </div>
 
               {/* Fountain & Secretariat Arch Illustration */}
-              <div className="relative h-16 sm:h-20 bg-linear-to- from-emerald-950/60 to-cyan-950/30 rounded-xl border border-emerald-500/40 overflow-hidden flex items-end justify-between px-2 pb-1.5">
+              <div className="relative h-16 sm:h-20 bg-linear-to-t from-emerald-950/60 to-cyan-950/30 rounded-xl border border-emerald-500/40 overflow-hidden flex items-end justify-between px-2 pb-1.5">
                 <span className="text-lg">🌸</span>
                 <div className="flex flex-col items-center">
                   <span className="text-cyan-300 text-xs animate-bounce">⛲</span>
@@ -483,7 +483,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
                   }}
                   className={`p-3 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between gap-2 ${
                     isSelected
-                      ? `${k.borderClass} bg-linear-to- ${k.bgGrad} shadow-lg scale-[1.02]`
+                      ? `${k.borderClass} bg-linear-to-b ${k.bgGrad} shadow-lg scale-[1.02]`
                       : 'border-purple-900/40 bg-[#12082b]/80 hover:border-purple-500/60'
                   }`}
                 >
@@ -521,7 +521,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
                     className={`w-full py-1.5 px-3 rounded-xl font-display text-[11px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-md ${
                       isCurrent
                         ? 'bg-yellow-400/20 text-yellow-300 border border-yellow-400/40'
-                        : `bg-linear-to- ${k.btnGrad}`
+                        : `bg-linear-to-r ${k.btnGrad}`
                     }`}
                   >
                     <span>{isCurrent ? 'CURRENT LOCATION' : 'EXPLORE'}</span>
@@ -545,7 +545,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
                     soundEngine.playBlip();
                     onOpenArcade();
                   }}
-                  className="px-3.5 py-2 rounded-xl bg-linear-to- from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-display text-xs font-black uppercase tracking-wider cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-linear-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-display text-xs font-black uppercase tracking-wider cursor-pointer"
                 >
                   Arcade Universe (Pac-Man / Spotlight / FAQ)
                 </button>
@@ -557,7 +557,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
                     soundEngine.playBlip();
                     onOpenMiniGames();
                   }}
-                  className="px-3.5 py-2 rounded-xl bg-linear-to- from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-display text-xs font-black uppercase tracking-wider cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-linear-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-display text-xs font-black uppercase tracking-wider cursor-pointer"
                 >
                   5 Mini-Games (Runner / Snake / Reflex / Memory / Claw)
                 </button>

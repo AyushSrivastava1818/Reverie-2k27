@@ -100,7 +100,7 @@ export function EventClawMachine({ onSelectEvent, onClose }) {
   };
 
   return (
-    <div className="relative w-full h-full flex flex-col items-center justify-between p-3 bg-linear-to- from-[#18092e] to-[#0a0418] text-white select-none">
+    <div className="relative w-full h-full flex flex-col items-center justify-between p-3 bg-linear-to-b from-[#18092e] to-[#0a0418] text-white select-none">
       
       {/* Top Arcade Sign */}
       <div className="flex items-center justify-between w-full max-w-xl px-3 py-1.5 rounded-xl bg-[#261047] border border-pink-500/60 shadow-[0_0_15px_rgba(236,72,153,0.3)]">
@@ -126,10 +126,10 @@ export function EventClawMachine({ onSelectEvent, onClose }) {
       </div>
 
       {/* Arcade Glass Display Chamber */}
-      <div className="relative w-full max-w-xl flex-1 my-2 rounded-2xl bg-linear-to- from-[#0b0416] via-[#120727] to-[#1e0a38] border-4 border-purple-600/80 shadow-[inset_0_0_40px_rgba(168,85,247,0.4)] overflow-hidden flex flex-col justify-between">
+      <div className="relative w-full max-w-xl flex-1 my-2 rounded-2xl bg-linear-to-b from-[#0b0416] via-[#120727] to-[#1e0a38] border-4 border-purple-600/80 shadow-[inset_0_0_40px_rgba(168,85,247,0.4)] overflow-hidden flex flex-col justify-between">
         
         {/* Glass reflection gradient */}
-        <div className="absolute inset-0 bg-linear-to- from-white/0 via-white/5 to-white/10 pointer-events-none z-20" />
+        <div className="absolute inset-0 bg-linear-to-tr from-white/0 via-white/5 to-white/10 pointer-events-none z-20" />
 
         {/* Top rail */}
         <div className="absolute top-0 left-0 right-0 h-4 bg-zinc-800 border-b border-zinc-600 flex items-center px-4">
@@ -154,7 +154,7 @@ export function EventClawMachine({ onSelectEvent, onClose }) {
           {/* Steel Cable */}
           <div className="w-1 bg-zinc-400 h-28 -mt-28 shadow-sm" />
           {/* Claw Motor Box */}
-          <div className="w-7 h-5 bg-linear-to- from-yellow-400 to-amber-600 rounded-sm border border-yellow-200 shadow-md flex items-center justify-center">
+          <div className="w-7 h-5 bg-linear-to-b from-yellow-400 to-amber-600 rounded-sm border border-yellow-200 shadow-md flex items-center justify-center">
             <span className="text-[7px] font-black text-black">R27</span>
           </div>
           {/* Left Prongs */}
@@ -203,7 +203,7 @@ export function EventClawMachine({ onSelectEvent, onClose }) {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => onSelectEvent(wonEvent)}
-                className="px-4 py-1.5 rounded-full bg-linear-to- from-pink-500 to-rose-600 text-white font-display text-xs font-black tracking-wider uppercase border border-pink-300 shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
+                className="px-4 py-1.5 rounded-full bg-linear-to-r from-pink-500 to-rose-600 text-white font-display text-xs font-black tracking-wider uppercase border border-pink-300 shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
               >
                 OPEN EVENT DETAILS
               </button>
@@ -251,7 +251,7 @@ export function EventClawMachine({ onSelectEvent, onClose }) {
         <button
           onClick={dropClaw}
           disabled={clawState !== 'idle'}
-          className="px-5 py-2.5 rounded-xl font-display text-xs font-black tracking-widest uppercase bg-linear-to- from-pink-500 to-rose-600 text-white border-2 border-pink-200 shadow-[0_4px_0_#9d174d,0_0_15px_rgba(244,63,94,0.6)] active:translate-y-1 active:shadow-none hover:scale-105 disabled:opacity-50 cursor-pointer flex items-center gap-1.5"
+          className="px-5 py-2.5 rounded-xl font-display text-xs font-black tracking-widest uppercase bg-linear-to-r from-pink-500 to-rose-600 text-white border-2 border-pink-200 shadow-[0_4px_0_#9d174d,0_0_15px_rgba(244,63,94,0.6)] active:translate-y-1 active:shadow-none hover:scale-105 disabled:opacity-50 cursor-pointer flex items-center gap-1.5"
         >
           <Play size={14} fill="white" />
           <span>DROP CLAW</span>

@@ -69,7 +69,7 @@ export function SponsorsModal({ onClose, initialTab = 'directory' }) {
               onAdvanceStage={() => setViewMode('perks')}
             />
           ) : (
-            <div className="w-full h-full p-4 sm:p-8 overflow-y-auto bg-linear-to- from-[#090516] to-[#04020a] text-white space-y-8">
+            <div className="w-full h-full p-4 sm:p-8 overflow-y-auto bg-linear-to-b from-[#090516] to-[#04020a] text-white space-y-8">
               {/* Header */}
               <div className="text-center space-y-2">
                 <h2 className="font-display text-xl sm:text-3xl text-yellow-400 font-black uppercase tracking-wider">

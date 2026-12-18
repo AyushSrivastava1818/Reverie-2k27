@@ -305,7 +305,7 @@ export function RewardsShopModal({ onClose, onOpenWardrobe }) {
                             disabled={!canAfford}
                             className={`w-full py-2.5 rounded-xl font-display text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer ${
                               canAfford
-                                ? 'bg-linear-to- from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-black shadow-lg shadow-yellow-500/30'
+                                ? 'bg-linear-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-black shadow-lg shadow-yellow-500/30'
                                 : 'bg-slate-900 border border-slate-800 text-slate-500 cursor-not-allowed'
                             }`}
                           >

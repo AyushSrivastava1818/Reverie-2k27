@@ -252,7 +252,7 @@ export function ScheduleCircuit({ onSelectEvent }) {
             <div className="pt-5 mt-5 border-t border-purple-900/60 flex flex-col gap-2.5">
               <button
                 onClick={() => handleOpenFullEvent(activeEvent)}
-                className="w-full py-3 rounded-xl bg-linear-to- from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-display text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-emerald-500/30 transition-all cursor-pointer"
+                className="w-full py-3 rounded-xl bg-linear-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-display text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-emerald-500/30 transition-all cursor-pointer"
               >
                 <span>OPEN OFFICIAL EVENT DOSSIER</span>
                 <ChevronRight size={16} />

@@ -140,19 +140,19 @@ export class StartingKingdomScene extends BaseKingdomScene {
     });
 
     // -------------------------------------------------------------------------
-    // 4. PLATFORMING COURSE — PLACED CLEANLY AT x = 1140+ (FAR BEYOND THE ARCH!)
+    // 4. PLATFORMING COURSE — PLACED CLEANLY AT x = 1300+ (PAST THE HUB PIPE!)
     // -------------------------------------------------------------------------
-    this.addQuestionBlock(1140, 410);
-    this.addQuestionBlock(1190, 410);
-    this.addCoinsInRow(1140, 350, 2, 50);
+    this.addQuestionBlock(1300, 410);
+    this.addQuestionBlock(1350, 410);
+    this.addCoinsInRow(1300, 350, 2, 50);
 
     // 5. Signature jumpable bouncy mushroom platform (spring jump!)
-    this.addMushroomPlatform(1340, this.groundY);
-    this.addCoin(1340, 420);
+    this.addMushroomPlatform(1490, this.groundY);
+    this.addCoin(1490, 420);
 
     // 6. Elevated scenic platform with coins
-    this.createElevatedPlatform(1540, 420, 4, 'grass');
-    this.addCoinsInRow(1560, 360, 3, 48);
+    this.createElevatedPlatform(1640, 420, 4, 'grass');
+    this.addCoinsInRow(1660, 360, 3, 48);
 
     // -------------------------------------------------------------------------
     // 7. FESTIVAL INFORMATIONAL PAVILIONS
@@ -202,7 +202,7 @@ export class StartingKingdomScene extends BaseKingdomScene {
     this.addEventPortal(2160, this.groundY, aboutKotaData);
 
     // Express Hub Pipe right to the right of the REVERIE board (Games & All Arenas)
-    this.addWarpPipe(1060, this.groundY, {
+    this.addWarpPipe(1120, this.groundY, {
       color: 'cyan',
       targetScene: 'hub',
       destinationName: 'GAMES & ARENAS',

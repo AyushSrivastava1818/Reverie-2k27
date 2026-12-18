@@ -57,7 +57,7 @@ export function ArcadeAdventureModal({
       <div className="relative w-full max-w-6xl h-[98vh] flex flex-col bg-[#05020c] border-[5px] border-[#2e2640] rounded-3xl shadow-[0_0_90px_rgba(168,85,247,0.7)] overflow-hidden">
         
         {/* 1. TOP ILLUMINATED ARCADE CABINET MARQUEE */}
-        <div className="shrink-0 flex items-center justify-between px-3 sm:px-6 py-2 bg-linear-to- from-[#18092e] via-[#2d1252] to-[#18092e] border-b-[3px] border-[#fbbf24] shadow-lg">
+        <div className="shrink-0 flex items-center justify-between px-3 sm:px-6 py-2 bg-linear-to-r from-[#18092e] via-[#2d1252] to-[#18092e] border-b-[3px] border-[#fbbf24] shadow-lg">
           
           {/* Left Speaker Grill & Chaser LEDs */}
           <div className="flex items-center gap-2">
@@ -114,7 +114,7 @@ export function ArcadeAdventureModal({
 
         {/* 2. CRT SCANLINE EFFECT (TOGGLEABLE) */}
         {crtEnabled && (
-          <div className="absolute inset-0 z-50 pointer-events-none opacity-25 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.7)_50%)] bg-size-[]" />
+          <div className="absolute inset-0 z-50 pointer-events-none opacity-25 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.7)_50%)] bg-size-[100%_4px]" />
         )}
 
         {/* 3. MAIN ARCADE MONITOR DISPLAY */}

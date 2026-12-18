@@ -244,7 +244,7 @@ export function EventArena({ onSelectEvent, initialCategory = 'all' }) {
                   alt={selectedEvent.title} 
                   className="w-full h-full object-cover" 
                 />
-                <div className="absolute inset-0 bg-linear-to-` from-[#080417] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t` from-[#080417] via-transparent to-transparent" />
                 
                 <div className="absolute bottom-3 left-3 right-3">
                   <h3 className="font-display text-xl sm:text-2xl font-black text-white drop-shadow-md">
@@ -304,7 +304,7 @@ export function EventArena({ onSelectEvent, initialCategory = 'all' }) {
                   href={selectedEvent.registrationLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-linear-to- from-pink-600 via-rose-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-display text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-pink-600/30 transition-all cursor-pointer text-center"
+                  className="w-full py-3 rounded-xl bg-linear-to-r from-pink-600 via-rose-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-display text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-pink-600/30 transition-all cursor-pointer text-center"
                 >
                   <ExternalLink size={16} />
                   <span>REGISTER ON UNSTOP / PORTAL</span>
@@ -350,7 +350,7 @@ export function EventArena({ onSelectEvent, initialCategory = 'all' }) {
             </button>
 
             {/* Match Banner */}
-            <div className="px-5 py-1.5 rounded-full bg-linear-to- from-red-600 via-amber-500 to-red-600 text-slate-950 font-display font-black text-xs sm:text-sm tracking-widest uppercase shadow-xl mb-5">
+            <div className="px-5 py-1.5 rounded-full bg-linear-to-r from-red-600 via-amber-500 to-red-600 text-slate-950 font-display font-black text-xs sm:text-sm tracking-widest uppercase shadow-xl mb-5">
               ⚡ FESTIVAL SHOWDOWN MATCHUP ⚡
             </div>
 
