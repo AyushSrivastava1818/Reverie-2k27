@@ -84,7 +84,7 @@ export function InGameHUD({ currentZone, coinCount, nearPrompt, onOpenQuests, on
         <button
           type="button"
           onClick={() => eventBus.emit('mobile-interact')}
-          className="px-5 py-3 min-h-[44px] rounded-2xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 border-2 border-white shadow-[0_0_24px_rgba(250,204,21,0.75)] font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2.5 cursor-pointer transition-transform hover:scale-105 active:scale-95"
+          className="px-5 py-3 min-h-11 rounded-2xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 border-2 border-white shadow-[0_0_24px_rgba(250,204,21,0.75)] font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2.5 cursor-pointer transition-transform hover:scale-105 active:scale-95"
         >
           <span className="px-2 py-0.5 rounded-md bg-slate-950 text-yellow-300 font-mono text-xs">E</span>
           <span>{nearPrompt.label}</span>

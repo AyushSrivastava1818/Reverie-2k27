@@ -57,7 +57,7 @@ export function AboutFaqModal({ initialTab = 'about', onClose, onNavigate }) {
                     setTab(t.id);
                     onNavigate?.(`/${t.id}`);
                   }}
-                  className={`px-3.5 py-2 min-h-[40px] rounded-xl font-display text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer ${
+                  className={`px-3.5 py-2 min-h-10 rounded-xl font-display text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer ${
                     tab === t.id
                       ? 'bg-purple-600 text-white border border-purple-300'
                       : 'bg-black/40 text-slate-300 border border-purple-800/60 hover:text-white'
@@ -76,7 +76,7 @@ export function AboutFaqModal({ initialTab = 'about', onClose, onNavigate }) {
               soundEngine.playBlip();
               onClose();
             }}
-            className="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-rose-900 text-slate-200 hover:text-white border border-slate-700 transition font-display text-xs font-bold cursor-pointer flex items-center gap-1.5"
+            className="min-h-10 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-rose-900 text-slate-200 hover:text-white border border-slate-700 transition font-display text-xs font-bold cursor-pointer flex items-center gap-1.5"
             aria-label="Close"
           >
             <X size={16} />
@@ -157,7 +157,7 @@ export function AboutFaqModal({ initialTab = 'about', onClose, onNavigate }) {
                     </div>
                     <a
                       href={`tel:${p.phone.replace(/\s+/g, '')}`}
-                      className="px-3 py-2 min-h-[40px] rounded-xl bg-emerald-950 border border-emerald-500/60 text-emerald-200 hover:text-white font-display text-xs font-bold inline-flex items-center gap-1.5"
+                      className="px-3 py-2 min-h-10 rounded-xl bg-emerald-950 border border-emerald-500/60 text-emerald-200 hover:text-white font-display text-xs font-bold inline-flex items-center gap-1.5"
                     >
                       <Phone size={13} />
                       <span>{p.phone}</span>
@@ -173,7 +173,7 @@ export function AboutFaqModal({ initialTab = 'about', onClose, onNavigate }) {
               <div>
                 <a
                   href="mailto:iiitkotareverie@gmail.com"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-display text-xs font-bold uppercase"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-11 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-display text-xs font-bold uppercase"
                 >
                   <Mail size={15} />
                   <span>Email Secretariat (iiitkotareverie@gmail.com)</span>

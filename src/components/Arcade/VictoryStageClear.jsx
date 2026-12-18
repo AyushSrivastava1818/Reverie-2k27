@@ -32,7 +32,7 @@ export function VictoryStageClear({ onRestartQuest, onEnterWorld, onOpenDirector
             <button
               type="button"
               onClick={onBackToMap}
-              className="px-3 py-2 min-h-[38px] rounded-xl bg-purple-950/90 border border-purple-400 text-yellow-300 font-display text-xs font-black cursor-pointer hover:bg-purple-900"
+              className="px-3 py-2 min-h-9.5 rounded-xl bg-purple-950/90 border border-purple-400 text-yellow-300 font-display text-xs font-black cursor-pointer hover:bg-purple-900"
             >
               ← STAGE MAP
             </button>
@@ -45,7 +45,7 @@ export function VictoryStageClear({ onRestartQuest, onEnterWorld, onOpenDirector
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[38px] min-h-[38px] px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-display text-xs font-black cursor-pointer"
+            className="min-w-9.5 min-h-9.5 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-display text-xs font-black cursor-pointer"
             aria-label="Close"
           >
             ✕
@@ -173,7 +173,7 @@ export function VictoryStageClear({ onRestartQuest, onEnterWorld, onOpenDirector
                   soundEngine.playBlip();
                   onRestartQuest();
                 }}
-                className="px-4 py-2.5 min-h-[42px] rounded-xl bg-purple-950 hover:bg-purple-900 border border-purple-500/70 text-purple-100 font-display text-xs font-bold uppercase flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 min-h-10.5 rounded-xl bg-purple-950 hover:bg-purple-900 border border-purple-500/70 text-purple-100 font-display text-xs font-bold uppercase flex items-center gap-2 cursor-pointer"
               >
                 <RotateCcw size={14} />
                 <span>Replay Arcade Stages</span>
@@ -187,7 +187,7 @@ export function VictoryStageClear({ onRestartQuest, onEnterWorld, onOpenDirector
                   soundEngine.playBlip();
                   onClose();
                 }}
-                className="px-5 py-2.5 min-h-[42px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display text-xs font-black uppercase cursor-pointer ml-auto"
+                className="px-5 py-2.5 min-h-10.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display text-xs font-black uppercase cursor-pointer ml-auto"
               >
                 Done
               </button>

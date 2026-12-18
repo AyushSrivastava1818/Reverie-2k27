@@ -546,10 +546,10 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
 
       {/* MOBILE TOUCH D-PAD (hidden on desktop lg+) */}
       <div className="flex lg:hidden items-center justify-center gap-2 shrink-0">
-        <button type="button" onClick={() => setDirection('left')} className="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 border border-purple-500 font-bold">◀</button>
-        <button type="button" onClick={() => setDirection('up')} className="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 border border-purple-500 font-bold">▲</button>
-        <button type="button" onClick={() => setDirection('down')} className="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 border border-purple-500 font-bold">▼</button>
-        <button type="button" onClick={() => setDirection('right')} className="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 border border-purple-500 font-bold">▶</button>
+        <button type="button" onClick={() => setDirection('left')} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold">◀</button>
+        <button type="button" onClick={() => setDirection('up')} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold">▲</button>
+        <button type="button" onClick={() => setDirection('down')} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold">▼</button>
+        <button type="button" onClick={() => setDirection('right')} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold">▶</button>
       </div>
 
       {/* BOTTOM ACTIVE EVENT DOSSIER & CONTROLS HINT */}

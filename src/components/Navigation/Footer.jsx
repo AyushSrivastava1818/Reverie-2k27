@@ -60,7 +60,7 @@ export function Footer({ onNavigate }) {
               href="/Reverie-Brochure2k27.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-500/60 text-purple-100 font-display text-xs font-bold uppercase tracking-wider transition"
+              className="inline-flex items-center gap-2 px-3.5 py-2 min-h-10 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-500/60 text-purple-100 font-display text-xs font-bold uppercase tracking-wider transition"
             >
               <FileDown size={14} className="text-yellow-400" />
               <span>Fest Brochure (PDF)</span>

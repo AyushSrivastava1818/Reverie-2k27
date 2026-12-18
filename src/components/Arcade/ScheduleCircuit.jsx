@@ -143,7 +143,7 @@ export function ScheduleCircuit({ onSelectEvent }) {
                   }`}
                 >
                   {/* Glowing Checkpoint Node on Track */}
-                  <div className={`absolute -left-[38px] sm:-left-[42px] top-4 sm:top-5 w-8 h-8 rounded-full border-2 flex items-center justify-center font-display font-black text-xs transition-transform ${
+                  <div className={`absolute -left-9.5 sm:-left-10.5 top-4 sm:top-5 w-8 h-8 rounded-full border-2 flex items-center justify-center font-display font-black text-xs transition-transform ${
                     isSelected
                       ? 'bg-emerald-400 border-white text-slate-950 shadow-lg shadow-emerald-400/50 scale-110'
                       : 'bg-slate-900 border-emerald-500/70 text-emerald-300'

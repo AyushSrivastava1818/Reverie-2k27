@@ -110,7 +110,7 @@ export function SpaceInvadersSponsors({ onAdvanceStage, onClose, onBackToMap }) 
             className="cursor-pointer group transition-transform hover:scale-105 active:scale-95 flex flex-col items-center"
           >
             {/* Giant Mothership Cruiser Hull */}
-            <div className="relative w-80 sm:w-[480px] h-28 sm:h-36 flex items-center justify-center">
+            <div className="relative w-80 sm:w-120 h-28 sm:h-36 flex items-center justify-center">
               {/* Pulsing Tractor Beam Glow underneath */}
               <div className="absolute bottom-0 w-44 h-8 bg-gradient-to-t from-yellow-400/90 to-transparent blur-md rounded-full animate-pulse" />
 

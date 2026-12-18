@@ -31,7 +31,7 @@ export function ContactsModal({ onClose }) {
               soundEngine.playBlip();
               onClose();
             }}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-slate-900 hover:bg-rose-900 text-slate-200 hover:text-white transition-colors cursor-pointer"
+            className="min-w-11 min-h-11 flex items-center justify-center rounded-xl bg-slate-900 hover:bg-rose-900 text-slate-200 hover:text-white transition-colors cursor-pointer"
             aria-label="Close contacts"
           >
             <X size={20} />
@@ -52,7 +52,7 @@ export function ContactsModal({ onClose }) {
             </div>
             <a
               href={`mailto:${FESTIVAL_EMAIL}`}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-display text-xs font-black uppercase tracking-wider shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-11 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-display text-xs font-black uppercase tracking-wider shrink-0"
             >
               <Mail size={15} />
               <span>{FESTIVAL_EMAIL}</span>
@@ -83,7 +83,7 @@ export function ContactsModal({ onClose }) {
                   <a
                     href={`tel:${person.phone.replace(/\s+/g, '')}`}
                     onClick={() => soundEngine.playBlip()}
-                    className="font-display text-xs px-3.5 py-2 min-h-[40px] rounded-xl bg-emerald-950 text-emerald-200 border border-emerald-500/60 hover:bg-emerald-800 hover:text-white transition-all flex items-center gap-2 font-bold"
+                    className="font-display text-xs px-3.5 py-2 min-h-10 rounded-xl bg-emerald-950 text-emerald-200 border border-emerald-500/60 hover:bg-emerald-800 hover:text-white transition-all flex items-center gap-2 font-bold"
                   >
                     <Phone size={14} />
                     <span>{person.phone}</span>
@@ -148,7 +148,7 @@ export function ContactsModal({ onClose }) {
                 href="https://maps.google.com/?q=IIIT+Kota+Permanent+Campus+Ranpur+Rajasthan"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-xl bg-cyan-950 hover:bg-cyan-900 border border-cyan-500/60 text-cyan-200 font-display text-xs font-bold uppercase shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2 min-h-10 rounded-xl bg-cyan-950 hover:bg-cyan-900 border border-cyan-500/60 text-cyan-200 font-display text-xs font-bold uppercase shrink-0"
               >
                 <MapPin size={14} />
                 <span>Open in Maps</span>
@@ -171,7 +171,7 @@ export function ContactsModal({ onClose }) {
               soundEngine.playBlip();
               onClose();
             }}
-            className="pixel-btn pixel-btn-pink text-xs px-6 py-2.5 min-h-[44px]"
+            className="pixel-btn pixel-btn-pink text-xs px-6 py-2.5 min-h-11"
           >
             Close Contacts
           </button>

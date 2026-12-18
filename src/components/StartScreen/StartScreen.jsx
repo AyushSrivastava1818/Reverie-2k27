@@ -461,7 +461,7 @@ export function StartScreen({
               onOpenDirectory();
             }}
             onMouseEnter={() => soundEngine.playBlip()}
-            className="w-full min-h-[44px] py-3 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 border-2 border-pink-200 shadow-[0_4px_0_#831843,0_8px_20px_rgba(244,63,94,0.6)] active:translate-y-1 active:shadow-[0_1px_0_#831843]"
+            className="w-full min-h-11 py-3 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 border-2 border-pink-200 shadow-[0_4px_0_#831843,0_8px_20px_rgba(244,63,94,0.6)] active:translate-y-1 active:shadow-[0_1px_0_#831843]"
           >
             <Compass size={16} className="shrink-0 drop-shadow" />
             <span className="drop-shadow">EXPLORE EVENTS (18)</span>
@@ -472,7 +472,7 @@ export function StartScreen({
             type="button"
             onClick={handlePressStart}
             onMouseEnter={() => soundEngine.playBlip()}
-            className="w-full min-h-[44px] py-2.5 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-cyan-100 flex items-center justify-center gap-2 transition-all cursor-pointer bg-[#130a30]/95 border-2 border-cyan-400 shadow-[0_4px_0_#0e7490,0_8px_18px_rgba(6,182,212,0.4)] active:translate-y-1 active:shadow-[0_1px_0_#0e7490]"
+            className="w-full min-h-11 py-2.5 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-cyan-100 flex items-center justify-center gap-2 transition-all cursor-pointer bg-[#130a30]/95 border-2 border-cyan-400 shadow-[0_4px_0_#0e7490,0_8px_18px_rgba(6,182,212,0.4)] active:translate-y-1 active:shadow-[0_1px_0_#0e7490]"
           >
             <Play size={16} fill="currentColor" className="text-cyan-400 shrink-0" />
             <span className="drop-shadow">PLAY PIXELVERSE</span>
@@ -486,7 +486,7 @@ export function StartScreen({
               onOpenArcade?.();
             }}
             onMouseEnter={() => soundEngine.playBlip()}
-            className="w-full min-h-[44px] py-2.5 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-yellow-200 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-gradient-to-r from-purple-950 via-indigo-950 to-purple-950 border-2 border-yellow-400 shadow-[0_4px_0_#78350f,0_0_15px_rgba(250,204,21,0.4)] active:translate-y-1 active:shadow-none"
+            className="w-full min-h-11 py-2.5 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-yellow-200 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-gradient-to-r from-purple-950 via-indigo-950 to-purple-950 border-2 border-yellow-400 shadow-[0_4px_0_#78350f,0_0_15px_rgba(250,204,21,0.4)] active:translate-y-1 active:shadow-none"
           >
             <Gamepad2 size={16} className="text-yellow-400 shrink-0" />
             <span className="drop-shadow">ARCADE STAGES</span>

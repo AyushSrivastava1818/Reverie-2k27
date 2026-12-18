@@ -77,7 +77,7 @@ export function GalleryModal({ onClose }) {
               soundEngine.playBlip();
               onClose();
             }}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-slate-800 hover:bg-rose-900 text-slate-200 hover:text-white transition-colors cursor-pointer"
+            className="min-w-11 min-h-11 flex items-center justify-center rounded-xl bg-slate-800 hover:bg-rose-900 text-slate-200 hover:text-white transition-colors cursor-pointer"
             aria-label="Close gallery"
           >
             <X size={20} />
@@ -120,7 +120,7 @@ export function GalleryModal({ onClose }) {
               soundEngine.playBlip();
               onClose();
             }}
-            className="px-5 py-2.5 min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-display text-xs font-bold tracking-wider uppercase cursor-pointer"
+            className="px-5 py-2.5 min-h-11 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-display text-xs font-bold tracking-wider uppercase cursor-pointer"
           >
             Close Gallery
           </button>
@@ -147,7 +147,7 @@ export function GalleryModal({ onClose }) {
               <button
                 type="button"
                 onClick={closeLightbox}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center bg-slate-800 text-white rounded-xl hover:bg-rose-900 transition-colors cursor-pointer"
+                className="min-w-11 min-h-11 flex items-center justify-center bg-slate-800 text-white rounded-xl hover:bg-rose-900 transition-colors cursor-pointer"
                 aria-label="Close lightbox"
               >
                 <X size={20} />
@@ -158,7 +158,7 @@ export function GalleryModal({ onClose }) {
               <button
                 type="button"
                 onClick={showPrev}
-                className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-slate-900/95 hover:bg-purple-800 border border-purple-500/70 text-white cursor-pointer shadow-lg"
+                className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 z-10 min-w-11 min-h-11 flex items-center justify-center rounded-xl bg-slate-900/95 hover:bg-purple-800 border border-purple-500/70 text-white cursor-pointer shadow-lg"
                 aria-label="Previous photo"
               >
                 <ChevronLeft size={22} />
@@ -173,7 +173,7 @@ export function GalleryModal({ onClose }) {
               <button
                 type="button"
                 onClick={showNext}
-                className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-slate-900/95 hover:bg-purple-800 border border-purple-500/70 text-white cursor-pointer shadow-lg"
+                className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-10 min-w-11 min-h-11 flex items-center justify-center rounded-xl bg-slate-900/95 hover:bg-purple-800 border border-purple-500/70 text-white cursor-pointer shadow-lg"
                 aria-label="Next photo"
               >
                 <ChevronRight size={22} />

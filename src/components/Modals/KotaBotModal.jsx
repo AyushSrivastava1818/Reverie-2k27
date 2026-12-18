@@ -227,7 +227,7 @@ export function KotaBotModal({
           </div>
 
           {/* Dialogue Speech Panel with Working Action */}
-          <div className="flex-1 flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-[#100724] border-2 border-cyan-500/40 min-h-[300px] shadow-xl">
+          <div className="flex-1 flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-[#100724] border-2 border-cyan-500/40 min-h-75 shadow-xl">
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-purple-900/50 pb-3">
                 <div className="flex items-center gap-2 text-xs font-display text-yellow-400 font-bold uppercase tracking-wider">

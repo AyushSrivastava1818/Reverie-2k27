@@ -100,7 +100,7 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
             <button
               type="button"
               onClick={onBackToMap}
-              className="px-3 py-2 min-h-[38px] rounded-xl bg-purple-950/90 border border-purple-400 text-yellow-300 font-display text-xs font-black cursor-pointer hover:bg-purple-900"
+              className="px-3 py-2 min-h-9.5 rounded-xl bg-purple-950/90 border border-purple-400 text-yellow-300 font-display text-xs font-black cursor-pointer hover:bg-purple-900"
             >
               ← STAGE MAP
             </button>
@@ -113,7 +113,7 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[38px] min-h-[38px] px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-display text-xs font-black cursor-pointer"
+            className="min-w-9.5 min-h-9.5 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-display text-xs font-black cursor-pointer"
             aria-label="Close FAQ"
           >
             ✕
@@ -203,7 +203,7 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
         </div>
 
         {/* Bottom Half: Readable Speech Box */}
-        <div className="relative w-full rounded-xl bg-[#090314] border-2 border-amber-400 p-4 sm:p-5 min-h-[96px] flex flex-col justify-between shadow-inner">
+        <div className="relative w-full rounded-xl bg-[#090314] border-2 border-amber-400 p-4 sm:p-5 min-h-24 flex flex-col justify-between shadow-inner">
           <p className="text-sm sm:text-base text-slate-100 font-body font-medium leading-relaxed">
             &ldquo;{displayedAnswer}&rdquo;
             {isTyping && <span className="inline-block w-2 h-4 bg-cyan-400 ml-1 animate-pulse align-middle" />}
@@ -220,7 +220,7 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
         <button
           type="button"
           onClick={handleNextQuestion}
-          className="px-6 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-b from-yellow-400 to-amber-500 border-2 border-yellow-200 text-slate-950 font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#78350f] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
+          className="px-6 py-2.5 min-h-11 rounded-xl bg-gradient-to-b from-yellow-400 to-amber-500 border-2 border-yellow-200 text-slate-950 font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#78350f] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
         >
           Next Question
         </button>
@@ -229,7 +229,7 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
           <button
             type="button"
             onClick={onAdvanceStage}
-            className="px-6 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-b from-pink-500 to-rose-600 border-2 border-pink-300 text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#831843] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
+            className="px-6 py-2.5 min-h-11 rounded-xl bg-gradient-to-b from-pink-500 to-rose-600 border-2 border-pink-300 text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#831843] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
           >
             Next Stage ➔
           </button>

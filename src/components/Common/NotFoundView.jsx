@@ -19,7 +19,7 @@ export function NotFoundView({ path, onGoHome, onExploreEvents }) {
           <button
             type="button"
             onClick={onGoHome}
-            className="px-5 py-3 min-h-[44px] rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-display text-xs font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+            className="px-5 py-3 min-h-11 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-display text-xs font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer"
           >
             <Home size={16} />
             <span>Back to Home</span>
@@ -27,7 +27,7 @@ export function NotFoundView({ path, onGoHome, onExploreEvents }) {
           <button
             type="button"
             onClick={onExploreEvents}
-            className="px-5 py-3 min-h-[44px] rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-display text-xs font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+            className="px-5 py-3 min-h-11 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-display text-xs font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer"
           >
             <Compass size={16} />
             <span>Explore Events</span>

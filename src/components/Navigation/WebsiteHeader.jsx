@@ -147,7 +147,7 @@ export function WebsiteHeader({
               key={item.label}
               type="button"
               onClick={() => handleNavClick(item.action)}
-              className={`px-2.5 py-2 min-h-[38px] rounded-xl border ${item.border} hover:text-white font-display text-xs font-bold tracking-wide flex items-center gap-1.5 transition cursor-pointer shadow-sm`}
+              className={`px-2.5 py-2 min-h-9.5 rounded-xl border ${item.border} hover:text-white font-display text-xs font-bold tracking-wide flex items-center gap-1.5 transition cursor-pointer shadow-sm`}
             >
               <IconComp size={14} className={item.color} />
               <span>{item.label}</span>
@@ -164,7 +164,7 @@ export function WebsiteHeader({
           title={muted ? 'Unmute Audio' : 'Mute Audio'}
           aria-label={muted ? 'Unmute Audio' : 'Mute Audio'}
           aria-pressed={!muted}
-          className="min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#140b2e] hover:bg-purple-900 border border-purple-500/60 rounded-xl text-white shadow transition cursor-pointer"
+          className="min-w-11 min-h-11 flex items-center justify-center bg-[#140b2e] hover:bg-purple-900 border border-purple-500/60 rounded-xl text-white shadow transition cursor-pointer"
         >
           {muted ? <VolumeX size={18} className="text-rose-400" /> : <Volume2 size={18} className="text-emerald-400" />}
         </button>
@@ -174,7 +174,7 @@ export function WebsiteHeader({
           onClick={toggleFullscreen}
           title="Toggle Fullscreen"
           aria-label="Toggle Fullscreen"
-          className="hidden sm:flex min-w-[44px] min-h-[44px] items-center justify-center bg-[#140b2e] hover:bg-purple-900 border border-purple-500/60 rounded-xl text-white shadow transition cursor-pointer"
+          className="hidden sm:flex min-w-11 min-h-11 items-center justify-center bg-[#140b2e] hover:bg-purple-900 border border-purple-500/60 rounded-xl text-white shadow transition cursor-pointer"
         >
           {isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
         </button>
@@ -183,7 +183,7 @@ export function WebsiteHeader({
           ref={hamburgerRef}
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
-          className="xl:hidden min-w-[44px] min-h-[44px] flex items-center justify-center bg-purple-950 hover:bg-purple-900 border border-purple-400/80 rounded-xl text-purple-100 hover:text-white shadow cursor-pointer"
+          className="xl:hidden min-w-11 min-h-11 flex items-center justify-center bg-purple-950 hover:bg-purple-900 border border-purple-400/80 rounded-xl text-purple-100 hover:text-white shadow cursor-pointer"
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileMenuOpen}
         >
@@ -215,7 +215,7 @@ export function WebsiteHeader({
                 setMobileMenuOpen(false);
                 hamburgerRef.current?.focus();
               }}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-slate-800 text-white"
+              className="min-w-11 min-h-11 flex items-center justify-center rounded-xl bg-slate-800 text-white"
               aria-label="Close menu"
             >
               <X size={20} />
@@ -230,7 +230,7 @@ export function WebsiteHeader({
                   key={item.label}
                   type="button"
                   onClick={() => handleNavClick(item.action)}
-                  className={`px-4 py-3 min-h-[48px] rounded-xl border ${item.border} font-display text-sm font-bold flex items-center gap-3 transition text-left cursor-pointer`}
+                  className={`px-4 py-3 min-h-12 rounded-xl border ${item.border} font-display text-sm font-bold flex items-center gap-3 transition text-left cursor-pointer`}
                 >
                   <IconComp size={18} className={item.color} />
                   <span>{item.label}</span>

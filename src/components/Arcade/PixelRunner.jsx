@@ -303,7 +303,7 @@ export function PixelRunner({ isExternalPaused }) {
       </div>
 
       {/* Canvas Viewport */}
-      <div className="relative w-full flex-1 min-h-[300px] max-h-[360px] bg-[#070313] overflow-hidden flex items-center justify-center">
+      <div className="relative w-full flex-1 min-h-75 max-h-90 bg-[#070313] overflow-hidden flex items-center justify-center">
         <canvas
           ref={canvasRef}
           width={640}

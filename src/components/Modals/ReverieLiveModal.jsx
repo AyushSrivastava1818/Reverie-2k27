@@ -228,7 +228,7 @@ export function ReverieLiveModal({ onClose, onSelectEvent }) {
                           <button
                             type="button"
                             onClick={() => handleOpenEvent(item.eventId)}
-                            className="flex-1 md:flex-none px-4 py-2 min-h-[40px] rounded-xl bg-purple-950 hover:bg-purple-800 border border-purple-500/80 text-purple-200 hover:text-white font-display text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                            className="flex-1 md:flex-none px-4 py-2 min-h-10 rounded-xl bg-purple-950 hover:bg-purple-800 border border-purple-500/80 text-purple-200 hover:text-white font-display text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all"
                           >
                             <span>DETAILS</span>
                             <ChevronRight size={14} />
@@ -245,7 +245,7 @@ export function ReverieLiveModal({ onClose, onSelectEvent }) {
                                 href={link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex-1 md:flex-none px-4 py-2 min-h-[40px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display text-xs font-black uppercase tracking-wider shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                                className="flex-1 md:flex-none px-4 py-2 min-h-10 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display text-xs font-black uppercase tracking-wider shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all"
                               >
                                 <span>REGISTER</span>
                                 <ExternalLink size={13} />
@@ -253,7 +253,7 @@ export function ReverieLiveModal({ onClose, onSelectEvent }) {
                             );
                           }
                           return (
-                            <span className="flex-1 md:flex-none px-3 py-2 min-h-[40px] rounded-xl bg-amber-950/70 border border-amber-500/40 text-amber-200 font-display text-xs font-bold uppercase tracking-wider flex items-center justify-center">
+                            <span className="flex-1 md:flex-none px-3 py-2 min-h-10 rounded-xl bg-amber-950/70 border border-amber-500/40 text-amber-200 font-display text-xs font-bold uppercase tracking-wider flex items-center justify-center">
                               Opening Soon
                             </span>
                           );

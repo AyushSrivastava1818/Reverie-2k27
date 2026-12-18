@@ -20,7 +20,7 @@ export function SponsorsModal({ onClose, initialTab = 'directory' }) {
                 soundEngine.playBlip();
                 setViewMode('perks');
               }}
-              className={`flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg font-display text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-2 min-h-10 rounded-lg font-display text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
                 viewMode === 'perks'
                   ? 'bg-purple-600 text-white border border-purple-400 shadow-[0_0_12px_#a855f7]'
                   : 'bg-black/40 text-gray-300 border border-gray-800 hover:text-white'
@@ -36,7 +36,7 @@ export function SponsorsModal({ onClose, initialTab = 'directory' }) {
                 soundEngine.playBlip();
                 setViewMode('galaxy');
               }}
-              className={`flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg font-display text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-2 min-h-10 rounded-lg font-display text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
                 viewMode === 'galaxy'
                   ? 'bg-purple-600 text-white border border-purple-400 shadow-[0_0_12px_#a855f7]'
                   : 'bg-black/40 text-gray-300 border border-gray-800 hover:text-white'
@@ -53,7 +53,7 @@ export function SponsorsModal({ onClose, initialTab = 'directory' }) {
               soundEngine.playBlip();
               onClose();
             }}
-            className="min-h-[40px] px-3 py-1.5 rounded-xl bg-red-950/70 border border-red-500 text-red-200 hover:bg-red-900 hover:text-white transition font-display font-bold text-xs cursor-pointer"
+            className="min-h-10 px-3 py-1.5 rounded-xl bg-red-950/70 border border-red-500 text-red-200 hover:bg-red-900 hover:text-white transition font-display font-bold text-xs cursor-pointer"
             aria-label="Close Sponsors"
           >
             ✕ CLOSE
@@ -81,7 +81,7 @@ export function SponsorsModal({ onClose, initialTab = 'directory' }) {
                 <div className="pt-2">
                   <a
                     href="mailto:iiitkotareverie@gmail.com?subject=Sponsorship%20Inquiry%20REVERIE%202K27"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-display text-xs font-black uppercase tracking-wider shadow-[0_0_15px_rgba(250,204,21,0.4)] transition"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 min-h-11 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-black font-display text-xs font-black uppercase tracking-wider shadow-[0_0_15px_rgba(250,204,21,0.4)] transition"
                   >
                     <Mail size={15} />
                     <span>Request Prospectus (iiitkotareverie@gmail.com)</span>
@@ -110,7 +110,7 @@ export function SponsorsModal({ onClose, initialTab = 'directory' }) {
                   Sponsorship Tiers & Perks
                 </h3>
                 <div className="overflow-x-auto rounded-2xl border border-purple-800/70 bg-[#120a2e]">
-                  <table className="w-full text-left border-collapse min-w-[560px]">
+                  <table className="w-full text-left border-collapse min-w-140">
                     <thead>
                       <tr className="border-b border-purple-800/80 bg-[#1b1042]">
                         <th className="p-3.5 font-display text-xs font-black text-purple-200 uppercase">Deliverable</th>

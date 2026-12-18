@@ -51,7 +51,7 @@ export class ErrorBoundary extends React.Component {
               <button
                 type="button"
                 onClick={this.handleReturnHome}
-                className="px-4 py-2.5 min-h-[44px] rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-display text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 min-h-11 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-display text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer"
               >
                 <Home size={15} />
                 <span>Return Home</span>
@@ -59,7 +59,7 @@ export class ErrorBoundary extends React.Component {
               <button
                 type="button"
                 onClick={() => this.setState({ hasError: false, error: null })}
-                className="px-4 py-2.5 min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-display text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 min-h-11 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-display text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer"
               >
                 <RotateCcw size={15} />
                 <span>Retry</span>

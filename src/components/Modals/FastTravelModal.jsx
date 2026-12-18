@@ -152,7 +152,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
         {/* ========================================================================= */}
         {/* MAIN VISUAL: 5 FLOATING ISLANDS RESPONSIVE GRID (ZERO OVERLAP)            */}
         {/* ========================================================================= */}
-        <div className="relative w-full flex-1 min-h-[300px] bg-[#070312] overflow-y-auto p-4 sm:p-6">
+        <div className="relative w-full flex-1 min-h-75 bg-[#070312] overflow-y-auto p-4 sm:p-6">
           
           {/* Starry Sky & Nebula Background */}
           <div 

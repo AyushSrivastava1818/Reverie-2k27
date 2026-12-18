@@ -198,7 +198,7 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
       {/* ========================================================================= */}
       {/* MAIN CONTAINER: Responsive up to 1320px centered                          */}
       {/* ========================================================================= */}
-      <main className="w-full max-w-[1320px] mx-auto px-4 sm:px-8 py-6 sm:py-10 space-y-8 sm:space-y-10">
+      <main className="w-full max-w-330 mx-auto px-4 sm:px-8 py-6 sm:py-10 space-y-8 sm:space-y-10">
         
         {/* ========================================================================= */}
         {/* HERO SECTION: Flex layout adapting to each poster's natural dimensions    */}
@@ -246,13 +246,13 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => soundEngine.playFanfare()}
-                    className="px-8 py-3.5 sm:py-4 min-h-[44px] rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-500 text-white font-display text-sm sm:text-base font-black uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-[0_0_25px_rgba(236,72,153,0.5)] border-2 border-pink-300/80 transition-all cursor-pointer"
+                    className="px-8 py-3.5 sm:py-4 min-h-11 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-500 text-white font-display text-sm sm:text-base font-black uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-[0_0_25px_rgba(236,72,153,0.5)] border-2 border-pink-300/80 transition-all cursor-pointer"
                   >
                     <span>REGISTER NOW</span>
                     <ExternalLink size={17} />
                   </a>
                 ) : (
-                  <span className="px-7 py-3.5 sm:py-4 min-h-[44px] rounded-full bg-amber-950/90 border-2 border-amber-400/70 text-amber-200 font-display text-sm font-black uppercase tracking-wider flex items-center justify-center">
+                  <span className="px-7 py-3.5 sm:py-4 min-h-11 rounded-full bg-amber-950/90 border-2 border-amber-400/70 text-amber-200 font-display text-sm font-black uppercase tracking-wider flex items-center justify-center">
                     Registration Opening Soon
                   </span>
                 )
@@ -264,7 +264,7 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
                   soundEngine.playSelect();
                   onClose();
                 }}
-                className="px-7 py-3.5 sm:py-4 min-h-[44px] rounded-full bg-[#170932]/90 hover:bg-[#251052] border-2 border-purple-500/60 text-purple-200 hover:text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="px-7 py-3.5 sm:py-4 min-h-11 rounded-full bg-[#170932]/90 hover:bg-[#251052] border-2 border-purple-500/60 text-purple-200 hover:text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <span>{isInGame ? 'Back to Game' : 'Back to Events'}</span>
               </button>
@@ -284,7 +284,7 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
                 <img 
                   src={event.image || '/assets/page_4_glimpses.png'} 
                   alt={event.title}
-                  className="block w-auto h-auto max-w-full max-h-[380px] sm:max-h-[440px] object-contain"
+                  className="block w-auto h-auto max-w-full max-h-95 sm:max-h-110 object-contain"
                   onError={(e) => {
                     e.currentTarget.src = '/assets/page_4_glimpses.png';
                   }}
@@ -513,13 +513,13 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => soundEngine.playFanfare()}
-                  className="w-full sm:w-auto px-7 py-3.5 min-h-[44px] rounded-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-400 hover:to-rose-500 text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer"
+                  className="w-full sm:w-auto px-7 py-3.5 min-h-11 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-400 hover:to-rose-500 text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer"
                 >
                   <span>REGISTER ON UNSTOP</span>
                   <ExternalLink size={16} />
                 </a>
               ) : (
-                <span className="w-full sm:w-auto px-6 py-3.5 min-h-[44px] rounded-full bg-amber-950/90 border border-amber-400/70 text-amber-200 font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center justify-center">
+                <span className="w-full sm:w-auto px-6 py-3.5 min-h-11 rounded-full bg-amber-950/90 border border-amber-400/70 text-amber-200 font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center justify-center">
                   Registration Opening Soon
                 </span>
               )
@@ -531,7 +531,7 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
                 soundEngine.playBlip();
                 onClose();
               }}
-              className="w-full sm:w-auto px-6 py-3.5 min-h-[44px] rounded-full bg-slate-800 hover:bg-slate-700 text-white font-display text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3.5 min-h-11 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-display text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
             >
               {isInGame ? 'BACK TO GAME' : 'BACK TO EVENTS'}
             </button>

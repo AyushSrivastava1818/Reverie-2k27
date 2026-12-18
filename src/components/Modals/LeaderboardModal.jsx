@@ -55,7 +55,7 @@ export function LeaderboardModal({ onClose }) {
               soundEngine.playBlip();
               onClose();
             }}
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-slate-900 hover:bg-rose-900 text-slate-200 cursor-pointer"
+            className="min-w-10 min-h-10 flex items-center justify-center rounded-xl bg-slate-900 hover:bg-rose-900 text-slate-200 cursor-pointer"
             aria-label="Close"
           >
             <X size={18} />
