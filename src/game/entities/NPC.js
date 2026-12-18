@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import { soundEngine } from '../systems/SoundEngine';
 import { eventBus } from '../EventBus';
-import { TEXT_RESOLUTION } from '../assets';
 
 export class NPC extends Phaser.GameObjects.Container {
   constructor(scene, x, y, name, dialogue) {
@@ -22,11 +21,9 @@ export class NPC extends Phaser.GameObjects.Container {
     this.tagBg = scene.add.rectangle(0, -38, 96, 18, 0x1e1b4b, 0.9);
     this.tagBg.setStrokeStyle(1.5, 0x818cf8);
     this.tagText = scene.add.text(0, -38, this.name, {
-      fontFamily: 'Oxanium, system-ui, sans-serif',
-      fontSize: '10px',
-      fontStyle: 'bold',
-      color: '#c7d2fe',
-      resolution: TEXT_RESOLUTION
+      fontFamily: '"Press Start 2P", monospace',
+      fontSize: '7px',
+      color: '#c7d2fe'
     }).setOrigin(0.5);
     this.add([this.tagBg, this.tagText]);
 
@@ -38,8 +35,7 @@ export class NPC extends Phaser.GameObjects.Container {
       fontFamily: 'Oxanium, system-ui, sans-serif',
       fontSize: '11px',
       fontStyle: 'bold',
-      color: '#ffffff',
-      resolution: TEXT_RESOLUTION
+      color: '#ffffff'
     }).setOrigin(0.5);
     this.promptContainer.add([this.promptBg, this.promptText]);
     this.promptContainer.setAlpha(0);
@@ -53,8 +49,7 @@ export class NPC extends Phaser.GameObjects.Container {
       color: '#f8fafc',
       wordWrap: { width: 196 },
       align: 'center',
-      lineSpacing: 3,
-      resolution: TEXT_RESOLUTION
+      lineSpacing: 3
     }).setOrigin(0.5);
 
     const boxW = 218;
