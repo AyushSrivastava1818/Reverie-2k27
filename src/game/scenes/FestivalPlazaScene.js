@@ -333,22 +333,39 @@ export class FestivalPlazaScene extends BaseKingdomScene {
   }
 
   createPixelTree(x, y) {
-    // Grounded layered pixel garden tree (rendered cleanly above platform surface)
-    const trunk = this.add.rectangle(x, y - 16, 12, 32, 0x78350f);
-    trunk.setStrokeStyle(1, 0x451a03).setDepth(1);
+    // Grounded layered pixel garden tree drawn in exact coordinates (no triangle origin offset)
+    const g = this.add.graphics().setDepth(1);
 
-    const foliage1 = this.add.triangle(x, y - 38, 0, -24, -26, 14, 26, 14, 0x065f46);
-    foliage1.setStrokeStyle(1.5, 0x10b981).setDepth(1);
+    // Trunk grounded right on y (platform surface)
+    g.fillStyle(0x78350f, 1);
+    g.fillRect(x - 7, y - 28, 14, 28);
+    g.lineStyle(1.5, 0x451a03, 1);
+    g.strokeRect(x - 7, y - 28, 14, 28);
 
-    const foliage2 = this.add.triangle(x, y - 56, 0, -22, -21, 12, 21, 12, 0x047857);
-    foliage2.setStrokeStyle(1.5, 0x34d399).setDepth(1);
+    // Tier 1 (bottom foliage overlapping trunk top)
+    g.fillStyle(0x065f46, 1);
+    g.fillTriangle(x, y - 52, x - 28, y - 20, x + 28, y - 20);
+    g.lineStyle(1.5, 0x10b981, 1);
+    g.strokeTriangle(x, y - 52, x - 28, y - 20, x + 28, y - 20);
 
-    const foliage3 = this.add.triangle(x, y - 72, 0, -18, -15, 10, 15, 10, 0x059669);
-    foliage3.setStrokeStyle(1.5, 0x6ee7b7).setDepth(1);
+    // Tier 2 (middle foliage)
+    g.fillStyle(0x047857, 1);
+    g.fillTriangle(x, y - 70, x - 22, y - 40, x + 22, y - 40);
+    g.lineStyle(1.5, 0x34d399, 1);
+    g.strokeTriangle(x, y - 70, x - 22, y - 40, x + 22, y - 40);
 
-    // Subtle warm fairy-light accents matching plaza trees
-    this.add.circle(x - 10, y - 36, 2, 0xfef08a, 0.9).setDepth(2);
-    this.add.circle(x + 9, y - 48, 2, 0xfef08a, 0.9).setDepth(2);
-    this.add.circle(x - 4, y - 62, 2, 0xfef08a, 0.9).setDepth(2);
+    // Tier 3 (top crown)
+    g.fillStyle(0x059669, 1);
+    g.fillTriangle(x, y - 84, x - 16, y - 56, x + 16, y - 56);
+    g.lineStyle(1.5, 0x6ee7b7, 1);
+    g.strokeTriangle(x, y - 84, x - 16, y - 56, x + 16, y - 56);
+
+    // Warm fairy-light accents matching plaza trees
+    g.fillStyle(0xfef08a, 0.95);
+    g.fillCircle(x - 12, y - 27, 2);
+    g.fillCircle(x + 11, y - 31, 2);
+    g.fillCircle(x - 6, y - 47, 2);
+    g.fillCircle(x + 7, y - 51, 2);
+    g.fillCircle(x, y - 66, 2);
   }
 }
