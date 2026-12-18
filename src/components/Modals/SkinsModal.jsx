@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Sparkles, Check, Shirt, Lock, Unlock, Coins, Trophy } from 'lucide-react';
+import { X, Sparkles, Check, Shirt, Lock, Unlock, Coins } from 'lucide-react';
 import { eventBus } from '../../game/EventBus';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { achievementSystem } from '../../game/systems/AchievementSystem';
@@ -15,7 +15,7 @@ export function SkinsModal({ currentSkin, onSelectSkin, onClose }) {
     try {
       const saved = localStorage.getItem('reverie_unlocked_skins');
       return saved ? JSON.parse(saved) : ['player_mario'];
-    } catch (e) {
+    } catch {
       return ['player_mario'];
     }
   });
@@ -114,7 +114,7 @@ export function SkinsModal({ currentSkin, onSelectSkin, onClose }) {
           origin: { y: 0.4 },
           colors: ['#fbbf24', '#f59e0b', '#ec4899', '#06b6d4']
         });
-      } catch (e) {}
+      } catch {}
     } else {
       soundEngine.playHit();
       setToastMsg(`COULD NOT UNLOCK SKIN`);

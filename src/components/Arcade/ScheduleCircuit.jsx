@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  Flag, Trophy, Clock, MapPin, Calendar, ChevronRight, 
+  Flag, Clock, MapPin, ChevronRight, 
   Sparkles, ExternalLink, Play, RotateCcw, Zap, Compass, CheckCircle2, X
 } from 'lucide-react';
 import { festivalSchedule } from '../../data/schedule';
@@ -10,7 +10,6 @@ import { soundEngine } from '../../game/systems/SoundEngine';
 export function ScheduleCircuit({ onSelectEvent }) {
   const [selectedDay, setSelectedDay] = useState(1);
   const [activeCheckpointIndex, setActiveCheckpointIndex] = useState(0);
-  const [selectedEventModal, setSelectedEventModal] = useState(null);
 
   const dayEvents = festivalSchedule.filter(item => item.day === selectedDay);
   const activeEvent = dayEvents[activeCheckpointIndex] || dayEvents[0];

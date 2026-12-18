@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import { SonicStageSelector } from './SonicStageSelector';
-import { MarioEventBlocks } from './MarioEventBlocks';
 import { SponsorGalaxy } from './SponsorGalaxy';
-import { SpaceInvadersSponsors } from './SpaceInvadersSponsors';
 import { PacmanScheduleMaze } from './PacmanScheduleMaze';
 import { RpgFaqSanctuary } from './RpgFaqSanctuary';
 import { VictoryStageClear } from './VictoryStageClear';
 import { soundEngine } from '../../game/systems/SoundEngine';
-import { Sparkles, Coins, Zap } from 'lucide-react';
+import { Sparkles, Coins } from 'lucide-react';
 
 export function ArcadeAdventureModal({
   initialStage = 1,

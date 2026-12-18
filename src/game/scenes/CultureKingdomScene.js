@@ -290,8 +290,8 @@ export class CultureKingdomScene extends BaseKingdomScene {
     const table = this.add.rectangle(x, y - 24, 76, 44, 0x110826);
     table.setStrokeStyle(2, 0xec4899).setDepth(-1);
 
-    const deckL = this.add.circle(x - 18, y - 36, 10, 0x1e293b).setStrokeStyle(1.5, 0x06b6d4).setDepth(-1);
-    const deckR = this.add.circle(x + 18, y - 36, 10, 0x1e293b).setStrokeStyle(1.5, 0xec4899).setDepth(-1);
+    this.add.circle(x - 18, y - 36, 10, 0x1e293b).setStrokeStyle(1.5, 0x06b6d4).setDepth(-1);
+    this.add.circle(x + 18, y - 36, 10, 0x1e293b).setStrokeStyle(1.5, 0xec4899).setDepth(-1);
   }
 
   createSpeakerTower(x, y) {

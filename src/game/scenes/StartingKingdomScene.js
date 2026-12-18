@@ -244,7 +244,7 @@ export class StartingKingdomScene extends BaseKingdomScene {
     this.add.image(3300, this.groundY, 'flag').setOrigin(0.5, 1);
 
     // SECRET BONUS VAULT WARP PIPE (Easter Egg past the flagpole!)
-    const secretPipe = this.addWarpPipe(3400, this.groundY, {
+    this.addWarpPipe(3400, this.groundY, {
       color: 'gold',
       targetScene: 'SecretBonusRoomScene',
       destinationName: '8-BIT SECRET VAULT',

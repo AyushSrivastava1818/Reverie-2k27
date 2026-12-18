@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { pastSponsors } from '../../data/sponsors';
 import { SpaceInvaderAlien } from './ArcadePixelSprites';

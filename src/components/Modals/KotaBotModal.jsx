@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   X, Bot, Compass, List, Trophy, Sparkles, HelpCircle, 
-  ArrowRight, ShieldCheck, Gamepad2, Zap, Flame, Code 
+  ArrowRight, Gamepad2, Zap, Flame, Code 
 } from 'lucide-react';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { eventBus } from '../../game/EventBus';

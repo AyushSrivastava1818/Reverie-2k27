@@ -1,6 +1,4 @@
 import { BaseKingdomScene } from './BaseKingdomScene';
-import { eventBus } from '../EventBus';
-import { soundEngine } from '../systems/SoundEngine';
 import Phaser from 'phaser';
 
 export class FestivalPlazaScene extends BaseKingdomScene {

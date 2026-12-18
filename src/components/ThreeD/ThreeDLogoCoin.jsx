@@ -169,7 +169,7 @@ export function ThreeDLogoCoin({
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
-      const delta = clock.getDelta();
+      const _delta = clock.getDelta();
 
       // Continuous rotation or decay of spin
       if (spinVelocityRef.current > 0.015) {

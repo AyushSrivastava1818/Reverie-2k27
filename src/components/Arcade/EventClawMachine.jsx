@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { Play, RotateCcw, Award, ChevronLeft, ChevronRight, X, Sparkles, Coins } from 'lucide-react';
 import { eventsData } from '../../data/events';
 import { soundEngine } from '../../game/systems/SoundEngine';
@@ -15,7 +15,7 @@ export function EventClawMachine({ onSelectEvent, onClose }) {
   const [clawState, setClawState] = useState('idle'); // idle | dropping | grabbing | returning | opening
   const [wonEvent, setWonEvent] = useState(null);
   const [wonColor, setWonColor] = useState('#f43f5e');
-  const [attempts, setAttempts] = useState(3);
+  const [_attempts, setAttempts] = useState(3);
   const [coinsWon, setCoinsWon] = useState(0);
 
   // Pre-generate 12 decorative capsules in the pit
@@ -85,7 +85,7 @@ export function EventClawMachine({ onSelectEvent, onClose }) {
                 spread: 70,
                 origin: { y: 0.6 }
               });
-            } catch (e) {}
+            } catch {}
           }, 700);
         }, 900);
       }, 700);

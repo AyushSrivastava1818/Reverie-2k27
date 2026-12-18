@@ -58,7 +58,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
       if (typeof localStorage !== 'undefined') {
         localStorage.setItem('reverie_skin', skinKey);
       }
-    } catch (e) {}
+    } catch {}
     this.setTexture(skinKey);
     this.createAnimations(this.scene, skinKey);
     this.anims.play(`${skinKey}-idle`, true);

@@ -39,6 +39,56 @@ function isWall(grid, col, row) {
   return grid[row]?.[c] === 1;
 }
 
+function createInitialState() {
+  const grid = BASE_MAP.map((r) => [...r]);
+  const walkableSpots = [
+    { col: 4, row: 1 }, { col: 16, row: 1 },
+    { col: 6, row: 3 }, { col: 14, row: 3 },
+    { col: 3, row: 7 }, { col: 17, row: 7 },
+    { col: 6, row: 9 }, { col: 14, row: 9 }
+  ];
+  const stations = festivalSchedule.slice(0, walkableSpots.length).map((ev, idx) => ({
+    ...ev,
+    col: walkableSpots[idx].col,
+    row: walkableSpots[idx].row,
+    collected: false
+  }));
+
+  let pelletsLeft = 0;
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      if (grid[r][c] === 0 || grid[r][c] === 2) pelletsLeft++;
+    }
+  }
+
+  return {
+    grid,
+    pelletsLeft,
+    stations,
+    pacman: {
+      col: 10,
+      row: 9,
+      x: 10 * TILE + TILE / 2,
+      y: 9 * TILE + TILE / 2,
+      dir: 'left',
+      nextDir: 'left',
+      speed: 2.8,
+      mouth: 0.25,
+      mouthDir: 1
+    },
+    ghosts: [
+      { name: 'Blinky', color: '#ef4444', col: 10, row: 6, x: 10 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'left', speed: 2.1 },
+      { name: 'Pinky', color: '#ec4899', col: 9, row: 6, x: 9 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'up', speed: 2.0 },
+      { name: 'Inky', color: '#06b6d4', col: 11, row: 6, x: 11 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'right', speed: 1.9 }
+    ],
+    frightUntil: 0,
+    score: 0,
+    lives: 3,
+    over: false,
+    won: false
+  };
+}
+
 export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSelectEvent }) {
   const canvasRef = useRef(null);
   const [score, setScore] = useState(0);
@@ -51,57 +101,10 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
   const [soundMuted, setSoundMuted] = useState(soundEngine.muted);
 
   const stateRef = useRef(null);
+  const rafRef = useRef(null);
 
   const initGameState = useCallback(() => {
-    const grid = BASE_MAP.map((r) => [...r]);
-    // Place up to 8 schedule event nodes on walkable tiles
-    const walkableSpots = [
-      { col: 4, row: 1 }, { col: 16, row: 1 },
-      { col: 6, row: 3 }, { col: 14, row: 3 },
-      { col: 3, row: 7 }, { col: 17, row: 7 },
-      { col: 6, row: 9 }, { col: 14, row: 9 }
-    ];
-    const stations = festivalSchedule.slice(0, walkableSpots.length).map((ev, idx) => ({
-      ...ev,
-      col: walkableSpots[idx].col,
-      row: walkableSpots[idx].row,
-      collected: false
-    }));
-
-    let pelletsLeft = 0;
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        if (grid[r][c] === 0 || grid[r][c] === 2) pelletsLeft++;
-      }
-    }
-
-    stateRef.current = {
-      grid,
-      pelletsLeft,
-      stations,
-      pacman: {
-        col: 10,
-        row: 9,
-        x: 10 * TILE + TILE / 2,
-        y: 9 * TILE + TILE / 2,
-        dir: 'left',
-        nextDir: 'left',
-        speed: 2.8,
-        mouth: 0.25,
-        mouthDir: 1
-      },
-      ghosts: [
-        { name: 'Blinky', color: '#ef4444', col: 10, row: 6, x: 10 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'left', speed: 2.1 },
-        { name: 'Pinky', color: '#ec4899', col: 9, row: 6, x: 9 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'up', speed: 2.0 },
-        { name: 'Inky', color: '#06b6d4', col: 11, row: 6, x: 11 * TILE + TILE / 2, y: 6 * TILE + TILE / 2, dir: 'right', speed: 1.9 }
-      ],
-      frightUntil: 0,
-      score: 0,
-      lives: 3,
-      over: false,
-      won: false
-    };
-
+    stateRef.current = createInitialState();
     setScore(0);
     setLives(3);
     setGameOver(false);
@@ -109,10 +112,6 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
     setPaused(false);
     setFrightTimer(0);
   }, []);
-
-  useEffect(() => {
-    initGameState();
-  }, [initGameState]);
 
   const setDirection = useCallback((dir) => {
     if (!stateRef.current) return;
@@ -147,8 +146,10 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (!stateRef.current) {
+      stateRef.current = createInitialState();
+    }
     const ctx = canvas.getContext('2d');
-    let rafId = null;
 
     const resetPositions = (st) => {
       st.pacman.x = 10 * TILE + TILE / 2;
@@ -225,7 +226,7 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
     const tick = () => {
       const st = stateRef.current;
       if (!st) {
-        rafId = requestAnimationFrame(tick);
+        rafRef.current = requestAnimationFrame(tick);
         return;
       }
 
@@ -398,11 +399,11 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
         ctx.fill();
       }
 
-      rafId = requestAnimationFrame(tick);
+      rafRef.current = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
   }, [paused]);
 
   const toggleSound = () => {

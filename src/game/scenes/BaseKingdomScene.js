@@ -466,7 +466,7 @@ export class BaseKingdomScene extends Phaser.Scene {
     capPlatform.refreshBody();
 
     // Bouncy feel when player lands on mushroom
-    this.physics.add.collider(this.player, capPlatform, (player, plat) => {
+    this.physics.add.collider(this.player, capPlatform, (player, _plat) => {
       if (player.body.touching.down && (this.keys.W.isDown || this.keys.SPACE.isDown || player.mobileInput.jump)) {
         player.setVelocityY(-660); // Spring jump!
         soundEngine.playJump();

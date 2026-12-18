@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { 
   X, Trophy, MapPin, Users, ExternalLink, Phone, ShieldCheck, 
-  Sparkles, CheckCircle2, ArrowLeft, Heart, Share2, Download, Image as ImageIcon
+  ArrowLeft, Heart, Share2, Download
 } from 'lucide-react';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { achievementSystem } from '../../game/systems/AchievementSystem';
 import { eventBus } from '../../game/EventBus';
 import { Tilt3DCard } from '../ThreeD/Tilt3DCard';
 
-export function EventModal({ event, onClose, onOpenGallery, isInGame = false }) {
+export function EventModal({ event, onClose, _onOpenGallery, isInGame = false }) {
   const [isFavorited, setIsFavorited] = useState(() => {
     try {
       const favs = JSON.parse(localStorage.getItem('reverie_favorites') || '[]');

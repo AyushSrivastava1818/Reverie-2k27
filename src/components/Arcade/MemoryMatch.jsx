@@ -72,7 +72,7 @@ export function MemoryMatch() {
             achievementSystem.addBonusCoins(15);
             try {
               confetti({ particleCount: 50, spread: 70, origin: { y: 0.4 } });
-            } catch (e) {}
+            } catch {}
           }
           return next;
         });

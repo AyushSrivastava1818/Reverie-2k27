@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  X, Calendar, Clock, MapPin, Radio, Bell, ArrowRight, 
-  ExternalLink, Sparkles, Filter, Flag, LayoutList, ChevronRight 
+  X, Calendar, MapPin, Radio, 
+  ExternalLink, Flag, LayoutList, ChevronRight 
 } from 'lucide-react';
-import { festivalAnnouncements, festivalSchedule } from '../../data/schedule';
+import { festivalSchedule } from '../../data/schedule';
 import { eventsData } from '../../data/events';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { eventBus } from '../../game/EventBus';

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { X, Info, HelpCircle, Users, Calendar, MapPin, Mail, Phone } from 'lucide-react';
 import { festivalAbout } from '../../data/statistics';
 import { contactPersons } from '../../data/contacts';
@@ -30,10 +30,6 @@ const FAQS = [
 
 export function AboutFaqModal({ initialTab = 'about', onClose, onNavigate }) {
   const [tab, setTab] = useState(initialTab || 'about');
-
-  useEffect(() => {
-    if (initialTab) setTab(initialTab);
-  }, [initialTab]);
 
   return (
     <div

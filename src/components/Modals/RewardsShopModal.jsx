@@ -129,7 +129,7 @@ export function RewardsShopModal({ onClose, onOpenWardrobe }) {
           origin: { y: 0.35 },
           colors: ['#fbbf24', '#f59e0b', '#ec4899', '#06b6d4']
         });
-      } catch (e) {}
+      } catch {}
     } else {
       soundEngine.playHit();
       alert(result.reason || 'Could not redeem reward');

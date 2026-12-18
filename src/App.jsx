@@ -236,7 +236,7 @@ export function App() {
               origin: { y: 0.25 },
               colors: ['#fbbf24', '#f59e0b', '#ec4899', '#06b6d4']
             });
-          } catch (e) {}
+          } catch {}
         }
         return next;
       });

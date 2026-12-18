@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { X, Map, Compass, Sparkles, ArrowRight, CheckCircle2, MapPin, Zap, ExternalLink, Radio } from 'lucide-react';
+import { X, Compass, Sparkles, ArrowRight, CheckCircle2, MapPin, Zap } from 'lucide-react';
 import { eventBus } from '../../game/EventBus';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { achievementSystem } from '../../game/systems/AchievementSystem';
 import { eventsData } from '../../data/events';
 import { Tilt3DCard } from '../ThreeD/Tilt3DCard';
 
-export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClose, onOpenDirectory, onSelectEvent }) {
+export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClose, _onOpenDirectory, onSelectEvent }) {
   const [selectedKingdomId, setSelectedKingdomId] = useState(currentZoneKey);
   const visitedZones = achievementSystem.state.visitedZones || ['StartingKingdomScene'];
 
@@ -105,16 +105,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
     onClose();
   };
 
-  const handleSelectEventDirect = (eventId) => {
-    const fullEvent = eventsData.find((e) => e.id === eventId);
-    if (fullEvent && onSelectEvent) {
-      soundEngine.playCoin();
-      onClose();
-      onSelectEvent(fullEvent);
-    }
-  };
-
-  return (
+    return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/90 backdrop-blur-md animate-fadeIn select-none">
       <div className="relative w-full max-w-6xl max-h-[96vh] flex flex-col bg-[#0b051c] border-2 border-purple-500/80 rounded-3xl shadow-[0_0_50px_rgba(168,85,247,0.35)] overflow-hidden">
         

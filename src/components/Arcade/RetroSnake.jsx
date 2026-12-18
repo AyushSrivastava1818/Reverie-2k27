@@ -12,7 +12,7 @@ export function RetroSnake() {
     { x: 10, y: 12 }
   ]);
   const [food, setFood] = useState({ x: 5, y: 5 });
-  const [direction, setDirection] = useState({ x: 0, y: -1 });
+  const [_direction, setDirection] = useState({ x: 0, y: -1 });
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [score, setScore] = useState(0);

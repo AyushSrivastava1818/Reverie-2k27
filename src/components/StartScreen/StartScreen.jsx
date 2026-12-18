@@ -24,7 +24,6 @@ export function StartScreen({
   onOpenLive,
   onOpenArcade
 }) {
-  const [muted, setMuted] = useState(soundEngine.muted);
   const containerRef = useRef(null);
 
   // Mathematical aspect-locked stage sizing (native 1952x1120 artwork ratio = 1.742857)

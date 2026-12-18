@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   X, Trophy, Users, GraduationCap, Cpu, Heart, Activity, 
-  Gamepad2, Coins, Compass, Sparkles, Award, Medal, CheckCircle2, Flame, Shield, ArrowRight
+  Gamepad2, Coins, Compass, Sparkles, Award, CheckCircle2, Flame
 } from 'lucide-react';
 import { festivalStats } from '../../data/statistics';
 import { achievementsList } from '../../data/achievements';

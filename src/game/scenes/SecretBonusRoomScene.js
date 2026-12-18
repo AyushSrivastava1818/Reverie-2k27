@@ -1,6 +1,5 @@
 import { BaseKingdomScene } from './BaseKingdomScene';
 import { achievementSystem } from '../systems/AchievementSystem';
-import { soundEngine } from '../systems/SoundEngine';
 
 export class SecretBonusRoomScene extends BaseKingdomScene {
   constructor() {

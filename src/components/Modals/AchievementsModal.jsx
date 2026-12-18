@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  X, Trophy, Award, CheckCircle2, Lock, Sparkles, Gift, 
+  X, Trophy, CheckCircle2, Gift, 
   ArrowRight, Shirt, Download, Stamp, User, Coins, MapPin, Compass, Flag, HelpCircle
 } from 'lucide-react';
 import { achievementsList } from '../../data/achievements';
@@ -58,7 +58,7 @@ const PASSPORT_STAMPS = [
   }
 ];
 
-export function AchievementsModal({ onClose, onOpenWardrobe, onOpenMap }) {
+export function AchievementsModal({ onClose, _onOpenWardrobe, _onOpenMap }) {
   const [activeTab, setActiveTab] = useState('all'); // 'all', 'quests', 'passport'
   const [attendeeName, setAttendeeName] = useState(() => {
     return localStorage.getItem('reverie_attendee_name') || 'Pixel Explorer';

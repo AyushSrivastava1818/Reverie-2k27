@@ -61,7 +61,7 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.13);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -89,7 +89,7 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.36);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -116,7 +116,7 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.31);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -141,7 +141,7 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.06);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -174,7 +174,7 @@ class SoundEngine {
         osc.start(startTime);
         osc.stop(startTime + 0.22);
       });
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -204,7 +204,7 @@ class SoundEngine {
         osc.start(startTime);
         osc.stop(startTime + 0.42);
       });
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -229,7 +229,7 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.05);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -256,7 +256,7 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.13);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -293,7 +293,7 @@ class SoundEngine {
 
       noise.start(now);
       noise.stop(now + 0.26);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -320,7 +320,7 @@ class SoundEngine {
 
       osc.start(now);
       osc.stop(now + 0.09);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -345,7 +345,7 @@ class SoundEngine {
         osc.start(start);
         osc.stop(start + 0.11);
       });
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -370,7 +370,7 @@ class SoundEngine {
         osc.start(start);
         osc.stop(start + 0.2);
       });
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -404,7 +404,7 @@ class SoundEngine {
 
         osc.start(now);
         osc.stop(now + 0.23);
-      } catch (e) {
+      } catch {
         // ignore
       }
 
