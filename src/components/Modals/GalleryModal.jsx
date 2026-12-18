@@ -67,7 +67,7 @@ export function GalleryModal({ onClose }) {
                 Gallery (Past Glimpses)
               </h2>
               <p className="font-body text-xs sm:text-sm text-purple-200 font-semibold mt-0.5">
-                REVERIE Archives • Verified photo captions pending
+                REVERIE Archives • Click any photo, then use ← / → arrow keys to navigate
               </p>
             </div>
           </div>
@@ -154,11 +154,11 @@ export function GalleryModal({ onClose }) {
               </button>
             </div>
 
-            <div className="relative w-full flex items-center justify-center gap-2 sm:gap-4">
+            <div className="relative w-full h-[68vh] sm:h-[72vh] flex items-center justify-center px-14 sm:px-16">
               <button
                 type="button"
                 onClick={showPrev}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-slate-900/90 hover:bg-purple-800 border border-purple-500/60 text-white cursor-pointer shrink-0"
+                className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-slate-900/95 hover:bg-purple-800 border border-purple-500/70 text-white cursor-pointer shadow-lg"
                 aria-label="Previous photo"
               >
                 <ChevronLeft size={22} />
@@ -167,18 +167,22 @@ export function GalleryModal({ onClose }) {
               <img
                 src={selectedPhoto.src}
                 alt={selectedPhoto.title}
-                className="max-h-[72vh] max-w-[calc(100%-7rem)] w-auto object-contain rounded-2xl border-2 border-cyan-400 shadow-2xl shadow-cyan-500/30"
+                className="max-h-full max-w-full w-auto h-auto object-contain rounded-2xl border-2 border-cyan-400 shadow-2xl shadow-cyan-500/30"
               />
 
               <button
                 type="button"
                 onClick={showNext}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-slate-900/90 hover:bg-purple-800 border border-purple-500/60 text-white cursor-pointer shrink-0"
+                className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-slate-900/95 hover:bg-purple-800 border border-purple-500/70 text-white cursor-pointer shadow-lg"
                 aria-label="Next photo"
               >
                 <ChevronRight size={22} />
               </button>
             </div>
+
+            <p className="mt-3 font-body text-xs sm:text-sm text-slate-300 text-center">
+              Use <span className="font-mono px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">←</span> / <span className="font-mono px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">→</span> arrow keys to navigate • <span className="font-mono px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">Esc</span> to close
+            </p>
           </div>
         </div>
       )}

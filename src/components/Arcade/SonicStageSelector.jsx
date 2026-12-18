@@ -40,6 +40,26 @@ export function SonicStageSelector({
     onSelectStage(next);
   };
 
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'a' || e.key === 'A') {
+        e.preventDefault();
+        soundEngine.playJump();
+        onSelectStage(currentStage > 1 ? currentStage - 1 : 4);
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'd' || e.key === 'D') {
+        e.preventDefault();
+        soundEngine.playJump();
+        onSelectStage(currentStage < 4 ? currentStage + 1 : 1);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onEnterActiveStage?.();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [currentStage, onSelectStage, onEnterActiveStage]);
+
   const activeStageObj = STAGES.find(s => s.id === currentStage) || STAGES[0];
 
   return (
@@ -354,8 +374,24 @@ export function SonicStageSelector({
           </div>
         </div>
 
-        {/* Bottom Control Row: D-PAD on Left + Action Buttons on Right */}
-        <div className="w-full flex items-center justify-between pt-1">
+        {/* Desktop Keyboard Hint Bar (Laptops & PCs) */}
+        <div className="hidden lg:flex items-center justify-between gap-3 pt-1 border-t border-white/10">
+          <div className="font-body text-xs text-slate-300 flex items-center gap-2 flex-wrap">
+            <span><kbd className="px-1.5 py-0.5 rounded bg-black/60 border border-purple-500/50 text-cyan-300 font-mono">← / →</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-black/60 border border-purple-500/50 text-cyan-300 font-mono">A / D</kbd> Switch Stage</span>
+            <span>•</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-black/60 border border-purple-500/50 text-yellow-300 font-mono">Enter</kbd> Open Stage</span>
+          </div>
+          <button
+            type="button"
+            onClick={onEnterActiveStage}
+            className="px-4 py-2 rounded-xl bg-gradient-to-b from-[#ec4899] to-[#be185d] border border-white/80 text-white font-display text-xs font-black uppercase tracking-wider cursor-pointer hover:scale-105 transition-transform shrink-0"
+          >
+            Enter Stage ➔
+          </button>
+        </div>
+
+        {/* Bottom Control Row: D-PAD on Left + Action Buttons on Right (Mobile & Tablet only) */}
+        <div className="flex lg:hidden w-full items-center justify-between pt-1">
           
           {/* 16-bit D-PAD */}
           <div className="relative w-20 h-20 flex items-center justify-center">

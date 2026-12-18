@@ -4,28 +4,33 @@ import { soundEngine } from '../../game/systems/SoundEngine';
 const RPG_FAQS = [
   {
     id: 1,
-    question: "WHAT IS REVERIE 2K27?",
-    answer: "REVERIE 2K27 is the annual flagship techno-cultural festival of IIIT Kota! An immersive convergence of 18 premier competitions, national hackathons, robotic wars, cultural spectacles and star pronites uniting collegiate innovators nationwide."
+    question: 'WHAT IS REVERIE 2K27?',
+    answer:
+      'REVERIE 2K27 is the annual techno-cultural festival of IIIT Kota! A 4-day convergence of 18 competitions, hackathons, robotics, cultural showcases, and live nights.'
   },
   {
     id: 2,
-    question: "HOW DO I REGISTER?",
-    answer: "Direct your parchment to Unstop! All flagship hackathons, coding contests, robo wars, and quizzes have active portals on Unstop. Simply select any event card in the Pixelverse to open its registration portal."
+    question: 'WHEN & WHERE IS IT?',
+    answer:
+      'Feb 18–21, 2027 (Thursday to Sunday) at the IIIT Kota Permanent Campus, Ranpur, Kota, Rajasthan — 325003.'
   },
   {
     id: 3,
-    question: "IS THERE A TICKET?",
-    answer: "General campus entry to festival exhibitions and spectator zones is 100% FREE for all verified students with valid college ID. Specific tournament slots (such as HackTheChain) have team registration allocations on Unstop."
+    question: 'HOW DO I REGISTER?',
+    answer:
+      'Registrations are currently marked "Registration Opening Soon". Official registration links will be published on each event card once live.'
   },
   {
     id: 4,
-    question: "WHERE IS THE VENUE?",
-    answer: "The mystical festival grounds are located at Indian Institute of Information Technology Kota (IIIT Kota Permanent Campus), Ranpur, Kota, Rajasthan - 325003. Transit assistance is coordinated from Kota Junction Railway Station."
+    question: 'WHO CAN PARTICIPATE?',
+    answer:
+      'Students from recognized colleges and universities across India are welcome to participate. Specific team sizes and eligibility rules are listed on each event page.'
   },
   {
     id: 5,
-    question: "WHAT ARE THE PRIZES?",
-    answer: "Individual event prize details are listed on each event card. Official 2K27 total prize pool announcements are pending confirmation."
+    question: 'WHAT ARE THE PRIZES?',
+    answer:
+      'Individual event prize details are listed on each event card. Official 2K27 total prize pool announcements are pending confirmation.'
   }
 ];
 
@@ -49,7 +54,7 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
         setIsTyping(false);
         clearInterval(timer);
       }
-    }, 18);
+    }, 16);
 
     return () => clearInterval(timer);
   }, [activeQuestionIndex, currentFaq.answer]);
@@ -65,7 +70,7 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
     soundEngine.playBlip();
     setDisplayedAnswer('');
     setIsTyping(true);
-    setActiveQuestionIndex(i => (i + 1) % RPG_FAQS.length);
+    setActiveQuestionIndex((i) => (i + 1) % RPG_FAQS.length);
   };
 
   return (
@@ -76,152 +81,159 @@ export function RpgFaqSanctuary({ onAdvanceStage, onClose, onBackToMap }) {
           setIsTyping(false);
         }
       }}
-      className="relative w-full h-full flex flex-col items-center justify-between p-3 sm:p-6 bg-gradient-to-b from-[#140828] via-[#0d051c] to-[#06020e] font-pixel text-white select-none overflow-y-auto"
+      className="relative w-full h-full flex flex-col items-center justify-between p-3 sm:p-5 bg-[radial-gradient(ellipse_at_top,_#220b45_0%,_#110624_55%,_#06020e_100%)] text-white select-none overflow-y-auto"
     >
-      
-      {/* ------------------------------------------------------------- */}
-      {/* HUGE 3D PIXEL HEADLINE: FAQ (Ref: 22.11.18.jpeg)              */}
-      {/* ------------------------------------------------------------- */}
-      <div className="flex items-center justify-between w-full max-w-4xl pt-1 pb-2 shrink-0">
+      {/* Subtle Arcane Grid Backdrop */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-20"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(168,85,247,0.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(168,85,247,0.25) 1px, transparent 1px)',
+          backgroundSize: '32px 32px'
+        }}
+      />
+
+      {/* TOP BAR */}
+      <div className="relative z-10 flex items-center justify-between w-full max-w-4xl pb-2 shrink-0">
         <div>
           {onBackToMap && (
             <button
+              type="button"
               onClick={onBackToMap}
-              className="px-3 py-1.5 rounded-xl bg-purple-950 border border-purple-400 text-yellow-300 text-[8px] sm:text-[9px] font-black cursor-pointer hover:bg-purple-900"
+              className="px-3 py-2 min-h-[38px] rounded-xl bg-purple-950/90 border border-purple-400 text-yellow-300 font-display text-xs font-black cursor-pointer hover:bg-purple-900"
             >
-              ← WORLD MAP
+              ← STAGE MAP
             </button>
           )}
         </div>
-        <h1 className="font-pixel text-5xl sm:text-7xl font-black text-[#22d3ee] tracking-widest drop-shadow-[5px_5px_0_#7c3aed]">
-          FAQ
+        <h1 className="font-display text-3xl sm:text-5xl font-black text-cyan-300 tracking-widest drop-shadow-[0_4px_0_#6d28d9]">
+          FAQ ORACLE
         </h1>
         {onClose ? (
           <button
+            type="button"
             onClick={onClose}
-            className="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-[9px] font-black cursor-pointer"
+            className="min-w-[38px] min-h-[38px] px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-display text-xs font-black cursor-pointer"
+            aria-label="Close FAQ"
           >
             ✕
           </button>
-        ) : <div className="w-10" />}
+        ) : (
+          <div className="w-10" />
+        )}
       </div>
 
-      {/* ------------------------------------------------------------- */}
-      {/* ORNATE GOLDEN PIXEL RPG DIALOGUE FRAME (Ref: 22.11.18.jpeg)    */}
-      {/* ------------------------------------------------------------- */}
-      <div className="relative w-full max-w-4xl bg-[#170a2c] rounded-2xl border-4 border-[#f59e0b] shadow-[0_0_50px_rgba(245,158,11,0.6)] p-5 sm:p-7 flex flex-col justify-between my-auto">
-        
-        {/* Ornate Gold Filigree Corner Brackets */}
-        <div className="absolute top-1 left-1 w-4 h-4 border-t-3 border-l-3 border-yellow-300 pointer-events-none" />
-        <div className="absolute top-1 right-1 w-4 h-4 border-t-3 border-r-3 border-yellow-300 pointer-events-none" />
-        <div className="absolute bottom-1 left-1 w-4 h-4 border-b-3 border-l-3 border-yellow-300 pointer-events-none" />
-        <div className="absolute bottom-1 right-1 w-4 h-4 border-b-3 border-r-3 border-yellow-300 pointer-events-none" />
-        
-        {/* Top Half: Wizard (Left) & Question Menu (Right) */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center mb-5">
-          
-          {/* Left: Game Master Pixel Wizard with Glowing Staff */}
-          <div className="sm:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-[#230f42] border-3 border-[#fbbf24] shadow-inner">
-            {/* Title Badge: GAME MASTER */}
-            <div className="px-4 py-1.5 rounded-md bg-[#2e1065] border-2 border-pink-400 text-pink-300 text-[10px] font-black tracking-widest uppercase mb-3 shadow-[0_0_10px_rgba(244,114,182,0.5)]">
-              GAME MASTER
+      {/* ORNATE GOLDEN RPG DIALOGUE FRAME */}
+      <div className="relative z-10 w-full max-w-4xl bg-[#15082a]/95 rounded-2xl border-3 border-amber-400 shadow-[0_0_45px_rgba(245,158,11,0.4)] p-4 sm:p-6 flex flex-col gap-4 my-auto">
+        {/* Corner Accents */}
+        <div className="absolute top-1.5 left-1.5 w-3.5 h-3.5 border-t-2 border-l-2 border-yellow-200 pointer-events-none" />
+        <div className="absolute top-1.5 right-1.5 w-3.5 h-3.5 border-t-2 border-r-2 border-yellow-200 pointer-events-none" />
+        <div className="absolute bottom-1.5 left-1.5 w-3.5 h-3.5 border-b-2 border-l-2 border-yellow-200 pointer-events-none" />
+        <div className="absolute bottom-1.5 right-1.5 w-3.5 h-3.5 border-b-2 border-r-2 border-yellow-200 pointer-events-none" />
+
+        {/* Top Half: Oracle Character + Question Selector */}
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+          {/* Left: Oracle Sanctuary Frame */}
+          <div className="sm:col-span-5 relative flex flex-col items-center justify-center p-4 rounded-2xl bg-[radial-gradient(circle_at_center,_#3b1578_0%,_#1e0b3b_70%)] border-2 border-amber-400/80 shadow-inner overflow-hidden">
+            <div className="px-3.5 py-1 rounded-full bg-purple-950/90 border border-pink-400 text-pink-200 font-display text-xs font-black tracking-widest uppercase mb-2 shadow-[0_0_12px_rgba(244,114,182,0.5)]">
+              FESTIVAL ORACLE
             </div>
 
-            {/* Pixel Wizard Character (Authentic 16-bit RPG Sprite) */}
-            <div className="relative w-36 h-40 flex items-center justify-center">
-              <svg width="100" height="120" viewBox="0 0 54 66" className="filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
-                {/* Magic Staff with glowing Cyan Orb */}
-                <rect x="7" y="10" width="3" height="52" rx="1.5" fill="#78350f" stroke="#451a03" strokeWidth="0.5" />
-                <circle cx="8.5" cy="8" r="6" fill="#22d3ee" className="animate-pulse" />
-                <circle cx="8.5" cy="8" r="3" fill="#ffffff" />
-                <circle cx="8.5" cy="8" r="9" fill="none" stroke="#67e8f9" strokeWidth="1" strokeDasharray="3,3" className="animate-spin" />
-
-                {/* Sorcerer Pointed Hood */}
-                <polygon points="18,22 32,2 42,24" fill="#581c87" stroke="#3b0764" strokeWidth="1" />
-                <polygon points="26,6 30,2 34,7" fill="#6b21a8" />
-                <path d="M 17 22 Q 30 18 43 22 L 41 26 Q 30 22 19 26 Z" fill="#9333ea" />
-
-                {/* Face & Eyes */}
-                <rect x="23" y="22" width="14" height="10" rx="2" fill="#fed7aa" />
-                <rect x="25" y="24" width="3" height="2" fill="#1e1b4b" />
-                <rect x="32" y="24" width="3" height="2" fill="#1e1b4b" />
-                <rect x="29" y="26" width="2" height="3" fill="#fca5a5" />
-
-                {/* Long Flowing White Beard & Mustache */}
-                <polygon points="20,28 40,28 35,46 30,50 25,46" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="0.5" />
-                <polygon points="22,28 38,28 30,34" fill="#e2e8f0" />
-
-                {/* Royal Robes with Gold Trim */}
-                <polygon points="18,34 42,34 48,64 12,64" fill="#4c1d95" stroke="#2e1065" strokeWidth="1" />
-                <rect x="28" y="34" width="4" height="30" fill="#facc15" />
-                <polygon points="14,36 8,46 16,46" fill="#581c87" />
-                <circle cx="10" cy="46" r="3" fill="#fed7aa" />
-                <polygon points="44,36 50,46 42,46" fill="#581c87" />
-                <circle cx="48" cy="46" r="3" fill="#fed7aa" />
+            {/* Enhanced Pixel-Art Oracle with Arcane Halo & Floating Staff */}
+            <div className="relative w-36 h-36 flex items-center justify-center">
+              <div className="absolute w-28 h-28 rounded-full bg-cyan-500/15 blur-xl pointer-events-none" />
+              <svg width="112" height="126" viewBox="0 0 64 72" className="filter drop-shadow-[0_6px_14px_rgba(0,0,0,0.85)]">
+                {/* Arcane Halo Ring */}
+                <circle cx="34" cy="36" r="26" fill="none" stroke="#a855f7" strokeWidth="1" strokeDasharray="4 4" opacity="0.55" />
+                {/* Magic Staff */}
+                <rect x="8" y="14" width="4" height="52" rx="2" fill="#92400e" stroke="#451a03" strokeWidth="1" />
+                <circle cx="10" cy="11" r="7" fill="#06b6d4" opacity="0.35" />
+                <circle cx="10" cy="11" r="5" fill="#22d3ee" />
+                <circle cx="10" cy="11" r="2.2" fill="#ffffff" />
+                {/* Hat */}
+                <polygon points="20,24 36,3 48,24" fill="#6d28d9" stroke="#3b0764" strokeWidth="1.2" />
+                <polygon points="30,8 36,3 40,9" fill="#a855f7" />
+                <ellipse cx="34" cy="24" rx="16" ry="4" fill="#7c3aed" stroke="#fbbf24" strokeWidth="1" />
+                {/* Face & Glowing Eyes */}
+                <rect x="26" y="25" width="16" height="11" rx="2" fill="#fed7aa" />
+                <rect x="29" y="28" width="3" height="3" rx="0.5" fill="#22d3ee" />
+                <rect x="36" y="28" width="3" height="3" rx="0.5" fill="#22d3ee" />
+                {/* Beard */}
+                <polygon points="24,33 44,33 39,50 34,54 29,50" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="0.6" />
+                {/* Robes & Gold Trim */}
+                <polygon points="21,38 47,38 54,68 14,68" fill="#4c1d95" stroke="#2e1065" strokeWidth="1.2" />
+                <rect x="32" y="38" width="4" height="30" fill="#fbbf24" />
+                <polygon points="18,41 11,50 19,50" fill="#6d28d9" />
+                <circle cx="12" cy="50" r="3" fill="#fed7aa" />
+                <polygon points="50,41 57,50 49,50" fill="#6d28d9" />
+                <circle cx="55" cy="50" r="3" fill="#fed7aa" />
               </svg>
             </div>
           </div>
 
-          {/* Right: Select A Question Menu */}
-          <div className="sm:col-span-7 flex flex-col justify-between space-y-2.5">
-            <span className="text-xs sm:text-sm text-yellow-300 font-black tracking-wider uppercase mb-1 drop-shadow">
-              SELECT A QUESTION:
+          {/* Right: Question Menu */}
+          <div className="sm:col-span-7 flex flex-col justify-center space-y-2">
+            <span className="font-display text-xs sm:text-sm text-yellow-300 font-black tracking-wider uppercase mb-1">
+              Select a Question:
             </span>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               {RPG_FAQS.map((faq, idx) => {
                 const isSelected = activeQuestionIndex === idx;
-
                 return (
-                  <div
+                  <button
                     key={faq.id}
+                    type="button"
                     onClick={() => selectQuestion(idx)}
-                    className={`cursor-pointer p-2 rounded-lg transition-all text-[10px] sm:text-[11px] tracking-wider uppercase font-bold flex items-center gap-2 ${
+                    className={`w-full text-left cursor-pointer px-3 py-2.5 rounded-xl transition-all font-display text-xs sm:text-sm font-bold flex items-center gap-2 ${
                       isSelected
-                        ? 'text-yellow-300 bg-yellow-400/10 border border-yellow-400/60 drop-shadow-[0_0_8px_#facc15]'
-                        : 'text-slate-300 hover:text-white hover:translate-x-1'
+                        ? 'text-yellow-200 bg-yellow-400/15 border border-yellow-400/80 shadow-[0_0_12px_rgba(250,204,21,0.25)]'
+                        : 'text-slate-200 hover:text-white hover:bg-purple-900/40 border border-transparent'
                     }`}
                   >
-                    {isSelected && <span className="text-yellow-400 text-xs">▶</span>}
-                    <span className="truncate">{faq.question}</span>
-                  </div>
+                    <span className={`text-xs ${isSelected ? 'text-yellow-400' : 'text-purple-400'}`}>
+                      {isSelected ? '▶' : '•'}
+                    </span>
+                    <span>{faq.question}</span>
+                  </button>
                 );
               })}
             </div>
           </div>
         </div>
 
-        {/* Bottom Half: Typewriter Speech Bubble Box */}
-        <div className="relative w-full rounded-xl bg-[#090314] border-3 border-[#fbbf24] p-4 sm:p-5 min-h-27.5` flex flex-col justify-between shadow-inner">
-          <p className="text-[11px] sm:text-xs text-slate-100 font-pixel leading-relaxed">
-            "{displayedAnswer}"
-            {isTyping && <span className="inline-block w-2 h-4 bg-cyan-400 ml-1 animate-pulse" />}
+        {/* Bottom Half: Readable Speech Box */}
+        <div className="relative w-full rounded-xl bg-[#090314] border-2 border-amber-400 p-4 sm:p-5 min-h-[96px] flex flex-col justify-between shadow-inner">
+          <p className="text-sm sm:text-base text-slate-100 font-body font-medium leading-relaxed">
+            &ldquo;{displayedAnswer}&rdquo;
+            {isTyping && <span className="inline-block w-2 h-4 bg-cyan-400 ml-1 animate-pulse align-middle" />}
           </p>
-
-          {/* Bouncing down arrow indicator */}
-          <div className="self-end text-sm text-yellow-300 animate-bounce mt-2">
-            ▼
+          <div className="flex items-center justify-between text-xs text-slate-400 mt-2">
+            <span>{isTyping ? 'Click anywhere to skip typing' : 'Answer complete'}</span>
+            <span className="text-yellow-300 font-bold">▼</span>
           </div>
         </div>
       </div>
 
-      {/* ------------------------------------------------------------- */}
-      {/* BOTTOM CONSOLE: YELLOW SELECT & PINK NEXT (Ref: 22.11.18.jpeg) */}
-      {/* ------------------------------------------------------------- */}
-      <div className="flex items-center justify-center gap-5 py-3 shrink-0">
+      {/* BOTTOM ACTION BAR */}
+      <div className="relative z-10 flex items-center justify-center gap-4 pt-3 pb-1 shrink-0">
         <button
+          type="button"
           onClick={handleNextQuestion}
-          className="px-8 py-3 rounded-xl `bg-gradient-to-b` from-[#facc15] to-[#ca8a04] border-3 border-[#fef08a] text-black font-pixel text-xs sm:text-sm font-black uppercase tracking-widest shadow-[0_5px_0_#78350f] hover:scale-105 active:translate-y-1 active:shadow-none cursor-pointer transition-transform"
+          className="px-6 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-b from-yellow-400 to-amber-500 border-2 border-yellow-200 text-slate-950 font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#78350f] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
         >
-          SELECT
+          Next Question
         </button>
 
-        <button
-          onClick={onAdvanceStage}
-          className="px-10 py-3 rounded-xl bg-gradient-to-b` from-[#ec4899] to-[#be185d] border-3 border-[#fbcfe8] text-white font-pixel text-xs sm:text-sm font-black uppercase tracking-widest shadow-[0_5px_0_#831843] hover:scale-105 active:translate-y-1 active:shadow-none cursor-pointer transition-transform"
-        >
-          NEXT
-        </button>
+        {onAdvanceStage && (
+          <button
+            type="button"
+            onClick={onAdvanceStage}
+            className="px-6 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-b from-pink-500 to-rose-600 border-2 border-pink-300 text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_4px_0_#831843] hover:brightness-110 active:translate-y-0.5 cursor-pointer transition"
+          >
+            Next Stage ➔
+          </button>
+        )}
       </div>
     </div>
   );
