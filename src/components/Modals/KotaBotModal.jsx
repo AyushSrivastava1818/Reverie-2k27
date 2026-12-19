@@ -156,7 +156,7 @@ export function KotaBotModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn select-none">
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#0b061a] border-2 border-cyan-400 rounded-3xl shadow-2xl shadow-cyan-500/25 overflow-hidden">
+      <div className="relative w-full max-w-4xl max-h-[92vh] max-h-[92dvh] flex flex-col bg-[#0b061a] border-2 border-cyan-400 rounded-3xl shadow-2xl shadow-cyan-500/25 overflow-hidden">
         
         {/* Header */}
         <div className="flex items-center justify-between p-4 sm:p-6 border-b border-purple-900/60 bg-linear-to-r from-[#140b2e] via-[#0d0720] to-[#140b2e]">
@@ -197,7 +197,7 @@ export function KotaBotModal({
         </div>
 
         {/* Content Area */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col md:flex-row gap-5">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 flex flex-col md:flex-row gap-5">
           {/* Topic Navigation Sidebar */}
           <div className="flex md:flex-col gap-2 overflow-x-auto md:overflow-visible md:w-64 shrink-0 pb-1 md:pb-0">
             {topics.map(t => {

@@ -111,7 +111,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
 
     return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/90 backdrop-blur-md animate-fadeIn select-none">
-      <div className="relative w-full max-w-6xl max-h-[96vh] flex flex-col bg-[#0b051c] border-2 border-purple-500/80 rounded-3xl shadow-[0_0_50px_rgba(168,85,247,0.35)] overflow-hidden">
+      <div className="relative w-full max-w-6xl max-h-[96vh] max-h-[96dvh] flex flex-col bg-[#0b051c] border-2 border-purple-500/80 rounded-3xl shadow-[0_0_50px_rgba(168,85,247,0.35)] overflow-hidden">
         
         {/* ========================================================================= */}
         {/* TOP BAR: Logo, Title, Kingdoms Explored & Close [X]                       */}
@@ -154,7 +154,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
         </div>
 
         {/* Unified scrollable body on mobile (< lg); split scroll+footer on desktop (lg+) */}
-        <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden flex flex-col">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain lg:overflow-hidden flex flex-col">
 
         {/* ========================================================================= */}
         {/* MAIN VISUAL: 5 FLOATING ISLANDS RESPONSIVE GRID (ZERO OVERLAP)            */}
@@ -175,10 +175,13 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
           {/* Glowing Full Moon in Top-Right */}
           <div className="absolute top-6 right-12 w-16 h-16 rounded-full bg-linear-to-br from-purple-200 via-pink-300 to-indigo-900 opacity-60 shadow-[0_0_30px_rgba(236,72,153,0.3)] pointer-events-none" />
 
-          {/* Cityscape Glow Silhouette on Horizon */}
-          <div 
-            className="absolute bottom-0 inset-x-0 h-28 bg-repeat-x bg-bottom opacity-20 pointer-events-none"
-            style={{ backgroundImage: `url('/assets/backgrounds/bg_skyline.png')` }}
+          {/* Horizon Atmospheric Glow & Pixel Silhouette */}
+          <div
+            className="absolute bottom-0 inset-x-0 h-28 opacity-40 pointer-events-none"
+            style={{
+              backgroundImage:
+                'linear-gradient(to top, rgba(88, 28, 135, 0.55) 0%, rgba(15, 11, 30, 0) 100%), repeating-linear-gradient(90deg, rgba(168, 85, 247, 0.16) 0 18px, transparent 18px 26px, rgba(6, 182, 212, 0.12) 26px 40px, transparent 40px 56px)'
+            }}
           />
 
           {/* SVG Glowing Warp Energy Conduits Connecting the Islands */}

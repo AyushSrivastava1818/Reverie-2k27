@@ -43,7 +43,7 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 bg-black/90 backdrop-blur-lg">
-      <div className="relative w-[96vw] max-w-5xl h-[90vh] flex flex-col bg-[#080514] border-2 sm:border-3 border-purple-500 rounded-2xl shadow-2xl shadow-purple-500/25 overflow-hidden">
+      <div className="relative w-[96vw] max-w-5xl h-[90vh] h-[90dvh] flex flex-col bg-[#080514] border-2 sm:border-3 border-purple-500 rounded-2xl shadow-2xl shadow-purple-500/25 overflow-hidden">
         {/* Header with REVERIE Brand */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 p-4 sm:p-6 border-b border-purple-900/60 bg-[#120826] shrink-0">
           <div className="space-y-1 min-w-0">
@@ -146,7 +146,7 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
         </div>
 
         {/* Events Grid */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-7">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-7">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredEvents.map((ev) => (
               <div 

@@ -69,7 +69,7 @@ export function SponsorsModal({ onClose, initialTab = 'directory' }) {
               onAdvanceStage={() => setViewMode('perks')}
             />
           ) : (
-            <div className="w-full h-full p-4 sm:p-8 overflow-y-auto bg-linear-to-b from-[#090516] to-[#04020a] text-white space-y-8">
+            <div className="w-full h-full p-4 sm:p-8 overflow-y-auto overscroll-contain bg-linear-to-b from-[#090516] to-[#04020a] text-white space-y-8">
               {/* Header */}
               <div className="text-center space-y-2">
                 <h2 className="font-display text-xl sm:text-3xl text-yellow-400 font-black uppercase tracking-wider">
@@ -164,7 +164,7 @@ export function SponsorsModal({ onClose, initialTab = 'directory' }) {
                       className="p-4 bg-[#120a2e] border border-purple-800/70 hover:border-cyan-400 rounded-2xl flex items-start gap-3.5 transition group"
                     >
                       <div className="w-12 h-12 rounded-xl bg-white/95 p-1.5 flex items-center justify-center shrink-0">
-                        <img src={sp.logo} alt={sp.name} className="max-w-full max-h-full object-contain" loading="lazy" />
+                        <img src={sp.logo} alt={sp.name} className="max-w-full max-h-full object-contain" loading="lazy" decoding="async" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">

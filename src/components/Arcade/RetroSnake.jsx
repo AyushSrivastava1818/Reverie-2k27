@@ -1,37 +1,65 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Play, RotateCcw, Pause, Trophy, Coins, ArrowUp, ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
+import { RotateCcw, Coins, ArrowUp, ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { achievementSystem } from '../../game/systems/AchievementSystem';
 
 const GRID_SIZE = 20;
+const STEP_MS = 110;
+
+function spawnFoodExcluding(currentSnake) {
+  let newFood = null;
+  let guard = 0;
+  while (
+    (!newFood || currentSnake.some((seg) => seg.x === newFood.x && seg.y === newFood.y)) &&
+    guard < 400
+  ) {
+    newFood = {
+      x: Math.floor(Math.random() * GRID_SIZE),
+      y: Math.floor(Math.random() * GRID_SIZE)
+    };
+    guard++;
+  }
+  return newFood || { x: 5, y: 5 };
+}
+
+function readSavedHigh() {
+  try {
+    const saved = localStorage.getItem('reverie_snake_high');
+    return saved ? parseInt(saved, 10) || 0 : 0;
+  } catch {
+    return 0;
+  }
+}
 
 export function RetroSnake() {
-  const [snake, setSnake] = useState([
+  const initialSnake = [
     { x: 10, y: 10 },
     { x: 10, y: 11 },
     { x: 10, y: 12 }
-  ]);
-  const [food, setFood] = useState({ x: 5, y: 5 });
-  const [_direction, setDirection] = useState({ x: 0, y: -1 });
-  const [isPlaying, setIsPlaying] = useState(false);
+  ];
+
+  const [snake, setSnake] = useState(initialSnake);
+  const [food, setFood] = useState(() => spawnFoodExcluding(initialSnake));
+  const [isPlaying, setIsPlaying] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
   const [score, setScore] = useState(0);
-  const [highScore, setHighScore] = useState(0);
+  const [highScore, setHighScore] = useState(readSavedHigh);
   const [gameOver, setGameOver] = useState(false);
   const [coinsEarned, setCoinsEarned] = useState(0);
 
-  const dirRef = useRef({ x: 0, y: -1 });
+  const stateRef = useRef({
+    snake: initialSnake,
+    food: { x: 5, y: 5 },
+    dir: { x: 0, y: -1 },
+    dirQueue: [],
+    score: 0,
+    highScore: readSavedHigh(),
+    coinsEarned: 0
+  });
 
-  const spawnFood = useCallback((currentSnake) => {
-    let newFood;
-    while (!newFood || currentSnake.some(seg => seg.x === newFood.x && seg.y === newFood.y)) {
-      newFood = {
-        x: Math.floor(Math.random() * GRID_SIZE),
-        y: Math.floor(Math.random() * GRID_SIZE)
-      };
-    }
-    return newFood;
-  }, []);
+  useEffect(() => {
+    stateRef.current.food = food;
+  }, []); // sync initial generated food once
 
   const startGame = useCallback(() => {
     soundEngine.playBlip();
@@ -40,87 +68,117 @@ export function RetroSnake() {
       { x: 10, y: 11 },
       { x: 10, y: 12 }
     ];
+    const nextFood = spawnFoodExcluding(initSnake);
+    const st = stateRef.current;
+    st.snake = initSnake;
+    st.food = nextFood;
+    st.dir = { x: 0, y: -1 };
+    st.dirQueue = [];
+    st.score = 0;
+    st.coinsEarned = 0;
+
     setSnake(initSnake);
-    setFood(spawnFood(initSnake));
-    setDirection({ x: 0, y: -1 });
-    dirRef.current = { x: 0, y: -1 };
+    setFood(nextFood);
     setScore(0);
     setCoinsEarned(0);
     setGameOver(false);
     setIsPaused(false);
     setIsPlaying(true);
-  }, [spawnFood]);
+  }, []);
 
-  useEffect(() => {
-    const saved = localStorage.getItem('reverie_snake_high');
-    if (saved) setHighScore(parseInt(saved, 10) || 0);
-    startGame();
-  }, [startGame]);
-
-  const changeDirection = (newDir) => {
-    // Prevent 180-degree instant reversal
-    if (newDir.x !== 0 && dirRef.current.x !== 0) return;
-    if (newDir.y !== 0 && dirRef.current.y !== 0) return;
-    dirRef.current = newDir;
-    setDirection(newDir);
-    soundEngine.playBlip();
-  };
+  const changeDirection = useCallback((newDir) => {
+    const st = stateRef.current;
+    const lastPlanned = st.dirQueue.length > 0 ? st.dirQueue[st.dirQueue.length - 1] : st.dir;
+    if (newDir.x === lastPlanned.x && newDir.y === lastPlanned.y) return;
+    if (newDir.x !== 0 && lastPlanned.x !== 0) return;
+    if (newDir.y !== 0 && lastPlanned.y !== 0) return;
+    if (st.dirQueue.length < 2) {
+      st.dirQueue.push(newDir);
+      soundEngine.playBlip();
+    }
+  }, []);
 
   useEffect(() => {
     if (!isPlaying || isPaused || gameOver) return;
 
-    const interval = setInterval(() => {
-      setSnake(prevSnake => {
-        const head = { ...prevSnake[0] };
-        head.x += dirRef.current.x;
-        head.y += dirRef.current.y;
+    let rafId = null;
+    let lastTs = 0;
+    let accMs = 0;
 
-        // Wall collision
-        if (head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE) {
+    const tick = (ts) => {
+      const dt = lastTs ? Math.min(ts - lastTs, 100) : STEP_MS;
+      lastTs = ts;
+      accMs += dt;
+
+      if (accMs >= STEP_MS) {
+        accMs -= STEP_MS;
+        const st = stateRef.current;
+        if (st.dirQueue.length > 0) {
+          st.dir = st.dirQueue.shift();
+        }
+
+        const head = {
+          x: st.snake[0].x + st.dir.x,
+          y: st.snake[0].y + st.dir.y
+        };
+
+        const hitWall = head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE;
+        const ateFood = head.x === st.food.x && head.y === st.food.y;
+        const bodyToCheck = ateFood ? st.snake : st.snake.slice(0, -1);
+        const hitSelf = bodyToCheck.some((seg) => seg.x === head.x && seg.y === head.y);
+
+        if (hitWall || hitSelf) {
           soundEngine.playDefeat();
           setGameOver(true);
           setIsPlaying(false);
-          return prevSnake;
+          return;
         }
 
-        // Self collision
-        if (prevSnake.some(seg => seg.x === head.x && seg.y === head.y)) {
-          soundEngine.playDefeat();
-          setGameOver(true);
-          setIsPlaying(false);
-          return prevSnake;
-        }
-
-        const newSnake = [head, ...prevSnake];
-
-        // Eat food
-        if (head.x === food.x && head.y === food.y) {
+        const newSnake = [head, ...st.snake];
+        if (ateFood) {
           soundEngine.playCoin();
-          setScore(s => {
-            const next = s + 10;
-            if (next > highScore) {
-              setHighScore(next);
-              localStorage.setItem('reverie_snake_high', next.toString());
-            }
-            return next;
-          });
-          setCoinsEarned(c => c + 1);
+          st.score += 10;
+          st.coinsEarned += 1;
+          st.food = spawnFoodExcluding(newSnake);
+          st.snake = newSnake;
+
+          setScore(st.score);
+          setCoinsEarned(st.coinsEarned);
+          setFood(st.food);
+          setSnake(newSnake);
           achievementSystem.addBonusCoins(1);
-          setFood(spawnFood(newSnake));
+
+          if (st.score > st.highScore) {
+            st.highScore = st.score;
+            setHighScore(st.score);
+            try {
+              localStorage.setItem('reverie_snake_high', String(st.score));
+            } catch {}
+          }
         } else {
           newSnake.pop();
+          st.snake = newSnake;
+          setSnake(newSnake);
         }
+      }
 
-        return newSnake;
-      });
-    }, 110);
+      rafId = requestAnimationFrame(tick);
+    };
 
-    return () => clearInterval(interval);
-  }, [isPlaying, isPaused, gameOver, food, highScore, spawnFood]);
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [isPlaying, isPaused, gameOver]);
 
   // Keyboard controls
   useEffect(() => {
     const handleKeyDown = (e) => {
+      if (gameOver && (e.key === ' ' || e.key === 'Enter')) {
+        e.preventDefault();
+        startGame();
+        return;
+      }
       if (!isPlaying || gameOver) return;
       if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
         e.preventDefault();
@@ -135,12 +193,12 @@ export function RetroSnake() {
         e.preventDefault();
         changeDirection({ x: 1, y: 0 });
       } else if (e.key === 'p' || e.key === 'P') {
-        setIsPaused(p => !p);
+        setIsPaused((p) => !p);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isPlaying, gameOver]);
+  }, [isPlaying, gameOver, changeDirection, startGame]);
 
   return (
     <div className="flex flex-col items-center w-full h-full text-white select-none">
@@ -163,7 +221,7 @@ export function RetroSnake() {
 
       {/* Main Grid Board */}
       <div className="relative w-full flex-1 p-3 bg-[#070313] flex items-center justify-center overflow-hidden">
-        <div 
+        <div
           className="relative bg-[#0c051f] border-2 border-purple-800 rounded-xl overflow-hidden grid"
           style={{
             width: '280px',
@@ -186,8 +244,8 @@ export function RetroSnake() {
             <div
               key={idx}
               className={`rounded-xs ${
-                idx === 0 
-                  ? 'bg-yellow-400 shadow-sm shadow-yellow-400' 
+                idx === 0
+                  ? 'bg-yellow-400 shadow-sm shadow-yellow-400'
                   : 'bg-emerald-400 border border-[#0c051f]'
               }`}
               style={{
@@ -239,28 +297,36 @@ export function RetroSnake() {
       {/* Mobile Virtual D-Pad */}
       <div className="w-full p-2.5 bg-[#0f0724] border-t border-purple-800 flex items-center justify-center gap-2">
         <button
-          onClick={() => changeDirection({ x: -1, y: 0 })}
-          className="w-12 h-10 rounded-xl bg-purple-900 border border-purple-600 text-white font-bold active:scale-95 flex items-center justify-center"
+          type="button"
+          onPointerDown={(e) => { e.preventDefault(); changeDirection({ x: -1, y: 0 }); }}
+          className="w-12 h-10 rounded-xl bg-purple-900 border border-purple-600 text-white font-bold active:scale-95 flex items-center justify-center cursor-pointer"
+          aria-label="Move Left"
         >
           <ArrowLeft size={16} />
         </button>
         <div className="flex flex-col gap-1.5">
           <button
-            onClick={() => changeDirection({ x: 0, y: -1 })}
-            className="w-12 h-9 rounded-xl bg-purple-900 border border-purple-600 text-white font-bold active:scale-95 flex items-center justify-center"
+            type="button"
+            onPointerDown={(e) => { e.preventDefault(); changeDirection({ x: 0, y: -1 }); }}
+            className="w-12 h-9 rounded-xl bg-purple-900 border border-purple-600 text-white font-bold active:scale-95 flex items-center justify-center cursor-pointer"
+            aria-label="Move Up"
           >
             <ArrowUp size={16} />
           </button>
           <button
-            onClick={() => changeDirection({ x: 0, y: 1 })}
-            className="w-12 h-9 rounded-xl bg-purple-900 border border-purple-600 text-white font-bold active:scale-95 flex items-center justify-center"
+            type="button"
+            onPointerDown={(e) => { e.preventDefault(); changeDirection({ x: 0, y: 1 }); }}
+            className="w-12 h-9 rounded-xl bg-purple-900 border border-purple-600 text-white font-bold active:scale-95 flex items-center justify-center cursor-pointer"
+            aria-label="Move Down"
           >
             <ArrowDown size={16} />
           </button>
         </div>
         <button
-          onClick={() => changeDirection({ x: 1, y: 0 })}
-          className="w-12 h-10 rounded-xl bg-purple-900 border border-purple-600 text-white font-bold active:scale-95 flex items-center justify-center"
+          type="button"
+          onPointerDown={(e) => { e.preventDefault(); changeDirection({ x: 1, y: 0 }); }}
+          className="w-12 h-10 rounded-xl bg-purple-900 border border-purple-600 text-white font-bold active:scale-95 flex items-center justify-center cursor-pointer"
+          aria-label="Move Right"
         >
           <ArrowRight size={16} />
         </button>
@@ -268,4 +334,3 @@ export function RetroSnake() {
     </div>
   );
 }
-

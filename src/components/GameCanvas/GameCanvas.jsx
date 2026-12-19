@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Phaser from 'phaser';
 import { createGameConfig } from '../../game/GameConfig';
 import { eventBus } from '../../game/EventBus';
@@ -6,6 +6,8 @@ import { eventBus } from '../../game/EventBus';
 export function GameCanvas() {
   const containerRef = useRef(null);
   const gameRef = useRef(null);
+  const [loadProgress, setLoadProgress] = useState(0);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -17,26 +19,34 @@ export function GameCanvas() {
     window.__PHASER_GAME__ = game;
 
     // Use ResizeObserver for accurate container dimensions
+    const resizeIfChanged = (w, h) => {
+      if (w > 0 && h > 0 && game && game.scale) {
+        const rw = Math.round(w);
+        const rh = Math.round(h);
+        if (game.scale.width !== rw || game.scale.height !== rh) {
+          game.scale.resize(rw, rh);
+          game.scale.refresh();
+        }
+      }
+    };
+
     let resizeObserver = null;
     if (window.ResizeObserver) {
       resizeObserver = new ResizeObserver((entries) => {
         for (const entry of entries) {
           const { width, height } = entry.contentRect;
-          if (width > 0 && height > 0 && game && game.scale) {
-            game.scale.resize(width, height);
-            game.scale.refresh();
-          }
+          resizeIfChanged(width, height);
         }
       });
       resizeObserver.observe(container);
     }
 
     const handleWindowResize = () => {
-      if (game && game.scale && container) {
-        const w = container.clientWidth || window.innerWidth;
-        const h = container.clientHeight || window.innerHeight;
-        game.scale.resize(w, h);
-        game.scale.refresh();
+      if (container) {
+        resizeIfChanged(
+          container.clientWidth || window.innerWidth,
+          container.clientHeight || window.innerHeight
+        );
       }
     };
 
@@ -55,7 +65,21 @@ export function GameCanvas() {
       else game.loop.wake();
     });
 
+    const unbindProgress = eventBus.on('game-load-progress', (pct) => {
+      setLoadProgress(pct || 0);
+    });
+    const unbindComplete = eventBus.on('game-load-complete', () => {
+      setLoadProgress(100);
+      setIsLoaded(true);
+    });
+    const unbindZoneEntered = eventBus.on('zone-entered', () => {
+      setIsLoaded(true);
+    });
+
     return () => {
+      unbindProgress?.();
+      unbindComplete?.();
+      unbindZoneEntered?.();
       document.removeEventListener('visibilitychange', handleVisibility);
       unbindPause?.();
       window.removeEventListener('resize', handleWindowResize);
@@ -76,9 +100,22 @@ export function GameCanvas() {
     <div 
       ref={containerRef}
       id="phaser-game-container" 
-      className="w-full h-full flex items-center justify-center overflow-hidden bg-[#0a0614] select-none"
+      className="relative w-full h-full flex items-center justify-center overflow-hidden bg-[#0a0614] select-none"
       style={{ touchAction: 'none' }}
     >
+      {!isLoaded && (
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#0a0614] pointer-events-none">
+          <p className="font-pixel text-[11px] sm:text-xs text-purple-200 tracking-wider">
+            LOADING PIXELVERSE... {loadProgress}%
+          </p>
+          <div className="w-56 sm:w-72 h-2.5 bg-slate-900 border border-purple-500/40 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-linear-to-r from-purple-500 via-pink-500 to-cyan-400 transition-all duration-150"
+              style={{ width: `${Math.max(8, loadProgress)}%` }}
+            />
+          </div>
+        </div>
+      )}
       <p className="sr-only">
         Interactive Pixelverse world canvas. Use WASD or Arrow keys to move, Space to jump, and E to interact with portals. All festival events, schedule, sponsors, and contact details are also accessible directly via the top navigation bar.
       </p>

@@ -60,7 +60,7 @@ export function StatsModal({ onClose, initialTab = 'stats' }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 md:p-6 bg-black/90 backdrop-blur-lg select-none animate-fadeIn">
-      <div className="relative w-[98vw] max-w-5xl h-[94vh] flex flex-col bg-[#080515] border-2 sm:border-3 border-yellow-500 rounded-3xl shadow-2xl shadow-yellow-500/25 overflow-hidden">
+      <div className="relative w-[98vw] max-w-5xl h-[94vh] h-[94dvh] flex flex-col bg-[#080515] border-2 sm:border-3 border-yellow-500 rounded-3xl shadow-2xl shadow-yellow-500/25 overflow-hidden">
         
         {/* ------------------------------------------------------------- */}
         {/* UNIFIED HEADER: STATS & SCORES                                */}
@@ -174,7 +174,7 @@ export function StatsModal({ onClose, initialTab = 'stats' }) {
         {/* TAB 1: PLAYER PROGRESS & SUMMARY                              */}
         {/* ------------------------------------------------------------- */}
         {activeTab === 'stats' && (
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-[#080515]">
+          <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-5 bg-[#080515]">
             
             {/* Top Cards Grid */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -284,7 +284,7 @@ export function StatsModal({ onClose, initialTab = 'stats' }) {
         {/* TAB 2: LEADERBOARD (AUTH PENDING) & LOCAL SCORES              */}
         {/* ------------------------------------------------------------- */}
         {activeTab === 'leaderboard' && (
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-[#080515]">
+          <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-5 bg-[#080515]">
             <div className="p-5 sm:p-6 rounded-2xl bg-[#120828] border-2 border-purple-500/60 text-center space-y-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950/80 border border-amber-400/60 text-amber-200 font-display text-xs font-black uppercase">
                 Live Leaderboard Coming Soon
@@ -333,7 +333,7 @@ export function StatsModal({ onClose, initialTab = 'stats' }) {
         {/* TAB 3: ACHIEVEMENT QUESTS                                     */}
         {/* ------------------------------------------------------------- */}
         {activeTab === 'quests' && (
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3.5 bg-[#080515]">
+          <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-3.5 bg-[#080515]">
             <div className="flex items-center justify-between mb-2">
               <h3 className="font-display text-sm font-black text-cyan-300 uppercase tracking-wider">
                 FESTIVAL QUESTS & MILESTONES
@@ -391,7 +391,7 @@ export function StatsModal({ onClose, initialTab = 'stats' }) {
         {/* TAB 4: FESTIVAL IMPACT HISTORICAL BENCHMARKS                  */}
         {/* ------------------------------------------------------------- */}
         {activeTab === 'impact' && (
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-[#080515]">
+          <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4 bg-[#080515]">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {festivalStats.map((stat) => (
                 <div 

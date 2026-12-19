@@ -20,6 +20,10 @@ export class FlagshipScene extends BaseKingdomScene {
     super('FlagshipScene');
   }
 
+  preload() {
+    this.ensureBackgroundLoaded('flagship');
+  }
+
   create() {
     // 1. World Base & Theme Background
     this.createBaseWorld('flagship', 'FLAGSHIP KINGDOM');
@@ -170,7 +174,7 @@ export class FlagshipScene extends BaseKingdomScene {
       color: 'yellow',
       targetScene: 'StartingKingdomScene',
       destinationName: 'STARTING HUB',
-      spawnPoint: { x: 2740, y: this.groundY - 60 }
+      spawnPoint: { x: 2620, y: this.groundY - 60 }
     });
 
     this.addNPC(260, this.groundY, 'CHAMP BOT', 'Welcome to Flagship Kingdom! Step up to HackTheChain, Carnival, ProNite and Faculty Fumble!');
@@ -300,12 +304,12 @@ export class FlagshipScene extends BaseKingdomScene {
       repeat: -1
     });
 
-    // Overhead Moving Laser Beams
-    const laserLeft = this.add.line(0, 0, proX, this.groundY - 140, proX - 120, 80, 0xec4899, 0.35).setOrigin(0).setLineWidth(3).setDepth(-4);
-    const laserRight = this.add.line(0, 0, proX, this.groundY - 140, proX + 120, 80, 0x06b6d4, 0.35).setOrigin(0).setLineWidth(3).setDepth(-4);
+    // Overhead Moving Laser Beams (anchored at emitter, swept cleanly via angle)
+    const laserLeft = this.add.line(proX, this.groundY - 140, 0, 0, -120, -260, 0xec4899, 0.35).setOrigin(0, 0).setLineWidth(3).setDepth(-4);
+    const laserRight = this.add.line(proX, this.groundY - 140, 0, 0, 120, -260, 0x06b6d4, 0.35).setOrigin(0, 0).setLineWidth(3).setDepth(-4);
     this.tweens.add({
       targets: laserLeft,
-      x2: proX - 40,
+      angle: { from: -14, to: 16 },
       duration: 1800,
       yoyo: true,
       repeat: -1,
@@ -313,7 +317,7 @@ export class FlagshipScene extends BaseKingdomScene {
     });
     this.tweens.add({
       targets: laserRight,
-      x2: proX + 40,
+      angle: { from: 14, to: -16 },
       duration: 1800,
       yoyo: true,
       repeat: -1,

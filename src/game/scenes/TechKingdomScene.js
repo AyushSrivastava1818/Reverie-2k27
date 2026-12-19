@@ -6,6 +6,10 @@ export class TechKingdomScene extends BaseKingdomScene {
     super('TechKingdomScene');
   }
 
+  preload() {
+    this.ensureBackgroundLoaded('tech');
+  }
+
   create() {
     // Theme 'tech' -> renders bg_stars + bg_cyber_city (Towering neon skyscrapers & lit windows!)
     this.createBaseWorld('tech', 'TECH KINGDOM');

@@ -38,6 +38,7 @@ export class Collectible extends Phaser.Physics.Arcade.Sprite {
   collect() {
     if (this.isCollected) return;
     this.isCollected = true;
+    if (this.body) this.body.enable = false;
 
     soundEngine.playCoin();
     eventBus.emit('coin-collected', { points: 10 });

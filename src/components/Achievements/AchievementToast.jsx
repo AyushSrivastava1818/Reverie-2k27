@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles, X } from 'lucide-react';
 import { eventBus } from '../../game/EventBus';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../utils/confetti';
 
 export function AchievementToast() {
   const [activeAchievement, setActiveAchievement] = useState(null);
@@ -11,14 +11,12 @@ export function AchievementToast() {
     const unbind = eventBus.on('achievement-unlocked', (ach) => {
       setActiveAchievement(ach);
 
-      try {
-        confetti({
-          particleCount: 45,
-          spread: 60,
-          origin: { y: 0.15 },
-          colors: ['#fbbf24', '#f59e0b', '#ec4899', '#06b6d4', '#ffffff']
-        });
-      } catch {}
+      fireConfetti({
+        particleCount: 45,
+        spread: 60,
+        origin: { y: 0.15 },
+        colors: ['#fbbf24', '#f59e0b', '#ec4899', '#06b6d4', '#ffffff']
+      });
 
       if (timerRef.current) {
         clearTimeout(timerRef.current);

@@ -6,6 +6,10 @@ export class FestivalPlazaScene extends BaseKingdomScene {
     super('FestivalPlazaScene');
   }
 
+  preload() {
+    this.ensureBackgroundLoaded('plaza');
+  }
+
   create() {
     // 1. Initialize Base World with 'plaza' theme & 3200px width
     this.createBaseWorld('plaza', 'FESTIVAL PLAZA');

@@ -1,14 +1,31 @@
 import { BaseKingdomScene } from './BaseKingdomScene';
 import { festivalAbout } from '../../data/statistics';
+import { SCENE_BG_MAP } from '../assets';
 
 export class StartingKingdomScene extends BaseKingdomScene {
   constructor() {
     super('StartingKingdomScene');
   }
 
+  preload() {
+    this.ensureBackgroundLoaded('grass');
+  }
+
   create() {
     // Set ample world width for generous, spacious landmark layout
     this.worldWidth = 3500;
+
+    // Warm the remaining kingdom backdrops in HTTP cache during idle time
+    this.time.delayedCall(1500, () => {
+      if (typeof window === 'undefined') return;
+      ['tech', 'culture', 'plaza'].forEach((t) => {
+        const bg = SCENE_BG_MAP[t];
+        if (bg && !this.textures.exists(bg.key)) {
+          const img = new window.Image();
+          img.src = bg.url;
+        }
+      });
+    });
 
     // Uses 'grass' theme -> renders bg_stars + bg_mario_hills (UniMaker 1.5-DX purple rolling hills!)
     this.createBaseWorld('grass', 'STARTING KINGDOM');

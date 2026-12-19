@@ -85,7 +85,7 @@ export function GalleryModal({ onClose }) {
         </div>
 
         {/* Photo Grid */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-7">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-7">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {pastGlimpses.map((photo, idx) => (
               <button
@@ -100,6 +100,7 @@ export function GalleryModal({ onClose }) {
                   alt={photo.title}
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/50 to-transparent p-2.5 flex items-center justify-between">
                   <span className="font-display text-xs text-cyan-200 font-bold truncate">

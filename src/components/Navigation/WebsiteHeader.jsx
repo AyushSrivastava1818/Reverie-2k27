@@ -198,7 +198,7 @@ export function WebsiteHeader({
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="fixed inset-0 top-14 sm:top-16 z-50 bg-[#090418]/98 backdrop-blur-xl p-5 flex flex-col gap-4 overflow-y-auto xl:hidden"
+          className="fixed inset-0 top-14 sm:top-16 z-50 bg-[#090418]/98 backdrop-blur-xl p-5 flex flex-col gap-4 overflow-y-auto overscroll-contain xl:hidden"
         >
           <div className="flex items-center justify-between border-b border-purple-800/60 pb-3">
             <div>

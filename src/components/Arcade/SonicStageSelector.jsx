@@ -63,12 +63,12 @@ export function SonicStageSelector({
   const activeStageObj = STAGES.find(s => s.id === currentStage) || STAGES[0];
 
   return (
-    <div className="relative w-full h-full flex flex-col items-center justify-between bg-[#07050d] select-none overflow-hidden font-pixel p-1 sm:p-2">
+    <div className="relative w-full h-full flex flex-col items-center justify-between bg-[#07050d] select-none overflow-y-auto overscroll-contain font-pixel p-1 sm:p-2">
       
       {/* ------------------------------------------------------------- */}
       {/* CRT ARCADE SCREEN BEZEL: EXACT REPLICA OF 22.11.17 (1).jpeg   */}
       {/* ------------------------------------------------------------- */}
-      <div className="relative w-full max-w-lg flex-1 flex flex-col bg-linear-to-b from-[#218ae3] via-[#48acf5] to-[#79ccfa] rounded-t-3xl border-4 border-b-0 border-[#1c1926] shadow-[inset_0_0_60px_rgba(0,0,0,0.4)] overflow-hidden">
+      <div className="relative w-full max-w-lg flex-1 min-h-105 sm:min-h-120 flex flex-col bg-linear-to-b from-[#218ae3] via-[#48acf5] to-[#79ccfa] rounded-t-3xl border-4 border-b-0 border-[#1c1926] shadow-[inset_0_0_60px_rgba(0,0,0,0.4)] overflow-hidden">
         
         {/* CRT Glass Reflection & Curvature */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.25)_0%,transparent_70%)] z-30" />

@@ -144,10 +144,10 @@ export function EventArena({ onSelectEvent, initialCategory = 'all' }) {
       {/* ----------------------------------------------------------------- */}
       {/* MAIN VIEWPORT: EVENT ROSTER (LEFT) & SELECTED DOSSIER (RIGHT)     */}
       {/* ----------------------------------------------------------------- */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+      <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12 overscroll-contain">
         
         {/* LEFT / CENTER: ROSTER GRID (All 18 Competitions) */}
-        <div className="lg:col-span-7 xl:col-span-8 p-3 sm:p-5 overflow-y-auto">
+        <div className="lg:col-span-7 xl:col-span-8 p-3 sm:p-5 lg:overflow-y-auto">
           <div className="font-display text-xs text-purple-300 font-black uppercase tracking-wider mb-3 flex items-center gap-2">
             <Flame size={14} className="text-amber-400" />
             <span>FESTIVAL EVENT DIRECTORY • SELECT TO INSPECT</span>
@@ -185,6 +185,8 @@ export function EventArena({ onSelectEvent, initialCategory = 'all' }) {
                       <img 
                         src={ev.image} 
                         alt={ev.title} 
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300 filter brightness-95 group-hover:brightness-105" 
                       />
                     ) : (
@@ -223,7 +225,7 @@ export function EventArena({ onSelectEvent, initialCategory = 'all' }) {
 
         {/* RIGHT: SELECTED EVENT DETAILS PANEL */}
         {selectedEvent && (
-          <div className="lg:col-span-5 xl:col-span-4 p-4 sm:p-6 bg-[#0f0724] border-t-2 lg:border-t-0 lg:border-l-2 border-purple-900/60 flex flex-col justify-between overflow-y-auto">
+          <div className="lg:col-span-5 xl:col-span-4 p-4 sm:p-6 bg-[#0f0724] border-t-2 lg:border-t-0 lg:border-l-2 border-purple-900/60 flex flex-col justify-between lg:overflow-y-auto">
             <div>
               {/* Category Ribbon */}
               <div className="flex items-center justify-between mb-3">
@@ -242,9 +244,10 @@ export function EventArena({ onSelectEvent, initialCategory = 'all' }) {
                 <img 
                   src={selectedEvent.image} 
                   alt={selectedEvent.title} 
+                  decoding="async"
                   className="w-full h-full object-cover" 
                 />
-                <div className="absolute inset-0 bg-linear-to-t` from-[#080417] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-[#080417] via-transparent to-transparent" />
                 
                 <div className="absolute bottom-3 left-3 right-3">
                   <h3 className="font-display text-xl sm:text-2xl font-black text-white drop-shadow-md">

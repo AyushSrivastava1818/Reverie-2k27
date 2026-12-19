@@ -11,7 +11,8 @@ import { eventBus } from './game/EventBus';
 import { soundEngine } from './game/systems/SoundEngine';
 import { achievementSystem } from './game/systems/AchievementSystem';
 import { parseRoute, navigateTo, updateDocumentMeta } from './utils/router';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from './utils/confetti';
+import { setPendingStartZone } from './game/assets';
 
 const GameCanvas = lazy(() => import('./components/GameCanvas/GameCanvas').then(m => ({ default: m.GameCanvas })));
 const AboutFaqModal = lazy(() => import('./components/Modals/AboutFaqModal').then(m => ({ default: m.AboutFaqModal })));
@@ -45,10 +46,12 @@ export function App() {
 
   const currentZoneRef = useRef(currentZone);
   const currentZoneKeyRef = useRef(currentZoneKey);
+  const gameStartedRef = useRef(gameStarted);
   useEffect(() => {
     currentZoneRef.current = currentZone;
     currentZoneKeyRef.current = currentZoneKey;
-  }, [currentZone, currentZoneKey]);
+    gameStartedRef.current = gameStarted;
+  }, [currentZone, currentZoneKey, gameStarted]);
 
   // Modals state — streamlined & consolidated
   const [activeEvent, setActiveEvent] = useState(null);
@@ -76,6 +79,41 @@ export function App() {
   const [isNpcNear, setIsNpcNear] = useState(false);
   const [nearPrompt, setNearPrompt] = useState(null);
 
+  const hasOpenModal = Boolean(
+    activeEvent ||
+    statsModalState.open ||
+    sponsorsModalState.open ||
+    galleryOpen ||
+    contactsOpen ||
+    mapOpen ||
+    directoryOpen ||
+    skinsOpen ||
+    liveOpen ||
+    arcadeOpen ||
+    arcadeAdventureOpen ||
+    kotaBotState.open ||
+    aboutFaqState.open ||
+    notFoundPath ||
+    warpTunnelData
+  );
+  const hasOpenModalRef = useRef(hasOpenModal);
+  useEffect(() => {
+    hasOpenModalRef.current = hasOpenModal;
+  }, [hasOpenModal]);
+
+  useEffect(() => {
+    if (hasOpenModal && !gameStarted) {
+      const prevBodyOverflow = document.body.style.overflow;
+      const prevHtmlOverflow = document.documentElement.style.overflow;
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prevBodyOverflow;
+        document.documentElement.style.overflow = prevHtmlOverflow;
+      };
+    }
+  }, [hasOpenModal, gameStarted]);
+
   const closeAllModals = useCallback(() => {
     setActiveEvent(null);
     setStatsModalState(prev => ({ ...prev, open: false }));
@@ -101,6 +139,8 @@ export function App() {
 
     switch (route.type) {
       case 'play':
+        setPendingStartZone(null);
+        gameStartedRef.current = true;
         setGameStarted(true);
         break;
       case 'events':
@@ -164,14 +204,29 @@ export function App() {
 
   const handleCloseToHome = useCallback(() => {
     closeAllModals();
-    if (gameStarted) {
+    setWarpTunnelData(null);
+    if (gameStartedRef.current) {
       navigateTo('/play');
       updateDocumentMeta({ type: 'play' });
     } else {
       navigateTo('/');
       updateDocumentMeta({ type: 'home' });
     }
-  }, [closeAllModals, gameStarted]);
+  }, [closeAllModals]);
+
+  const handleExitToMenu = useCallback(() => {
+    closeAllModals();
+    setWarpTunnelData(null);
+    gameStartedRef.current = false;
+    setGameStarted(false);
+    setPendingStartZone(null);
+    setIsPipeNear(false);
+    setIsEventNear(false);
+    setIsNpcNear(false);
+    setNearPrompt(null);
+    navigateTo('/');
+    updateDocumentMeta({ type: 'home' });
+  }, [closeAllModals]);
 
   const handleSelectEventWithRoute = useCallback((ev) => {
     if (!ev) return;
@@ -181,21 +236,21 @@ export function App() {
     updateDocumentMeta({ type: 'event', event: ev });
   }, [closeAllModals]);
 
-  const handleOpenDirectory = (cat = 'all') => {
+  const handleOpenDirectory = useCallback((cat = 'all') => {
     setDirectoryCategory(cat || 'all');
     setDirectoryOpen(true);
     navigateTo('/events');
     updateDocumentMeta({ type: 'events' });
-  };
+  }, []);
 
-  const handleOpenArcadeAdventure = (stage = 1, view = 'world-map') => {
+  const handleOpenArcadeAdventure = useCallback((stage = 1, view = 'world-map') => {
     soundEngine.playFanfare();
     setArcadeAdventureStage(stage || 1);
     setArcadeAdventureView(view || 'world-map');
     setArcadeAdventureOpen(true);
     navigateTo('/arcade');
     updateDocumentMeta({ type: 'arcade' });
-  };
+  }, []);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -206,7 +261,7 @@ export function App() {
         delete window.__openArcadeStage;
       }
     };
-  }, []);
+  }, [handleOpenArcadeAdventure]);
 
   useEffect(() => {
     // 1. Zone change listener
@@ -215,12 +270,23 @@ export function App() {
       const zKey = data.zoneKey || 'StartingKingdomScene';
       setCurrentZone(zName);
       setCurrentZoneKey(zKey);
+      setIsPipeNear(false);
+      setIsEventNear(false);
+      setIsNpcNear(false);
+      setNearPrompt(null);
       achievementSystem.recordZone(zKey);
     });
 
     // 1b. Switch zone listener to auto-start game if warping from modal
-    const unbindSwitchZone = eventBus.on('switch-zone', () => {
+    const unbindSwitchZone = eventBus.on('switch-zone', (data) => {
+      const targetKey = typeof data === 'string' ? data : data?.sceneKey;
+      if (!gameStartedRef.current && targetKey) {
+        setPendingStartZone(targetKey);
+      }
+      gameStartedRef.current = true;
       setGameStarted(true);
+      navigateTo('/play');
+      updateDocumentMeta({ type: 'play' });
     });
 
     // 2. Coin collection listener
@@ -229,14 +295,12 @@ export function App() {
         const next = prev + 1;
         if (next % 10 === 0) {
           soundEngine.playFanfare();
-          try {
-            confetti({
-              particleCount: 35,
-              spread: 60,
-              origin: { y: 0.25 },
-              colors: ['#fbbf24', '#f59e0b', '#ec4899', '#06b6d4']
-            });
-          } catch {}
+          fireConfetti({
+            particleCount: 35,
+            spread: 60,
+            origin: { y: 0.25 },
+            colors: ['#fbbf24', '#f59e0b', '#ec4899', '#06b6d4']
+          });
         }
         return next;
       });
@@ -292,20 +356,38 @@ export function App() {
       setStatsModalState({ open: true, tab: 'quests' });
     });
 
-    // 6. Proximity detection listeners
+    // 6. Proximity detection listeners (guard clearing so adjacent prompts aren't clobbered)
     const unbindPipeNear = eventBus.on('pipe-near', (data) => {
       setIsPipeNear(data.near);
-      setNearPrompt(data.near ? { type: 'pipe', label: data.destination || 'Enter Stage' } : null);
+      setNearPrompt((prev) =>
+        data.near
+          ? { type: 'pipe', label: data.destination || 'Enter Stage' }
+          : prev?.type === 'pipe'
+            ? null
+            : prev
+      );
     });
 
     const unbindPortalNear = eventBus.on('event-portal-near', (data) => {
       setIsEventNear(data.near);
-      setNearPrompt(data.near ? { type: 'event', label: data.event?.title || 'Open Details' } : null);
+      setNearPrompt((prev) =>
+        data.near
+          ? { type: 'event', label: data.event?.title || 'Open Details' }
+          : prev?.type === 'event'
+            ? null
+            : prev
+      );
     });
 
     const unbindNpcNear = eventBus.on('npc-near', (data) => {
       setIsNpcNear(data.near);
-      setNearPrompt(data.near ? { type: 'npc', label: 'Talk to Kota Bot' } : null);
+      setNearPrompt((prev) =>
+        data.near
+          ? { type: 'npc', label: 'Talk to Kota Bot' }
+          : prev?.type === 'npc'
+            ? null
+            : prev
+      );
     });
 
     const unbindCoinBalance = eventBus.on('coin-balance-updated', (newBal) => {
@@ -318,19 +400,8 @@ export function App() {
 
     // Global ESC Key Close Handler for all modals
     const handleGlobalKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setActiveEvent(null);
-        setStatsModalState(prev => ({ ...prev, open: false }));
-        setGalleryOpen(false);
-        setSponsorsModalState(prev => ({ ...prev, open: false }));
-        setContactsOpen(false);
-        setMapOpen(false);
-        setDirectoryOpen(false);
-        setSkinsOpen(false);
-        setLiveOpen(false);
-        setArcadeOpen(false);
-        setArcadeAdventureOpen(false);
-        setKotaBotState(prev => ({ ...prev, open: false }));
+      if (e.key === 'Escape' && !e.defaultPrevented && hasOpenModalRef.current) {
+        handleCloseToHome();
       }
     };
     window.addEventListener('keydown', handleGlobalKeyDown);
@@ -351,29 +422,31 @@ export function App() {
       if (unbindWarp) unbindWarp();
       window.removeEventListener('keydown', handleGlobalKeyDown);
     };
-  }, []);
+  }, [handleCloseToHome, handleOpenArcadeAdventure]);
 
   return (
-    <div className={`relative w-full ${gameStarted ? 'h-screen overflow-hidden' : 'min-h-screen overflow-x-hidden'} bg-[#06030e] flex flex-col select-none`}>
+    <div className={`relative w-full ${gameStarted ? 'h-[100dvh] overflow-hidden' : 'min-h-[100dvh] overflow-x-clip'} bg-[#06030e] flex flex-col select-none`}>
       {/* Real-Time Achievement Unlock Toasts */}
       <AchievementToast />
 
-      {/* LAYER 1: Unified Website Header */}
-      <WebsiteHeader
-        onGoHome={handleCloseToHome}
-        onOpenDirectory={() => handleOpenDirectory('all')}
-        onOpenLive={() => applyRoute('/schedule', { push: true })}
-        onOpenGallery={() => applyRoute('/gallery', { push: true })}
-        onOpenSponsors={() => applyRoute('/sponsors', { push: true })}
-        onOpenAboutFaq={() => applyRoute('/about', { push: true })}
-        onOpenTeam={() => applyRoute('/team', { push: true })}
-        onOpenContacts={() => applyRoute('/contact', { push: true })}
-        onOpenMap={() => applyRoute('/map', { push: true })}
-        onOpenArcade={() => handleOpenArcadeAdventure(1)}
-      />
+      {/* LAYER 1: Unified Website Header (hidden on short phone landscape during gameplay for extra vertical space) */}
+      <div className={gameStarted ? 'hide-on-short-landscape' : undefined}>
+        <WebsiteHeader
+          onGoHome={handleCloseToHome}
+          onOpenDirectory={() => handleOpenDirectory('all')}
+          onOpenLive={() => applyRoute('/schedule', { push: true })}
+          onOpenGallery={() => applyRoute('/gallery', { push: true })}
+          onOpenSponsors={() => applyRoute('/sponsors', { push: true })}
+          onOpenAboutFaq={() => applyRoute('/about', { push: true })}
+          onOpenTeam={() => applyRoute('/team', { push: true })}
+          onOpenContacts={() => applyRoute('/contact', { push: true })}
+          onOpenMap={() => applyRoute('/map', { push: true })}
+          onOpenArcade={() => handleOpenArcadeAdventure(1)}
+        />
+      </div>
 
       {/* LAYER 2: Main Viewport (StartScreen + Footer when browsing; GameCanvas only when playing) */}
-      <div className={`relative flex-1 w-full ${gameStarted ? 'overflow-hidden' : 'flex flex-col'} bg-[#0a0614]`}>
+      <div className={`relative flex-1 min-h-0 w-full ${gameStarted ? 'overflow-hidden' : 'flex flex-col'} bg-[#0a0614]`}>
         {gameStarted && (
           <Suspense fallback={<div className="w-full h-full flex items-center justify-center text-purple-200 font-display text-sm">Loading Pixelverse World...</div>}>
             <GameCanvas />
@@ -388,12 +461,7 @@ export function App() {
               coinCount={coinCount} 
               nearPrompt={nearPrompt}
               onOpenQuests={() => setStatsModalState({ open: true, tab: 'quests' })}
-              onExitGame={() => {
-                closeAllModals();
-                setGameStarted(false);
-                navigateTo('/');
-                updateDocumentMeta({ type: 'home' });
-              }}
+              onExitGame={handleExitToMenu}
             />
 
             {/* Touch Controls (Mobile Only) */}
@@ -411,14 +479,20 @@ export function App() {
         {!gameStarted && (
           <>
             <StartScreen 
+              isModalOpen={hasOpenModal}
               onStart={() => {
+                setPendingStartZone(null);
+                gameStartedRef.current = true;
                 setGameStarted(true);
                 navigateTo('/play');
+                updateDocumentMeta({ type: 'play' });
               }} 
               onSelectKingdom={(sceneKey) => {
+                setPendingStartZone(sceneKey || 'StartingKingdomScene');
+                gameStartedRef.current = true;
                 setGameStarted(true);
                 navigateTo('/play');
-                eventBus.emit('switch-zone', sceneKey);
+                updateDocumentMeta({ type: 'play' });
               }}
               onOpenDirectory={() => handleOpenDirectory('all')}
               onOpenMap={() => applyRoute('/map', { push: true })}
@@ -439,21 +513,7 @@ export function App() {
       <ErrorBoundary
         isModal
         label="Modal View"
-        onReturnHome={() => {
-          setActiveEvent(null);
-          setStatsModalState(prev => ({ ...prev, open: false }));
-          setGalleryOpen(false);
-          setSponsorsModalState(prev => ({ ...prev, open: false }));
-          setContactsOpen(false);
-          setMapOpen(false);
-          setDirectoryOpen(false);
-          setSkinsOpen(false);
-          setLiveOpen(false);
-          setArcadeOpen(false);
-          setArcadeAdventureOpen(false);
-          setKotaBotState(prev => ({ ...prev, open: false }));
-          setWarpTunnelData(null);
-        }}
+        onReturnHome={handleCloseToHome}
       >
       <Suspense fallback={null}>
 
@@ -570,12 +630,7 @@ export function App() {
           initialView={arcadeAdventureView}
           isInGame={gameStarted}
           onClose={handleCloseToHome}
-          onMainMenu={() => {
-            closeAllModals();
-            setGameStarted(false);
-            navigateTo('/');
-            updateDocumentMeta({ type: 'home' });
-          }}
+          onMainMenu={handleExitToMenu}
           onSelectEvent={handleSelectEventWithRoute}
           onOpenFullDirectory={() => handleOpenDirectory('all')}
           onOpenRewards={() => applyRoute('/sponsors', { push: true })}

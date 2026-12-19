@@ -80,7 +80,7 @@ export function MiniGameArcade({ onClose, onOpenRewards, onSkipToSponsors }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 md:p-6 bg-black/90 backdrop-blur-lg select-none">
-      <div className="relative w-[98vw] max-w-5xl h-[94vh] flex flex-col bg-[#080415] border-2 sm:border-3 border-pink-500 rounded-3xl shadow-2xl shadow-pink-500/25 overflow-hidden">
+      <div className="relative w-[98vw] max-w-5xl h-[94vh] h-[94dvh] flex flex-col bg-[#080415] border-2 sm:border-3 border-pink-500 rounded-3xl shadow-2xl shadow-pink-500/25 overflow-hidden">
         
         {/* ------------------------------------------------------------- */}
         {/* COMPACT TOP ARCADE SELECTOR BAR (Pixel-art Thumbnails)        */}

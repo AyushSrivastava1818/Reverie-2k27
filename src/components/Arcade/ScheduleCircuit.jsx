@@ -82,7 +82,7 @@ export function ScheduleCircuit({ onSelectEvent }) {
         </div>
 
         {/* Prominent Day Selector Tabs */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {[
             { day: 1, label: 'DAY 1', date: 'FEB 18', lap: 'STAGE 1' },
             { day: 2, label: 'DAY 2', date: 'FEB 19', lap: 'STAGE 2' },
@@ -117,10 +117,10 @@ export function ScheduleCircuit({ onSelectEvent }) {
       {/* ------------------------------------------------------------- */}
       {/* CIRCUIT TIMELINE VIEWPORT                                     */}
       {/* ------------------------------------------------------------- */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+      <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12 overscroll-contain">
         
         {/* LEFT / CENTER: THE RACING CHECKPOINT TRACK */}
-        <div className="lg:col-span-7 xl:col-span-8 p-4 sm:p-6 overflow-y-auto">
+        <div className="lg:col-span-7 xl:col-span-8 p-4 sm:p-6 lg:overflow-y-auto">
           <div className="font-display text-xs text-emerald-400 font-black uppercase tracking-wider mb-4 flex items-center gap-2">
             <Compass size={15} className="text-emerald-400" />
             <span>CIRCUIT CHECKPOINTS • CLICK TO VIEW EVENT DETAILS</span>
@@ -194,7 +194,7 @@ export function ScheduleCircuit({ onSelectEvent }) {
 
         {/* RIGHT: SELECTED CHECKPOINT PIT-STOP DETAIL PANEL */}
         {activeEvent && (
-          <div className="lg:col-span-5 xl:col-span-4 p-5 sm:p-6 bg-[#0f0724] border-t-2 lg:border-t-0 lg:border-l-2 border-purple-900/60 flex flex-col justify-between overflow-y-auto">
+          <div className="lg:col-span-5 xl:col-span-4 p-5 sm:p-6 bg-[#0f0724] border-t-2 lg:border-t-0 lg:border-l-2 border-purple-900/60 flex flex-col justify-between lg:overflow-y-auto">
             <div>
               {/* Checkpoint Status Header */}
               <div className="flex items-center justify-between mb-4">
@@ -204,7 +204,7 @@ export function ScheduleCircuit({ onSelectEvent }) {
                 </span>
 
                 <span className="font-display text-xs text-yellow-400 font-bold bg-amber-950/60 border border-yellow-500/40 px-2.5 py-1 rounded-lg">
-                  LAP {selectedDay} OF 3
+                  LAP {selectedDay} OF 4
                 </span>
               </div>
 
