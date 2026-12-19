@@ -235,8 +235,11 @@ export function StartScreen({
         />
 
         {/* HERO DATES & VENUE PILL (Desktop) */}
-        <div className="absolute top-[2.5%] inset-x-0 z-40 flex justify-center pointer-events-none">
-          <div className="px-4 py-1.5 rounded-full bg-[#12072b]/95 border border-yellow-400/70 text-yellow-300 font-display text-xs font-black tracking-wider uppercase shadow-lg">
+        <div className="absolute top-[5.2%] inset-x-0 z-40 flex justify-center pointer-events-none">
+          <div
+            className="min-w-[36%] text-center px-5 py-1 rounded-full bg-[#0d0520] border border-yellow-400/80 text-yellow-300 font-display font-black tracking-wider uppercase shadow-lg"
+            style={{ fontSize: 'clamp(8px, 0.95vw, 12px)' }}
+          >
             Feb 18–21, 2027 • IIIT Kota, Rajasthan
           </div>
         </div>
