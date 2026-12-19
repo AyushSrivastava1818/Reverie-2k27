@@ -296,12 +296,15 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
                 <span className="font-display text-xs text-purple-200 font-black">
                   REVERIE 2K27
                 </span>
-                <span
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-950/70 text-yellow-200/90 font-display text-xs font-black uppercase tracking-wider border border-yellow-400/40 shrink-0"
+                <a
+                  href="https://drive.google.com/file/d/1GeX1LY5xDUFX55ds_yCCYIsL3sjnL4Dd/view"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-950/90 hover:bg-yellow-400 hover:text-slate-950 text-yellow-300 font-display text-xs font-black uppercase tracking-wider border border-yellow-400/60 transition-all shrink-0 cursor-pointer"
                 >
                   <Download size={13} />
-                  <span>BROCHURE COMING SOON</span>
-                </span>
+                  <span>OFFICIAL BROCHURE</span>
+                </a>
               </div>
             </Tilt3DCard>
           </div>

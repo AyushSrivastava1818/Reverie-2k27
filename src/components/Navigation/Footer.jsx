@@ -56,12 +56,15 @@ export function Footer({ onNavigate }) {
             ))}
           </nav>
           <div className="pt-1">
-            <span
-              className="inline-flex items-center gap-2 px-3.5 py-2 min-h-10 rounded-xl bg-purple-950/60 border border-purple-700/60 text-purple-200/80 font-display text-xs font-bold uppercase tracking-wider"
+            <a
+              href="https://drive.google.com/file/d/1GeX1LY5xDUFX55ds_yCCYIsL3sjnL4Dd/view"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3.5 py-2 min-h-10 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-500/60 text-purple-100 font-display text-xs font-bold uppercase tracking-wider transition cursor-pointer"
             >
-              <FileDown size={14} className="text-yellow-400/80" />
-              <span>Brochure Coming Soon</span>
-            </span>
+              <FileDown size={14} className="text-yellow-400" />
+              <span>Fest Brochure (PDF)</span>
+            </a>
           </div>
         </div>
 
