@@ -215,7 +215,7 @@ export class StartingKingdomScene extends BaseKingdomScene {
       rules: ['Explore 5 festival kingdoms', 'Interact with faculty & sponsors'],
       coordinators: [
         { name: 'Raghvendra Singh', role: '2024kucp1142@iiitkota.ac.in', phone: '+91 75973 90369' },
-        { name: 'Akash Prajapati', role: '2024kucpp1152@iiitkota.ac.in', phone: '+91 70395 80121' }
+        { name: 'Akash Prajapati', role: '2024kucp1152@iiitkota.ac.in', phone: '+91 70395 80121' }
       ],
       registrable: false,
       registrationLink: 'https://www.iiitkota.ac.in'

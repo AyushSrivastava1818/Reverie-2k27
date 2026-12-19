@@ -10,7 +10,7 @@ export const landingContacts = [
   {
     name: 'Akash Prajapati',
     phone: '+91 70395 80121',
-    email: '2024kucpp1152@iiitkota.ac.in'
+    email: '2024kucp1152@iiitkota.ac.in'
   }
 ];
 
