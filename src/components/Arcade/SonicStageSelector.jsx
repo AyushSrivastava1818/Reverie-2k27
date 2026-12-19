@@ -3,6 +3,7 @@ import { soundEngine } from '../../game/systems/SoundEngine';
 import { SonicGenesisSprite } from './ArcadePixelSprites';
 
 export const STAGES = [
+  { id: 0, name: 'START/HUB: MAIN MENU', short: 'MAIN MENU', stageLabel: 'START/HUB: MAIN MENU' },
   { id: 1, name: 'STAGE 1: PAC-MAN SCHEDULE', short: 'PAC-MAN', stageLabel: 'STAGE 1: PAC-MAN SCHEDULE' },
   { id: 2, name: 'STAGE 2: SPONSOR GALAXY', short: 'SPONSORS', stageLabel: 'STAGE 2: SPONSOR GALAXY' },
   { id: 3, name: 'STAGE 3: FAQ SANCTUARY', short: 'FAQS', stageLabel: 'STAGE 3: FAQ SANCTUARY' },
@@ -17,6 +18,7 @@ export function SonicStageSelector({
   soundMuted,
   onToggleSound,
   onEnterActiveStage,
+  onMainMenu,
   onClose
 }) {
   const [animRing, setAnimRing] = useState(0);
@@ -30,35 +32,51 @@ export function SonicStageSelector({
 
   const handlePrev = () => {
     soundEngine.playJump();
-    const prev = currentStage > 1 ? currentStage - 1 : 4;
+    const prev = currentStage > 0 ? currentStage - 1 : 4;
     onSelectStage(prev);
   };
 
   const handleNext = () => {
     soundEngine.playJump();
-    const next = currentStage < 4 ? currentStage + 1 : 1;
+    const next = currentStage < 4 ? currentStage + 1 : 0;
     onSelectStage(next);
+  };
+
+  const handleConfirm = () => {
+    if (currentStage === 0) {
+      soundEngine.playBlip();
+      if (onMainMenu) onMainMenu();
+      else if (onClose) onClose();
+      return;
+    }
+    onEnterActiveStage?.();
   };
 
   useEffect(() => {
     const onKeyDown = (e) => {
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'a' || e.key === 'A') {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'a' || e.key === 'A' || e.key === 's' || e.key === 'S') {
         e.preventDefault();
         soundEngine.playJump();
-        onSelectStage(currentStage > 1 ? currentStage - 1 : 4);
-      } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'd' || e.key === 'D') {
+        onSelectStage(currentStage > 0 ? currentStage - 1 : 4);
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'd' || e.key === 'D' || e.key === 'w' || e.key === 'W') {
         e.preventDefault();
         soundEngine.playJump();
-        onSelectStage(currentStage < 4 ? currentStage + 1 : 1);
+        onSelectStage(currentStage < 4 ? currentStage + 1 : 0);
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        onEnterActiveStage?.();
+        if (currentStage === 0) {
+          soundEngine.playBlip();
+          if (onMainMenu) onMainMenu();
+          else if (onClose) onClose();
+        } else {
+          onEnterActiveStage?.();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [currentStage, onSelectStage, onEnterActiveStage]);
+  }, [currentStage, onSelectStage, onEnterActiveStage, onMainMenu, onClose]);
 
   const activeStageObj = STAGES.find(s => s.id === currentStage) || STAGES[0];
 
@@ -161,17 +179,34 @@ export function SonicStageSelector({
         {/* ------------------------------------------------------------- */}
         <div className="relative flex-1 w-full h-full z-20">
 
-          {/* ISLAND 0: START/HUB (Bottom Center) */}
+          {/* ISLAND 0: START/HUB (Bottom Center -> Opens Main Menu on Enter) */}
           <div 
-            onClick={() => { soundEngine.playBlip(); }}
-            className="absolute left-[30%] bottom-[3%] w-40 flex flex-col items-center cursor-pointer group"
+            data-island="0"
+            onClick={() => {
+              if (currentStage === 0) {
+                handleConfirm();
+              } else {
+                soundEngine.playJump();
+                onSelectStage(0);
+              }
+            }}
+            className={`absolute left-[30%] bottom-[3%] w-40 flex flex-col items-center cursor-pointer transition-transform group ${
+              currentStage === 0 ? 'scale-105 filter drop-shadow-[0_0_15px_rgba(250,204,21,0.9)]' : 'hover:scale-102 opacity-95'
+            }`}
           >
+            {currentStage === 0 && (
+              <div className="text-yellow-300 text-xs font-black animate-bounce mb-1 flex items-center gap-1 bg-black/70 px-2 py-0.5 rounded-full border border-yellow-400">
+                <span>MAIN MENU</span>
+                <span>➔</span>
+              </div>
+            )}
             {/* Signboard: START/HUB */}
             <div className="px-2.5 py-1 rounded bg-[#2b1055] border-2 border-yellow-400 text-yellow-300 text-[8px] font-black tracking-wider shadow-md mb-1">
               START/HUB
             </div>
-            {/* Hub Props: Pipe, Item Box, Rings */}
-            <div className="flex items-center gap-2 mb-0.5">
+            {/* Hub Props: Pipe, Item Box, Rings + Sonic Sprite when selected */}
+            <div className="flex items-end gap-2 mb-0.5">
+              {currentStage === 0 && <SonicGenesisSprite size={38} active={true} />}
               <span className="text-xs">🟩</span>
               <span className="text-xs">📦</span>
               <span className="text-xs animate-bounce">🪙</span>
@@ -339,9 +374,9 @@ export function SonicStageSelector({
           
           {/* LED Digital Display Marquee Screen */}
           <div 
-            onClick={onEnterActiveStage}
+            onClick={handleConfirm}
             className="flex-1 py-1.5 px-3 rounded-lg bg-[#051119] border-2 border-cyan-500/80 shadow-[inset_0_0_12px_rgba(6,182,212,0.6),0_0_10px_rgba(6,182,212,0.3)] flex items-center justify-center cursor-pointer hover:border-cyan-300"
-            title="Click to Enter Stage!"
+            title={currentStage === 0 ? 'Click to Open Main Menu!' : 'Click to Enter Stage!'}
           >
             <span className="font-pixel text-[11px] sm:text-xs font-black tracking-widest text-cyan-300 drop-shadow-[0_0_6px_rgba(6,182,212,1)] animate-pulse truncate">
               {activeStageObj.stageLabel}
@@ -377,16 +412,16 @@ export function SonicStageSelector({
         {/* Desktop Keyboard Hint Bar (Laptops & PCs) */}
         <div className="hidden lg:flex items-center justify-between gap-3 pt-1 border-t border-white/10">
           <div className="font-body text-xs text-slate-300 flex items-center gap-2 flex-wrap">
-            <span><kbd className="px-1.5 py-0.5 rounded bg-black/60 border border-purple-500/50 text-cyan-300 font-mono">← / →</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-black/60 border border-purple-500/50 text-cyan-300 font-mono">A / D</kbd> Switch Stage</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-black/60 border border-purple-500/50 text-cyan-300 font-mono">WASD / Arrows</kbd> Switch Island</span>
             <span>•</span>
-            <span><kbd className="px-1.5 py-0.5 rounded bg-black/60 border border-purple-500/50 text-yellow-300 font-mono">Enter</kbd> Open Stage</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-black/60 border border-purple-500/50 text-yellow-300 font-mono">Enter</kbd> {currentStage === 0 ? 'Main Menu' : 'Open Stage'}</span>
           </div>
           <button
             type="button"
-            onClick={onEnterActiveStage}
+            onClick={handleConfirm}
             className="px-4 py-2 rounded-xl bg-linear-to-b from-[#ec4899] to-[#be185d] border border-white/80 text-white font-display text-xs font-black uppercase tracking-wider cursor-pointer hover:scale-105 transition-transform shrink-0"
           >
-            Enter Stage ➔
+            {currentStage === 0 ? 'Main Menu ➔' : 'Enter Stage ➔'}
           </button>
         </div>
 
@@ -399,14 +434,14 @@ export function SonicStageSelector({
             <div className="relative w-18 h-18 bg-[#14121d] rounded-xl shadow-[inset_0_2px_4px_rgba(0,0,0,0.8),0_2px_4px_rgba(255,255,255,0.08)] flex items-center justify-center">
               {/* Up */}
               <button 
-                onClick={handlePrev}
+                onClick={handleNext}
                 className="absolute top-0.5 w-6 h-6 bg-[#262335] hover:bg-[#353149] active:translate-y-0.5 rounded-t text-[8px] text-zinc-400 flex items-center justify-center cursor-pointer shadow"
               >
                 ▲
               </button>
               {/* Down */}
               <button 
-                onClick={handleNext}
+                onClick={handlePrev}
                 className="absolute bottom-0.5 w-6 h-6 bg-[#262335] hover:bg-[#353149] active:-translate-y-0.5 rounded-b text-[8px] text-zinc-400 flex items-center justify-center cursor-pointer shadow"
               >
                 ▼
@@ -448,11 +483,11 @@ export function SonicStageSelector({
               JUMP/NEXT
             </button>
 
-            {/* Glowing Action Button: ENTER ACTIVE STAGE (Up Arrow) */}
+            {/* Glowing Action Button: ENTER ACTIVE STAGE / MAIN MENU */}
             <button
-              onClick={onEnterActiveStage}
+              onClick={handleConfirm}
               className="w-11 h-11 rounded-xl bg-linear-to-b from-[#ec4899] to-[#be185d] border-2 border-white shadow-[0_0_15px_rgba(236,72,153,0.8),0_4px_0_#831843] flex items-center justify-center text-white text-base font-black cursor-pointer hover:scale-105 active:translate-y-1 active:shadow-none transition-all"
-              title="Enter Active Stage!"
+              title={currentStage === 0 ? 'Open Main Menu!' : 'Enter Active Stage!'}
             >
               ➔
             </button>

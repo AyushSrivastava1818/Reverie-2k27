@@ -46,6 +46,12 @@ export function ArcadeAdventureModal({
   };
 
   const enterStageFromMap = () => {
+    if (selectedMapStage === 0) {
+      soundEngine.playBlip();
+      if (onMainMenu) onMainMenu();
+      else if (onClose) onClose();
+      return;
+    }
     soundEngine.playJump();
     setCurrentView(`stage-${selectedMapStage}`);
   };
@@ -130,6 +136,7 @@ export function ArcadeAdventureModal({
               soundMuted={soundMuted}
               onToggleSound={handleToggleSound}
               onEnterActiveStage={enterStageFromMap}
+              onMainMenu={onMainMenu}
               onClose={onClose}
             />
           )}
