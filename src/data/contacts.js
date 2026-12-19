@@ -42,7 +42,7 @@ export const contactPersons = [
 ];
 
 export const socialLinks = [
-  { platform: 'Instagram', handle: '@techknow_council', url: 'https://instagram.com/techknow_council' },
+  { platform: 'Instagram', handle: '@reverie.iiitkota', url: 'https://www.instagram.com/reverie.iiitkota/' },
   { platform: 'LinkedIn', handle: 'TechKnow Council IIIT Kota', url: 'https://linkedin.com/company/techknowiiitkota' },
   { platform: 'Organizing Portal', handle: 'techknowcouncil.com', url: 'https://techknowcouncil.com' },
   { platform: 'Institute Portal', handle: 'iiitkota.ac.in/techknow', url: 'https://www.iiitkota.ac.in/techknow' }
