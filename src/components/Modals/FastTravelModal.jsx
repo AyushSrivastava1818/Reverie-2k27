@@ -62,7 +62,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
       bgGrad: 'from-pink-950/40 via-[#140b2a] to-[#0c061e]',
       btnGrad: 'from-pink-500 to-fuchsia-600 hover:from-pink-400 hover:to-fuchsia-500 text-white',
       desc: 'Music, dance, fashion and creative showdowns. The cultural heart of REVERIE.',
-      highlights: ['Starship Impostor', 'Band Night', 'Red Light Arena', 'Concert Night', 'Fashion Show', 'Dance Battle', 'Botanical Bid'],
+      highlights: ['Among Us', 'Band Night', 'Squid Game', 'Concert Night', 'Fashion Show', 'Dance Battle', 'Botanical Bid'],
       eventIds: ['among-us', 'band-night', 'squid-game', 'concert-night', 'fashion-show', 'dance-battle', 'botanical-bid'],
       mapX: 800,
       mapY: 160
@@ -557,7 +557,7 @@ export function FastTravelModal({ currentZoneKey = 'StartingKingdomScene', onClo
                   }}
                   className="px-3.5 py-2 rounded-xl bg-linear-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-display text-xs font-black uppercase tracking-wider cursor-pointer"
                 >
-                  Arcade Universe (Maze Schedule / Spotlight / FAQ)
+                  Arcade Universe (Pac-Man / Spotlight / FAQ)
                 </button>
               )}
               {onOpenMiniGames && (

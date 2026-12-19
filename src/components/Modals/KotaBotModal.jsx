@@ -94,7 +94,7 @@ export function KotaBotModal({
       label: 'CULTURAL EVENTS',
       badge: '7 EVENTS',
       title: 'Music, Fashion & Showdowns',
-      content: `Ready for electrifying cultural stages? Culture Kingdom features:\n\n• STARSHIP IMPOSTOR: Real-life social deduction & sabotage strategy.\n• BAND NIGHT: Battle of the college acoustic and rock musical bands.\n• RED LIGHT ARENA: High-stakes survival agility & elimination trials.\n• CONCERT NIGHT: Strobe-lit live band performance.\n• FASHION SHOW: Runway style & avant-garde costume walk.\n• DANCE BATTLE: Solo & squad street dance showdown.\n• BOTANICAL BID: Live strategic resource auction & bidding game.`,
+      content: `Ready for electrifying cultural stages? Culture Kingdom features:\n\n• AMONG US: Real-life social deduction & sabotage strategy.\n• BAND NIGHT: Battle of the college acoustic and rock musical bands.\n• SQUID GAME: High-stakes survival agility & elimination trials.\n• CONCERT NIGHT: Strobe-lit live band performance.\n• FASHION SHOW: Runway style & avant-garde costume walk.\n• DANCE BATTLE: Solo & squad street dance showdown.\n• BOTANICAL BID: Live strategic resource auction & bidding game.`,
       actionLabel: 'BROWSE CULTURAL EVENTS (7)',
       actionIcon: Flame,
       onAction: () => {
