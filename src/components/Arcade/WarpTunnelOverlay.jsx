@@ -8,7 +8,7 @@ export function WarpTunnelOverlay({ data, onComplete }) {
   const [dots, setDots] = useState('');
 
   // Destination name with clean fallback
-  const destination = data?.destinationName?.replace('WARP TUNNEL: ', '') || 'TECH REALM';
+  const destination = data?.destinationName?.replace(/^WARP TUNNEL:\s*/i, '') || 'TECH REALM';
 
   // Animated dots
   useEffect(() => {
@@ -113,15 +113,15 @@ export function WarpTunnelOverlay({ data, onComplete }) {
       {/* 2. Neon CRT Scanline Grid */}
       <div className="absolute inset-0 z-10 pointer-events-none opacity-40 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.7)_50%)] bg-size-[100%_4px]" />
 
-      {/* 3. Central Hyperspace Warp Tube & Flying Mario */}
+      {/* 3. Central Stage Portal & Flying Pixel Explorer */}
       <div className="relative z-20 flex flex-col items-center">
         
-        {/* Glowing Warp Tunnel Ring */}
+        {/* Glowing Stage Portal Ring */}
         <div className="relative w-48 h-48 sm:w-64 sm:h-64 rounded-full border-4 border-cyan-400 flex items-center justify-center shadow-[0_0_60px_#06b6d4] animate-pulse">
           <div className="absolute inset-2 rounded-full border-2 border-dashed border-pink-400 animate-spin" style={{ animationDuration: '6s' }} />
           <div className="absolute inset-6 rounded-full border-2 border-yellow-400 animate-ping" style={{ animationDuration: '1.2s' }} />
 
-          {/* Flying Super Mario in Warp Stream */}
+          {/* Flying Pixel Explorer in Portal Stream */}
           <div className="relative z-30 transform scale-125 sm:scale-150 animate-bounce">
             <SuperMarioSprite />
           </div>

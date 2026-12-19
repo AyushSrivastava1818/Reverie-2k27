@@ -58,7 +58,7 @@ export function ReverieLiveModal({ onClose, onSelectEvent }) {
                 </span>
               </div>
               <p className="font-body text-xs text-purple-300 font-medium">
-                Official 4-day itinerary (Thu–Sun) • Venues, timings &amp; schedule (day-wise assignment pending confirmation)
+                Official 4-day itinerary (Thu–Sun) • Feb 18–21, 2027 • IIIT Kota
               </p>
             </div>
           </div>

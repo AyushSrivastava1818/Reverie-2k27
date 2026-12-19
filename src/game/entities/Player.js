@@ -165,7 +165,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
       }
     }
 
-    // Variable Jump (hold for higher jump)
+    // Consistent full jump height on both single tap and hold
     if (jumpPressed) {
       this.jumpBufferMs = 150;
     } else if (this.jumpBufferMs > 0) {
@@ -179,12 +179,6 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
       this.jumpCutApplied = false;
       soundEngine.playJump();
       this.anims.play(`${this.currentSkin}-jump`, true);
-    }
-
-    // Cut jump height once when button is released early (framerate-independent)
-    if (!jumpPressed && !this.jumpCutApplied && this.body.velocity.y < -220) {
-      this.setVelocityY(this.body.velocity.y * 0.55);
-      this.jumpCutApplied = true;
     }
 
     // Air animation

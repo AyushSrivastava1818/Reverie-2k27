@@ -1,6 +1,6 @@
 import React from 'react';
 import { Mail, FileDown, ExternalLink, MapPin, Calendar } from 'lucide-react';
-import { socialLinks } from '../../data/contacts';
+import { socialLinks, landingContacts, FESTIVAL_EMAIL } from '../../data/contacts';
 
 export function Footer({ onNavigate }) {
   return (
@@ -37,13 +37,13 @@ export function Footer({ onNavigate }) {
           <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-1.5 text-sm font-body">
             {[
               { label: 'Events', path: '/events' },
-              { label: 'Schedule (Live)', path: '/schedule' },
+              { label: 'Schedule', path: '/schedule' },
               { label: 'Sponsors', path: '/sponsors' },
               { label: 'Gallery', path: '/gallery' },
               { label: 'About & FAQ', path: '/about' },
               { label: 'Team', path: '/team' },
               { label: 'Contact', path: '/contact' },
-              { label: 'Festival Map', path: '/map' }
+              { label: 'Pixelverse Map', path: '/map' }
             ].map((item) => (
               <button
                 key={item.path}
@@ -56,15 +56,12 @@ export function Footer({ onNavigate }) {
             ))}
           </nav>
           <div className="pt-1">
-            <a
-              href="/Reverie-Brochure2k27.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 min-h-10 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-500/60 text-purple-100 font-display text-xs font-bold uppercase tracking-wider transition"
+            <span
+              className="inline-flex items-center gap-2 px-3.5 py-2 min-h-10 rounded-xl bg-purple-950/60 border border-purple-700/60 text-purple-200/80 font-display text-xs font-bold uppercase tracking-wider"
             >
-              <FileDown size={14} className="text-yellow-400" />
-              <span>Fest Brochure (PDF)</span>
-            </a>
+              <FileDown size={14} className="text-yellow-400/80" />
+              <span>Brochure Coming Soon</span>
+            </span>
           </div>
         </div>
 
@@ -74,12 +71,27 @@ export function Footer({ onNavigate }) {
             Contact &amp; Organizing Body
           </h3>
           <a
-            href="mailto:iiitkotareverie@gmail.com"
+            href={`mailto:${FESTIVAL_EMAIL}`}
             className="inline-flex items-center gap-2 text-sm font-body font-semibold text-yellow-300 hover:text-yellow-200 underline underline-offset-4"
           >
             <Mail size={15} />
-            <span>iiitkotareverie@gmail.com</span>
+            <span>{FESTIVAL_EMAIL}</span>
           </a>
+          <div className="space-y-1.5 pt-1">
+            {landingContacts.map((c) => (
+              <div key={c.email} className="text-xs font-body text-slate-200 leading-snug">
+                <span className="font-display font-bold text-white">{c.name}</span>
+                <span className="text-slate-400"> • </span>
+                <a href={`tel:${c.phone.replace(/\s+/g, '')}`} className="text-emerald-300 hover:underline">
+                  {c.phone}
+                </a>
+                <span className="text-slate-400"> • </span>
+                <a href={`mailto:${c.email}`} className="text-cyan-300 hover:underline break-all">
+                  {c.email}
+                </a>
+              </div>
+            ))}
+          </div>
           <p className="text-xs font-body text-slate-400">
             Social channels below belong to TechKnow Council (Organizing Body):
           </p>

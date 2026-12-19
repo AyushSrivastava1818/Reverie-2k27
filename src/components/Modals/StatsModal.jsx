@@ -423,7 +423,7 @@ export function StatsModal({ onClose, initialTab = 'stats' }) {
             </div>
 
             <div className="p-4 rounded-xl bg-[#140b2e] border border-purple-600/50 text-xs font-body font-semibold text-purple-200 text-center">
-              ✨ Verified impact metrics sourced directly from official REVERIE records. IIIT Kota Annual Festival.
+              REVERIE 2K27 • IIIT Kota Annual Techno-Cultural Festival (Feb 18–21, 2027).
             </div>
           </div>
         )}

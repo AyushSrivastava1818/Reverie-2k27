@@ -117,6 +117,7 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
   const setDirection = useCallback((dir) => {
     if (!stateRef.current) return;
     stateRef.current.pacman.nextDir = dir;
+    stateRef.current.pacman.nextDirAt = performance.now();
   }, []);
 
   // Keyboard Controls
@@ -202,6 +203,10 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
         ent.lastTurnRow = centerRow;
 
         if (isPac) {
+          // Expire stale queued turn after 450ms so one old tap doesn't steer unexpectedly later
+          if (ent.nextDir !== ent.dir && ent.nextDirAt && performance.now() - ent.nextDirAt > 450) {
+            ent.nextDir = ent.dir;
+          }
           const nd = DIRS[ent.nextDir];
           if (!isWall(grid, centerCol + nd.dx, centerRow + nd.dy)) {
             ent.dir = ent.nextDir;

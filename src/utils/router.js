@@ -74,6 +74,21 @@ export function updateDocumentMeta(route) {
     case 'contact':
       title = 'Contact (Box Office) | REVERIE 2K27 — IIIT Kota';
       break;
+    case 'play':
+      title = 'Play Pixelverse World | REVERIE 2K27 — IIIT Kota';
+      break;
+    case 'arcade':
+      title = 'Arcade Universe | REVERIE 2K27 — IIIT Kota';
+      break;
+    case 'map':
+      title = 'Pixelverse Map | REVERIE 2K27 — IIIT Kota';
+      break;
+    case 'stats':
+      title = 'Stats & Progress | REVERIE 2K27 — IIIT Kota';
+      break;
+    case 'skins':
+      title = 'Character Wardrobe | REVERIE 2K27 — IIIT Kota';
+      break;
     case 'not-found':
       title = '404 — Page Not Found | REVERIE 2K27';
       break;
@@ -84,4 +99,12 @@ export function updateDocumentMeta(route) {
   document.title = title;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.setAttribute('content', desc);
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.setAttribute('content', title);
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) ogDesc.setAttribute('content', desc);
+  const twTitle = document.querySelector('meta[name="twitter:title"]');
+  if (twTitle) twTitle.setAttribute('content', title);
+  const twDesc = document.querySelector('meta[name="twitter:description"]');
+  if (twDesc) twDesc.setAttribute('content', desc);
 }

@@ -54,10 +54,10 @@ export function ArcadeAdventureModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 select-none animate-in fade-in duration-200 p-1 sm:p-3">
       
       {/* AUTHENTIC RETRO ARCADE CABINET HOUSING */}
-      <div className="relative w-full max-w-6xl h-[98vh] h-[98dvh] flex flex-col bg-[#05020c] border-[5px] border-[#2e2640] rounded-3xl shadow-[0_0_90px_rgba(168,85,247,0.7)] overflow-hidden">
+      <div className="relative w-full max-w-6xl h-[98dvh] flex flex-col bg-[#05020c] border-4 border-[#2e2640] rounded-3xl shadow-2xl overflow-hidden">
         
         {/* 1. TOP ILLUMINATED ARCADE CABINET MARQUEE */}
-        <div className="shrink-0 flex items-center justify-between px-3 sm:px-6 py-2 bg-linear-to-r from-[#18092e] via-[#2d1252] to-[#18092e] border-b-[3px] border-[#fbbf24] shadow-lg">
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-3 sm:px-6 py-2 bg-linear-to-r from-[#18092e] via-[#2d1252] to-[#18092e] border-b-[3px] border-[#fbbf24] shadow-lg">
           
           {/* Left Speaker Grill & Chaser LEDs */}
           <div className="flex items-center gap-2">

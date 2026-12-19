@@ -24,7 +24,7 @@ const FAQS = [
   },
   {
     q: 'What about accommodation and travel from Kota Junction?',
-    a: '[Pending Confirmation] Accommodation and campus transit details will be updated here once finalized by the organizing committee.'
+    a: 'IIIT Kota Permanent Campus is located in Ranpur, Kota. For outstation accommodation and campus transit queries, email iiitkotareverie@gmail.com or call the PR team listed in Contact.'
   }
 ];
 
@@ -107,9 +107,6 @@ export function AboutFaqModal({ initialTab = 'about', onClose, onNavigate }) {
                 <p className="font-body text-sm sm:text-base text-slate-200 leading-relaxed">
                   {festivalAbout.festDescription}
                 </p>
-                <p className="font-body text-xs text-amber-300/90">
-                  [Note: Additional 2K27 theme & highlights copy pending organizer confirmation.]
-                </p>
               </div>
 
               <div className="p-4 sm:p-5 rounded-2xl bg-[#120826] border border-purple-800/70 space-y-2">
@@ -144,7 +141,7 @@ export function AboutFaqModal({ initialTab = 'about', onClose, onNavigate }) {
                   Organizing Team &amp; Secretariat
                 </h2>
                 <p className="font-body text-sm text-slate-300 mt-1">
-                  Organized by TechKnow Council &amp; Student Body, IIIT Kota. Full committee roster pending confirmation.
+                  Organized by TechKnow Council &amp; Student Body, IIIT Kota.
                 </p>
               </div>
 
@@ -164,10 +161,6 @@ export function AboutFaqModal({ initialTab = 'about', onClose, onNavigate }) {
                     </a>
                   </div>
                 ))}
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#120826] border border-dashed border-amber-500/50 text-sm font-body text-amber-200">
-                [Placeholder: Additional fest conveners, cultural leads, and technical leads will be listed here once confirmed.]
               </div>
 
               <div>

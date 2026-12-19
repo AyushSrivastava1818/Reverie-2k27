@@ -2,7 +2,7 @@ export const eventsData = [
   // --- FLAGSHIP EVENTS (4) ---
   {
     id: 'hackthechain',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '10:00 AM - 10:00 AM (24H)',
     image: '/assets/events/hackthechain.jpg',
     title: 'HACKTHECHAIN',
@@ -23,7 +23,7 @@ export const eventsData = [
       'All code must be version controlled on GitHub with clear commit history.'
     ],
     coordinators: [
-      { name: 'Shivang Singh', phone: '82798 16830' },
+      { name: 'Shivang Singh', phone: '+91 82798 16830' },
       { name: 'TechKnow Council Leads', role: 'Hackathon Organizing Team' }
     ],
     registrationLink: null,
@@ -52,7 +52,7 @@ export const eventsData = [
       'Special grand mystery prize awarded to top token high-scorers.'
     ],
     coordinators: [
-      { name: 'Virag Jain', phone: '6376 069 193' },
+      { name: 'Virag Jain', phone: '+91 63760 69193' },
       { name: 'Carnival Operations Team', role: 'Student Council' }
     ],
     registrationLink: null,
@@ -61,7 +61,7 @@ export const eventsData = [
   },
   {
     id: 'pronite',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '07:30 PM - 11:00 PM',
     image: '/assets/events/pronite.jpg',
     title: 'PRONITE',
@@ -81,7 +81,7 @@ export const eventsData = [
       'Prohibited items include alcohol, sharp objects, and unauthorized recording gear.'
     ],
     coordinators: [
-      { name: 'Avinash Galam', phone: '89518 17574' },
+      { name: 'Avinash Galam', phone: '+91 89518 17574' },
       { name: 'Pronite Hospitality Team', role: 'TechKnow PR' }
     ],
     registrationLink: null,
@@ -90,7 +90,7 @@ export const eventsData = [
   },
   {
     id: 'faculty-fumble',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '04:00 PM - 06:00 PM',
     image: '/assets/events/faculty-fumble.jpg',
     title: 'FACULTY FUMBLE',
@@ -110,7 +110,7 @@ export const eventsData = [
       'Strictly good vibes, laughs, and lighthearted campus fun.'
     ],
     coordinators: [
-      { name: 'Vinayak Pokhariya', phone: '79768 66911' },
+      { name: 'Vinayak Pokhariya', phone: '+91 79768 66911' },
       { name: 'Faculty Relations Committee', role: 'TechKnow Council' }
     ],
     registrationLink: null,
@@ -121,7 +121,7 @@ export const eventsData = [
   // --- TECHNICAL EVENTS (7) ---
   {
     id: 'endeavour',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '10:00 AM - 01:00 PM',
     image: '/assets/events/endeavour.jpg',
     title: 'ENDEAVOUR',
@@ -141,7 +141,7 @@ export const eventsData = [
       'Languages permitted: C++, Java, Python 3.'
     ],
     coordinators: [
-      { name: 'Shivang Singh', phone: '82798 16830' },
+      { name: 'Shivang Singh', phone: '+91 82798 16830' },
       { name: 'Coding Club Leads', role: 'Technical Society' }
     ],
     registrationLink: null,
@@ -150,7 +150,7 @@ export const eventsData = [
   },
   {
     id: 'byte-break',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '11:30 AM - 01:30 PM',
     image: '/assets/events/byte-break.jpg',
     title: 'BYTE-BREAK',
@@ -170,7 +170,7 @@ export const eventsData = [
       'Hints incur a 3-minute time deduction on final clearance time.'
     ],
     coordinators: [
-      { name: 'Virag Jain', phone: '6376 069 193' },
+      { name: 'Virag Jain', phone: '+91 63760 69193' },
       { name: 'Hardware & IoT Club', role: 'Event Team' }
     ],
     registrationLink: null,
@@ -179,7 +179,7 @@ export const eventsData = [
   },
   {
     id: 'dsa-sprint',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '11:00 AM - 01:30 PM',
     image: '/assets/events/dsa-sprint.jpg',
     title: 'DSA SPRINT',
@@ -199,7 +199,7 @@ export const eventsData = [
       'Strict anti-cheat plagiarism analysis across all submitted solutions.'
     ],
     coordinators: [
-      { name: 'Shivang Singh', phone: '82798 16830' }
+      { name: 'Shivang Singh', phone: '+91 82798 16830' }
     ],
     registrationLink: null,
     registrationDeadline: 'TBA',
@@ -207,7 +207,7 @@ export const eventsData = [
   },
   {
     id: 'tradex',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '01:30 PM - 03:30 PM',
     image: '/assets/events/tradex.jpg',
     title: 'TRADEX',
@@ -227,7 +227,7 @@ export const eventsData = [
       'Highest risk-adjusted portfolio return wins the crown.'
     ],
     coordinators: [
-      { name: 'Avinash Galam', phone: '89518 17574' }
+      { name: 'Avinash Galam', phone: '+91 89518 17574' }
     ],
     registrationLink: null,
     registrationDeadline: 'TBA',
@@ -235,7 +235,7 @@ export const eventsData = [
   },
   {
     id: 'summit-league',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '03:30 PM - 06:30 PM',
     image: '/assets/events/summit-league.jpg',
     title: 'SUMMIT LEAGUE',
@@ -255,7 +255,7 @@ export const eventsData = [
       'Emulators or unauthorized scripts will result in instant forfeit.'
     ],
     coordinators: [
-      { name: 'Virag Jain', phone: '6376 069 193' }
+      { name: 'Virag Jain', phone: '+91 63760 69193' }
     ],
     registrationLink: null,
     registrationDeadline: 'TBA',
@@ -263,7 +263,7 @@ export const eventsData = [
   },
   {
     id: 'designx',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '11:00 AM - 01:00 PM',
     image: '/assets/events/designx.jpg',
     title: 'DESIGNX',
@@ -283,7 +283,7 @@ export const eventsData = [
       'Evaluation criteria: visual hierarchy, originality, responsiveness, and usability.'
     ],
     coordinators: [
-      { name: 'Vinayak Pokhariya', phone: '79768 66911' }
+      { name: 'Vinayak Pokhariya', phone: '+91 79768 66911' }
     ],
     registrationLink: null,
     registrationDeadline: 'TBA',
@@ -291,7 +291,7 @@ export const eventsData = [
   },
   {
     id: 'robo-soccer',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '02:00 PM - 05:00 PM',
     image: '/assets/events/robo-soccer.jpg',
     title: 'ROBO SOCCER',
@@ -311,7 +311,7 @@ export const eventsData = [
       'Matches consist of two 4-minute halves of intense goal-scoring action.'
     ],
     coordinators: [
-      { name: 'Shivang Singh', phone: '82798 16830' }
+      { name: 'Shivang Singh', phone: '+91 82798 16830' }
     ],
     registrationLink: null,
     registrationDeadline: 'TBA',
@@ -321,7 +321,7 @@ export const eventsData = [
   // --- CULTURAL EVENTS (7) ---
   {
     id: 'botanical-bid',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '02:00 PM - 04:00 PM',
     image: '/assets/events/botanical-bid.jpg',
     title: 'BOTANICAL BID',
@@ -341,7 +341,7 @@ export const eventsData = [
       'Highest portfolio valuation at close wins.'
     ],
     coordinators: [
-      { name: 'Vinayak Pokhariya', phone: '79768 66911' }
+      { name: 'Vinayak Pokhariya', phone: '+91 79768 66911' }
     ],
     registrationLink: null,
     registrationDeadline: 'TBA',
@@ -349,27 +349,27 @@ export const eventsData = [
   },
   {
     id: 'among-us',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '04:30 PM - 06:30 PM',
     image: '/assets/events/among-us.jpg',
-    title: 'AMONG US',
+    title: 'STARSHIP IMPOSTOR',
     category: 'cultural',
     zone: 'culture',
     pipeColor: 'pink',
     tagline: 'TRUST NO ONE. THINK FAST. SURVIVE.',
     shortDesc: 'Real-world live social deduction experience with crewmates, impostors, physical mini-tasks, and emergency meetings.',
-    description: 'Among Us brought a thrilling twist of social deduction to the tech summit, challenging participants to balance technical tasks with the art of deception. While crewmates scramble to complete physical and digital objectives across the hall, impostors lurk in the shadows attempting sabotage without getting caught during emergency discussions.',
+    description: 'Starship Impostor brings a thrilling twist of social deduction to the festival, challenging participants to balance quick checkpoint tasks with the art of deception. While crewmates scramble to complete physical and digital objectives across the hall, impostors lurk attempting sabotage without getting caught during emergency discussions.',
     venue: 'Academic Block Floor 2',
     teamSize: 'Solo (Assigned into 10-player lobbies)',
     eligibility: 'All registered participants.',
-    prizePool: '₹10,000 + Among Us Collectibles',
+    prizePool: '₹10,000 + Collectibles',
     rules: [
       'Crewmates complete designated checkpoint tasks to fill the group bar.',
       'Impostors perform silent tags and invoke room lockdowns.',
       'Emergency meetings called at the central round table with strict 2-minute voting.'
     ],
     coordinators: [
-      { name: 'Virag Jain', phone: '6376 069 193' }
+      { name: 'Virag Jain', phone: '+91 63760 69193' }
     ],
     registrationLink: null,
     registrationDeadline: 'TBA',
@@ -377,7 +377,7 @@ export const eventsData = [
   },
   {
     id: 'band-night',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '07:00 PM - 10:00 PM',
     image: '/assets/events/band-night.jpg',
     title: 'BAND NIGHT',
@@ -397,7 +397,7 @@ export const eventsData = [
       'Judged on musical tight-knit harmony, stage presence, and crowd resonance.'
     ],
     coordinators: [
-      { name: 'Avinash Galam', phone: '89518 17574' }
+      { name: 'Avinash Galam', phone: '+91 89518 17574' }
     ],
     registrationLink: null,
     registrationDeadline: 'TBA',
@@ -405,16 +405,16 @@ export const eventsData = [
   },
   {
     id: 'squid-game',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '03:00 PM - 05:00 PM',
     image: '/assets/events/squid-game.jpg',
-    title: 'SQUID GAME',
+    title: 'RED LIGHT ARENA',
     category: 'cultural',
     zone: 'culture',
     pipeColor: 'pink',
     tagline: 'SURVIVE THE PRESSURE. PLAY SMART. BE THE LAST STANDING',
-    shortDesc: 'High-stakes physical and mental elimination challenges inspired by iconic playground games.',
-    description: 'Squid Game brought the high-stakes tension of the global phenomenon to life, testing participants nerves, patience, and physical precision. In this real-life adaptation, players faced a series of intense elimination challenges where a single lapse in focus meant instant knockout. It forced participants to strategize under pressure and prove they had the grit to be the last one standing.',
+    shortDesc: 'High-stakes physical and mental elimination challenges inspired by classic playground games.',
+    description: 'Red Light Arena tests participants nerves, patience, and physical precision in a series of intense elimination challenges where a single lapse in focus means instant knockout. It forces players to strategize under pressure and prove they have the grit to be the last one standing.',
     venue: 'Main Sports Complex Lawn',
     teamSize: 'Solo (Battling through rounds)',
     eligibility: 'All students with a desire to test their reflexes and stamina.',
@@ -425,7 +425,7 @@ export const eventsData = [
       'Referee decisions are final and undisputed.'
     ],
     coordinators: [
-      { name: 'Shivang Singh', phone: '82798 16830' }
+      { name: 'Shivang Singh', phone: '+91 82798 16830' }
     ],
     registrationLink: null,
     registrationDeadline: 'TBA',
@@ -433,7 +433,7 @@ export const eventsData = [
   },
   {
     id: 'concert-night',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '08:45 PM - 10:30 PM',
     image: '/assets/events/concert-night.jpg',
     title: 'CONCERT NIGHT',
@@ -453,7 +453,7 @@ export const eventsData = [
       'Designated areas for VIP passholders, faculty, and general student body.'
     ],
     coordinators: [
-      { name: 'Avinash Galam', phone: '89518 17574' },
+      { name: 'Avinash Galam', phone: '+91 89518 17574' },
       { name: 'Cultural Council Organizers', role: 'Event Leads' }
     ],
     registrationLink: null,
@@ -462,7 +462,7 @@ export const eventsData = [
   },
   {
     id: 'fashion-show',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '07:00 PM - 08:30 PM',
     image: '/assets/events/fashion-show.jpg',
     title: 'FASHION SHOW',
@@ -482,7 +482,7 @@ export const eventsData = [
       'Judged on choreography, theme interpretation, garment aesthetics, and ramp walk.'
     ],
     coordinators: [
-      { name: 'Vinayak Pokhariya', phone: '79768 66911' }
+      { name: 'Vinayak Pokhariya', phone: '+91 79768 66911' }
     ],
     registrationLink: null,
     registrationDeadline: 'TBA',
@@ -490,7 +490,7 @@ export const eventsData = [
   },
   {
     id: 'dance-battle',
-    date: 'Feb 18–21, 2027 (Day Assignment Pending)',
+    date: 'Feb 18–21, 2027',
     time: '05:00 PM - 06:45 PM',
     image: '/assets/events/dance-battle.jpg',
     title: 'DANCE BATTLE',
@@ -510,7 +510,7 @@ export const eventsData = [
       'No physical contact or unsportsmanlike behavior permitted during battles.'
     ],
     coordinators: [
-      { name: 'Virag Jain', phone: '6376 069 193' }
+      { name: 'Virag Jain', phone: '+91 63760 69193' }
     ],
     registrationLink: null,
     registrationDeadline: 'TBA',

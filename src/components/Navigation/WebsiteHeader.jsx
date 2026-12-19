@@ -100,13 +100,13 @@ export function WebsiteHeader({
   // Unified desktop + mobile navigation with plain + theme labels
   const NAV_ITEMS = [
     { label: 'Events', icon: List, color: 'text-pink-400', border: 'border-pink-500/60 hover:border-pink-400 bg-pink-950/60 text-pink-100', action: onOpenDirectory },
-    { label: 'Schedule (Live)', icon: Radio, color: 'text-rose-400', border: 'border-rose-500/70 hover:border-rose-400 bg-rose-950/70 text-rose-100', action: onOpenLive },
+    { label: 'Schedule', icon: Radio, color: 'text-rose-400', border: 'border-rose-500/70 hover:border-rose-400 bg-rose-950/70 text-rose-100', action: onOpenLive },
     { label: 'Gallery (Glimpses)', icon: ImageIcon, color: 'text-indigo-300', border: 'border-indigo-500/60 hover:border-indigo-400 bg-indigo-950/60 text-indigo-100', action: onOpenGallery },
     { label: 'Sponsors', icon: HeartHandshake, color: 'text-emerald-400', border: 'border-emerald-500/70 hover:border-emerald-400 bg-emerald-950/70 text-emerald-100', action: onOpenSponsors },
     { label: 'About & FAQ', icon: HelpCircle, color: 'text-cyan-400', border: 'border-cyan-500/60 hover:border-cyan-400 bg-cyan-950/60 text-cyan-100', action: onOpenAboutFaq },
     { label: 'Team', icon: Users, color: 'text-amber-300', border: 'border-amber-500/60 hover:border-amber-400 bg-amber-950/60 text-amber-100', action: onOpenTeam },
     { label: 'Contact', icon: Phone, color: 'text-teal-300', border: 'border-teal-500/60 hover:border-teal-400 bg-teal-950/60 text-teal-100', action: onOpenContacts },
-    { label: 'Map', icon: Compass, color: 'text-yellow-300', border: 'border-yellow-500/60 hover:border-yellow-400 bg-yellow-950/60 text-yellow-100', action: onOpenMap },
+    { label: 'Pixelverse Map', icon: Compass, color: 'text-yellow-300', border: 'border-yellow-500/60 hover:border-yellow-400 bg-yellow-950/60 text-yellow-100', action: onOpenMap },
     { label: 'Arcade', icon: Gamepad2, color: 'text-fuchsia-300', border: 'border-fuchsia-500/70 hover:border-fuchsia-300 bg-purple-950/80 text-fuchsia-100', action: onOpenArcade }
   ];
 

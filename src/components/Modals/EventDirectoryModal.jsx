@@ -9,20 +9,30 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
   const [activeCategory, setActiveCategory] = useState(initialCategory || 'all');
   const [searchQuery, setSearchQuery] = useState('');
 
+  const [savedIds] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('reverie_favorites') || '[]');
+    } catch {
+      return [];
+    }
+  });
+
   const categoryCounts = useMemo(() => {
-    const counts = { all: eventsData.length, flagship: 0, technical: 0, cultural: 0 };
+    const counts = { all: eventsData.length, flagship: 0, technical: 0, cultural: 0, saved: savedIds.length };
     for (const ev of eventsData) {
       if (ev.category && counts[ev.category] !== undefined) {
         counts[ev.category] += 1;
       }
     }
     return counts;
-  }, []);
+  }, [savedIds]);
 
   const filteredEvents = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return eventsData.filter((ev) => {
-      const matchesCategory = activeCategory === 'all' || ev.category === activeCategory;
+      const matchesCategory =
+        activeCategory === 'all' ||
+        (activeCategory === 'saved' ? savedIds.includes(ev.id) : ev.category === activeCategory);
       if (!matchesCategory) return false;
       if (!q) return true;
       return (
@@ -31,7 +41,7 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
         ev.shortDesc.toLowerCase().includes(q)
       );
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, searchQuery, savedIds]);
 
   const getCategoryColor = (cat) => {
     switch (cat) {
@@ -113,7 +123,8 @@ export function EventDirectoryModal({ onSelectEvent, onClose, initialCategory = 
               { id: 'all', label: `ALL EVENTS (${categoryCounts.all})` },
               { id: 'flagship', label: `FLAGSHIP (${categoryCounts.flagship})` },
               { id: 'technical', label: `TECHNICAL (${categoryCounts.technical})` },
-              { id: 'cultural', label: `CULTURAL (${categoryCounts.cultural})` }
+              { id: 'cultural', label: `CULTURAL (${categoryCounts.cultural})` },
+              { id: 'saved', label: `SAVED (${categoryCounts.saved})` }
             ].map((tab) => (
               <button
                 key={tab.id}

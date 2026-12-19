@@ -7,8 +7,8 @@ export const festivalAnnouncements = [
     badge: 'URGENT',
     color: 'rose',
     title: 'HackTheChain 24H Hackathon',
-    message: 'Slot allocations closing soon on Unstop. Check team confirmation emails.',
-    time: 'Live Update'
+    message: 'Registrations opening soon. Official portal links will be published on each event card.',
+    time: 'Update'
   },
   {
     id: 'ann-2',
@@ -72,7 +72,7 @@ export const festivalSchedule = [
     id: 'd1-4',
     day: 1,
     time: '04:30 PM - 06:30 PM',
-    title: 'Among Us (In-Person)',
+    title: 'Starship Impostor (In-Person)',
     eventId: 'among-us',
     category: 'cultural',
     venue: 'Open Lawn & Campus Arena',
@@ -186,7 +186,7 @@ export const festivalSchedule = [
     id: 'd3-4',
     day: 3,
     time: '03:00 PM - 05:00 PM',
-    title: 'Squid Game (Elimination Trials)',
+    title: 'Red Light Arena (Elimination Trials)',
     eventId: 'squid-game',
     category: 'cultural',
     venue: 'Sports Ground',
@@ -216,22 +216,20 @@ export const festivalSchedule = [
     id: 'd3-7',
     day: 3,
     time: '07:30 PM - 11:00 PM',
-    title: 'PRONITE GRAND FINALE',
+    title: 'PRONITE FLAGSHIP NIGHT',
     eventId: 'pronite',
     category: 'flagship',
     venue: 'Mega Concert Arena (Main Grounds)',
-    desc: 'The grand festival closing celebration featuring celebrity DJ artist and laser show.'
-  }
-,
-  // DAY 4 (Feb 21, 2027) — Day-wise event assignment pending confirmation
+    desc: 'High-energy flagship night featuring guest DJ artist and laser show.'
+  },
   {
     id: 'd4-1',
     day: 4,
     time: 'TBA',
-    title: 'Day 4 Schedule (Pending Confirmation)',
+    title: 'Day 4 Lineup — TBA',
     category: 'flagship',
     venue: 'IIIT Kota Campus',
-    desc: 'Feb 21, 2027 (Sunday) event lineup and closing ceremony timings will be updated once finalized.',
+    desc: 'Feb 21, 2027 (Sunday) event lineup and closing ceremony timings will be announced soon.',
     registrable: false
   }
 ];

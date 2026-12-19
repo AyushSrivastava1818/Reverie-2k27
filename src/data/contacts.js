@@ -1,4 +1,18 @@
 export const FESTIVAL_EMAIL = 'iiitkotareverie@gmail.com';
+export const COUNCIL_EMAIL = 'techknow@iiitkota.ac.in';
+
+export const landingContacts = [
+  {
+    name: 'Raghvendra Singh',
+    phone: '+91 75973 90369',
+    email: '2024kucp1142@iiitkota.ac.in'
+  },
+  {
+    name: 'Akash Prajapati',
+    phone: '+91 70395 80121',
+    email: '2024kucpp1152@iiitkota.ac.in'
+  }
+];
 
 export const contactPersons = [
   {
@@ -29,7 +43,6 @@ export const contactPersons = [
 
 export const socialLinks = [
   { platform: 'Instagram', handle: '@techknow_council', url: 'https://instagram.com/techknow_council' },
-  { platform: 'Twitter / X', handle: '@techknowiiitkota', url: 'https://x.com/techknowiiitkota' },
   { platform: 'LinkedIn', handle: 'TechKnow Council IIIT Kota', url: 'https://linkedin.com/company/techknowiiitkota' },
   { platform: 'Organizing Portal', handle: 'techknowcouncil.com', url: 'https://techknowcouncil.com' },
   { platform: 'Institute Portal', handle: 'iiitkota.ac.in/techknow', url: 'https://www.iiitkota.ac.in/techknow' }

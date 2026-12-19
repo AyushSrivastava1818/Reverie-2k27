@@ -85,6 +85,19 @@ export function EventArena({ onSelectEvent, initialCategory = 'all' }) {
     }, 300);
   };
 
+  React.useEffect(() => {
+    if (!vsActive) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setVsActive(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, [vsActive]);
+
   const currentArchetype = selectedEvent ? getFighterArchetype(selectedEvent) : null;
 
   return (
@@ -110,7 +123,7 @@ export function EventArena({ onSelectEvent, initialCategory = 'all' }) {
               </span>
             </div>
             <p className="font-body text-xs text-slate-300 hidden sm:block">
-              Select an event to view full prize pools, rules, and Unstop registration portals.
+              Select an event to view full prize pools, rules, and registration status.
             </p>
           </div>
         </div>
@@ -301,18 +314,10 @@ export function EventArena({ onSelectEvent, initialCategory = 'all' }) {
 
             {/* Prominent Action Buttons */}
             <div className="pt-4 border-t border-purple-900/60 flex flex-col gap-2.5">
-              {/* PRIMARY: REGISTER ON UNSTOP */}
-              {selectedEvent.registrationLink && (
-                <a
-                  href={selectedEvent.registrationLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-linear-to-r from-pink-600 via-rose-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-display text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-pink-600/30 transition-all cursor-pointer text-center"
-                >
-                  <ExternalLink size={16} />
-                  <span>REGISTER ON UNSTOP / PORTAL</span>
-                </a>
-              )}
+              {/* PRIMARY: REGISTRATION STATUS */}
+              <div className="w-full py-3 rounded-xl bg-amber-950/90 border border-amber-400/70 text-amber-200 font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 text-center">
+                <span>Registration Opening Soon</span>
+              </div>
 
               {/* SECONDARY ACTIONS: VS INTRO & FULL DOSSIER */}
               <div className="grid grid-cols-2 gap-2">
@@ -406,17 +411,9 @@ export function EventArena({ onSelectEvent, initialCategory = 'all' }) {
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center justify-center gap-3">
-              {activeFighter.registrationLink && (
-                <a
-                  href={activeFighter.registrationLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-6 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-display text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-lg shadow-pink-600/30 transition-all"
-                >
-                  <ExternalLink size={14} />
-                  <span>REGISTER ON UNSTOP</span>
-                </a>
-              )}
+              <span className="px-5 py-2.5 rounded-xl bg-amber-950/90 border border-amber-400/70 text-amber-200 font-display text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+                Registration Opening Soon
+              </span>
 
               <button
                 onClick={() => {

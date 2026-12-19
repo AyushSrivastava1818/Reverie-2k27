@@ -157,7 +157,7 @@ export function ContactsModal({ onClose }) {
             <div className="pt-2 border-t border-purple-900/50 flex items-start gap-2 text-xs sm:text-sm font-body text-amber-200/90">
               <Train size={16} className="text-amber-300 shrink-0 mt-0.5" />
               <span>
-                [Pending Confirmation] How-to-reach (bus/shuttle timings from Kota Junction) and outstation accommodation details will be published here.
+                IIIT Kota Permanent Campus is located on the Kota–Jhalawar highway (NH-52) in Ranpur. Contact iiitkotareverie@gmail.com for transit or accommodation queries.
               </span>
             </div>
           </div>

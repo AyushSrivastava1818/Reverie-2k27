@@ -258,17 +258,9 @@ export function ScheduleCircuit({ onSelectEvent }) {
                 <ChevronRight size={16} />
               </button>
 
-              {activeEvent.registrationLink && (
-                <a
-                  href={activeEvent.registrationLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2.5 rounded-xl bg-[#190d3a] hover:bg-purple-900 border border-purple-600/70 text-slate-200 hover:text-white font-display text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all text-center"
-                >
-                  <ExternalLink size={14} />
-                  <span>REGISTER ON UNSTOP / PORTAL</span>
-                </a>
-              )}
+              <div className="w-full py-2.5 rounded-xl bg-amber-950/90 border border-amber-400/60 text-amber-200 font-display text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 text-center">
+                <span>Registration Opening Soon</span>
+              </div>
             </div>
           </div>
         )}

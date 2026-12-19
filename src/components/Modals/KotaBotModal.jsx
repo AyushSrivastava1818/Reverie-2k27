@@ -94,7 +94,7 @@ export function KotaBotModal({
       label: 'CULTURAL EVENTS',
       badge: '7 EVENTS',
       title: 'Music, Fashion & Showdowns',
-      content: `Ready for electrifying cultural stages? Culture Kingdom features:\n\n• AMONG US: Real-life social deduction & sabotage strategy.\n• BAND NIGHT: Battle of the college acoustic and rock musical bands.\n• SQUID GAME: High-stakes survival agility & elimination trials.\n• CONCERT NIGHT: Strobe-lit live band live performance.\n• FASHION SHOW: Runway style & avant-garde costume walk.\n• DANCE BATTLE: Solo & squad street dance showdown.\n• BOTANICAL BID: Live strategic resource auction & bidding game.`,
+      content: `Ready for electrifying cultural stages? Culture Kingdom features:\n\n• STARSHIP IMPOSTOR: Real-life social deduction & sabotage strategy.\n• BAND NIGHT: Battle of the college acoustic and rock musical bands.\n• RED LIGHT ARENA: High-stakes survival agility & elimination trials.\n• CONCERT NIGHT: Strobe-lit live band performance.\n• FASHION SHOW: Runway style & avant-garde costume walk.\n• DANCE BATTLE: Solo & squad street dance showdown.\n• BOTANICAL BID: Live strategic resource auction & bidding game.`,
       actionLabel: 'BROWSE CULTURAL EVENTS (7)',
       actionIcon: Flame,
       onAction: () => {
@@ -106,9 +106,9 @@ export function KotaBotModal({
       id: 'how_to_register',
       icon: '📝',
       label: 'HOW DO I REGISTER?',
-      badge: 'UNSTOP',
+      badge: 'OPENING SOON',
       title: 'Registration & Eligibility Guidelines',
-      content: `Registration is open to all enrolled college and university students across India:\n\n1. Open any event page from the in-game terminals or Event Directory.\n2. Click the bright [REGISTER NOW] button to access the official portal on Unstop.\n3. Both solo participants and cross-college teams are permitted.\n4. All registered attendees receive official certificates of participation and access to festival workshops!`,
+      content: `Registrations for REVERIE 2K27 are opening soon!\n\n1. Browse any event from the in-game terminals or Event Directory.\n2. Official registration links will be published on each event card once live.\n3. Both solo participants and team formats are featured across the 18 events.\n4. For early queries, reach out to iiitkotareverie@gmail.com.`,
       actionLabel: 'OPEN REGISTRATION DIRECTORY',
       actionIcon: List,
       onAction: () => {

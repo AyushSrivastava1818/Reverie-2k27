@@ -296,15 +296,12 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
                 <span className="font-display text-xs text-purple-200 font-black">
                   REVERIE 2K27
                 </span>
-                <a
-                  href="/Reverie-Brochure2k27.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-950/90 hover:bg-yellow-400 hover:text-slate-950 text-yellow-300 font-display text-xs font-black uppercase tracking-wider border border-yellow-400/60 transition-all shrink-0"
+                <span
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-950/70 text-yellow-200/90 font-display text-xs font-black uppercase tracking-wider border border-yellow-400/40 shrink-0"
                 >
                   <Download size={13} />
-                  <span>OFFICIAL BROCHURE</span>
-                </a>
+                  <span>BROCHURE COMING SOON</span>
+                </span>
               </div>
             </Tilt3DCard>
           </div>
@@ -380,13 +377,15 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
               </div>
               <div className="space-y-1 min-w-0" style={{ transform: 'translateZ(15px)' }}>
                 <div className="font-display text-xs text-pink-300 font-black uppercase tracking-wider">
-                  TEAM FORMAT
+                  PARTICIPATION
                 </div>
                 <div className="font-body text-base sm:text-lg font-bold text-white leading-snug">
                   {event.teamSize || 'Open Solo / Team'}
                 </div>
-                <div className="font-body text-xs text-slate-400 font-medium">
-                  Cross-college squads allowed
+                <div className="font-body text-xs text-slate-300 font-medium">
+                  {/solo|individual/i.test(event.teamSize || '') && !/team|squad|duo|2/i.test(event.teamSize || '')
+                    ? 'Individual entry'
+                    : 'Check event rules for team eligibility'}
                 </div>
               </div>
             </div>
@@ -508,22 +507,9 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
 
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">
             {isRegistrable && (
-              registrationUrl ? (
-                <a
-                  href={registrationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => soundEngine.playFanfare()}
-                  className="w-full sm:w-auto px-7 py-3.5 min-h-11 rounded-full bg-linear-to-r from-pink-500 to-rose-600 hover:from-pink-400 hover:to-rose-500 text-white font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer"
-                >
-                  <span>REGISTER ON UNSTOP</span>
-                  <ExternalLink size={16} />
-                </a>
-              ) : (
-                <span className="w-full sm:w-auto px-6 py-3.5 min-h-11 rounded-full bg-amber-950/90 border border-amber-400/70 text-amber-200 font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center justify-center">
-                  Registration Opening Soon
-                </span>
-              )
+              <span className="w-full sm:w-auto px-6 py-3.5 min-h-11 rounded-full bg-amber-950/90 border border-amber-400/70 text-amber-200 font-display text-xs sm:text-sm font-black uppercase tracking-wider flex items-center justify-center">
+                Registration Opening Soon
+              </span>
             )}
 
             <button

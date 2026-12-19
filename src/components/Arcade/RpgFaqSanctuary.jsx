@@ -30,7 +30,7 @@ const RPG_FAQS = [
     id: 5,
     question: 'WHAT ARE THE PRIZES?',
     answer:
-      'Individual event prize details are listed on each event card. Official 2K27 total prize pool announcements are pending confirmation.'
+      'Individual event prize details are listed on each event card. Official 2K27 prize breakdowns will be shared ahead of the festival.'
   }
 ];
 
