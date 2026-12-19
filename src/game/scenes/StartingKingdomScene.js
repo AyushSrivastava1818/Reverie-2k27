@@ -213,7 +213,11 @@ export class StartingKingdomScene extends BaseKingdomScene {
       eligibility: 'Ministry of Education & Govt of Rajasthan Joint Venture',
       prizePool: 'Excellence in Technology',
       rules: ['Explore 5 festival kingdoms', 'Interact with faculty & sponsors'],
-      coordinators: [{ name: 'IIIT Kota', phone: 'www.iiitkota.ac.in' }],
+      coordinators: [
+        { name: 'Raghvendra Singh', role: '2024kucp1142@iiitkota.ac.in', phone: '+91 75973 90369' },
+        { name: 'Akash Prajapati', role: '2024kucpp1152@iiitkota.ac.in', phone: '+91 70395 80121' }
+      ],
+      registrable: false,
       registrationLink: 'https://www.iiitkota.ac.in'
     };
     this.addEventPortal(2160, this.groundY, aboutKotaData);

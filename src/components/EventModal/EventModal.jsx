@@ -248,7 +248,7 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
                     onClick={() => soundEngine.playFanfare()}
                     className="px-8 py-3.5 sm:py-4 min-h-11 rounded-full bg-linear-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-500 text-white font-display text-sm sm:text-base font-black uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-[0_0_25px_rgba(236,72,153,0.5)] border-2 border-pink-300/80 transition-all cursor-pointer"
                   >
-                    <span>{event.id === 'about-reverie' ? 'OFFICIAL WEBSITE' : 'REGISTER NOW'}</span>
+                    <span>{event.id === 'about-reverie' || event.id === 'about-iiit-kota' ? 'OFFICIAL WEBSITE' : 'REGISTER NOW'}</span>
                     <ExternalLink size={17} />
                   </a>
                 ) : (
@@ -498,10 +498,14 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
         <section className="p-6 sm:p-10 rounded-3xl bg-linear-to-r from-[#170a36] via-[#1f0b3d] to-[#120826] border-2 border-purple-500/60 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div className="space-y-1.5">
             <h3 className="font-display text-xl sm:text-2xl font-black text-white uppercase tracking-wide">
-              READY TO COMPETE IN {event.title}?
+              {event.id === 'about-iiit-kota' || event.id === 'about-reverie'
+                ? `LEARN MORE ABOUT ${event.title.replace(/^ABOUT\s+/i, '')}`
+                : `READY TO COMPETE IN ${event.title}?`}
             </h3>
             <p className="font-body text-sm sm:text-base text-purple-200 font-medium">
-              Join participants from colleges across India. Registration closes: {event.registrationDeadline || 'TBA'}.
+              {event.id === 'about-iiit-kota' || event.id === 'about-reverie'
+                ? 'Visit the official website or reach out to the coordinators above.'
+                : `Join participants from colleges across India. Registration closes: ${event.registrationDeadline || 'TBA'}.`}
             </p>
           </div>
 
