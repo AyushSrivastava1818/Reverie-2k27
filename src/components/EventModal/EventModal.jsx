@@ -248,7 +248,7 @@ export function EventModal({ event, onClose, _onOpenGallery, isInGame = false })
                     onClick={() => soundEngine.playFanfare()}
                     className="px-8 py-3.5 sm:py-4 min-h-11 rounded-full bg-linear-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-400 hover:to-rose-500 text-white font-display text-sm sm:text-base font-black uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-[0_0_25px_rgba(236,72,153,0.5)] border-2 border-pink-300/80 transition-all cursor-pointer"
                   >
-                    <span>REGISTER NOW</span>
+                    <span>{event.id === 'about-reverie' ? 'OFFICIAL WEBSITE' : 'REGISTER NOW'}</span>
                     <ExternalLink size={17} />
                   </a>
                 ) : (
