@@ -40,9 +40,12 @@ export function WebsiteHeader({
     };
   }, []);
 
-  // Focus trap & Escape handling for mobile overlay drawer
+  // Focus trap, body scroll lock & Escape handling for mobile overlay drawer
   useEffect(() => {
     if (!mobileMenuOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     const drawerEl = drawerRef.current;
     const focusables = drawerEl
@@ -71,7 +74,10 @@ export function WebsiteHeader({
     };
 
     window.addEventListener('keydown', handleKeyDown, true);
-    return () => window.removeEventListener('keydown', handleKeyDown, true);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown, true);
+    };
   }, [mobileMenuOpen]);
 
   const toggleSound = () => {
@@ -111,6 +117,7 @@ export function WebsiteHeader({
   ];
 
   return (
+    <>
     <header className="relative z-40 w-full min-h-14 sm:min-h-16 bg-[#0c061e]/95 border-b-2 border-purple-500/50 backdrop-blur-md px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shrink-0 shadow-2xl shadow-purple-950/60 select-none">
       {/* LEFT: Brand + Dates/Venue */}
       <button
@@ -190,17 +197,18 @@ export function WebsiteHeader({
           {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
+    </header>
 
-      {/* MOBILE / TABLET OVERLAY DRAWER */}
+      {/* MOBILE / TABLET OVERLAY DRAWER — rendered outside <header> so backdrop-blur-md doesn't trap position:fixed */}
       {mobileMenuOpen && (
         <div
           ref={drawerRef}
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="fixed inset-0 top-14 sm:top-16 z-50 bg-[#090418]/98 backdrop-blur-xl p-5 flex flex-col gap-4 overflow-y-auto overscroll-contain xl:hidden"
+          className="fixed inset-0 z-50 bg-[#090418]/98 backdrop-blur-xl p-5 flex flex-col gap-4 overflow-y-auto overscroll-contain xl:hidden select-none"
         >
-          <div className="flex items-center justify-between border-b border-purple-800/60 pb-3">
+          <div className="flex items-center justify-between border-b border-purple-800/60 pb-3 shrink-0">
             <div>
               <div className="font-display text-sm text-yellow-400 font-black uppercase tracking-wider">
                 REVERIE 2K27 Navigation
@@ -215,7 +223,7 @@ export function WebsiteHeader({
                 setMobileMenuOpen(false);
                 hamburgerRef.current?.focus();
               }}
-              className="min-w-11 min-h-11 flex items-center justify-center rounded-xl bg-slate-800 text-white"
+              className="min-w-11 min-h-11 flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 text-white cursor-pointer"
               aria-label="Close menu"
             >
               <X size={20} />
@@ -240,6 +248,6 @@ export function WebsiteHeader({
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
