@@ -107,8 +107,9 @@ export function GameCanvas() {
     <div 
       ref={containerRef}
       id="phaser-game-container" 
+      onContextMenu={(e) => e.preventDefault()}
       className="relative w-full h-full flex items-center justify-center overflow-hidden bg-[#0a0614] select-none"
-      style={{ touchAction: 'none' }}
+      style={{ touchAction: 'none', WebkitTouchCallout: 'none', WebkitUserSelect: 'none' }}
     >
       {!isLoaded && (
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#0a0614] pointer-events-none">

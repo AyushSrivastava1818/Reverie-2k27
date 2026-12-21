@@ -85,10 +85,11 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
   };
 
   return (
-    // Shown on narrow screens AND touch phones in landscape (coarse pointer up to 1024px)
+    // Shown on narrow screens AND touch devices (including phones in Desktop Site mode)
     <div
+      onContextMenu={(e) => e.preventDefault()}
       className="mobile-controls-bar absolute inset-x-0 bottom-0 z-40 px-2.5 pt-2 pb-[calc(0.85rem+env(safe-area-inset-bottom,0px))] pointer-events-none select-none items-end justify-between gap-1.5"
-      style={{ touchAction: 'none' }}
+      style={{ touchAction: 'none', WebkitTouchCallout: 'none', WebkitUserSelect: 'none' }}
     >
       {/* LEFT CLUSTER: Slide-able Multi-Touch D-Pad Directional Controls */}
       <div
@@ -98,12 +99,13 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
         onPointerUp={handleDpadUp}
         onPointerCancel={handleDpadUp}
         onLostPointerCapture={handleDpadUp}
-        style={{ touchAction: 'none' }}
+        onContextMenu={(e) => e.preventDefault()}
+        style={{ touchAction: 'none', WebkitTouchCallout: 'none' }}
         className="flex items-center gap-1.5 pointer-events-auto shrink-0"
       >
         <button
           type="button"
-          className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-transform pointer-events-none ${
+          className={`mobile-ctrl-btn w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-transform pointer-events-none ${
             leftActive 
               ? 'bg-purple-600 border-pink-400 translate-y-1 shadow-inner' 
               : 'bg-[#181133]/95 border-purple-500/60 shadow-lg shadow-purple-900/40'
@@ -115,7 +117,7 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
 
         <button
           type="button"
-          className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-transform pointer-events-none ${
+          className={`mobile-ctrl-btn w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-transform pointer-events-none ${
             rightActive 
               ? 'bg-purple-600 border-pink-400 translate-y-1 shadow-inner' 
               : 'bg-[#181133]/95 border-purple-500/60 shadow-lg shadow-purple-900/40'
@@ -131,7 +133,7 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
         <button
           type="button"
           onClick={onOpenDirectory}
-          className="w-full min-h-7 px-2.5 py-1 bg-purple-950/95 border border-purple-400/50 rounded-lg text-purple-200 text-[10px] font-display font-bold flex items-center justify-center gap-1 shadow-md active:scale-95"
+          className="mobile-ctrl-pill w-full min-h-7 px-2.5 py-1 bg-purple-950/95 border border-purple-400/50 rounded-lg text-purple-200 text-[10px] font-display font-bold flex items-center justify-center gap-1 shadow-md active:scale-95"
         >
           <Menu size={11} className="text-pink-400 shrink-0" />
           <span>EVENTS</span>
@@ -139,7 +141,7 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
         <button
           type="button"
           onClick={onOpenMap}
-          className="w-full min-h-7 px-2.5 py-1 bg-indigo-950/95 border border-indigo-400/50 rounded-lg text-indigo-200 text-[10px] font-display font-bold flex items-center justify-center gap-1 shadow-md active:scale-95"
+          className="mobile-ctrl-pill w-full min-h-7 px-2.5 py-1 bg-indigo-950/95 border border-indigo-400/50 rounded-lg text-indigo-200 text-[10px] font-display font-bold flex items-center justify-center gap-1 shadow-md active:scale-95"
         >
           <Compass size={11} className="text-yellow-400 shrink-0" />
           <span>MAP</span>
@@ -152,8 +154,9 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
         <button
           type="button"
           onPointerDown={handleInteract}
-          style={{ touchAction: 'none' }}
-          className={`w-12 h-12 rounded-2xl border-2 flex flex-col items-center justify-center transition-transform active:scale-95 ${
+          onContextMenu={(e) => e.preventDefault()}
+          style={{ touchAction: 'none', WebkitTouchCallout: 'none' }}
+          className={`mobile-ctrl-btn w-12 h-12 rounded-2xl border-2 flex flex-col items-center justify-center transition-transform active:scale-95 ${
             isPipeNear || isEventNear || isNpcNear
               ? 'bg-amber-500 border-yellow-300 animate-pulse shadow-lg shadow-amber-500/50'
               : 'bg-[#181133]/95 border-amber-500/40 shadow-lg shadow-purple-900/40'
@@ -173,8 +176,9 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
           onPointerUp={handleJumpUp}
           onPointerCancel={handleJumpUp}
           onLostPointerCapture={handleJumpUp}
-          style={{ touchAction: 'none' }}
-          className={`w-13 h-13 rounded-2xl border-2 flex flex-col items-center justify-center transition-transform ${
+          onContextMenu={(e) => e.preventDefault()}
+          style={{ touchAction: 'none', WebkitTouchCallout: 'none' }}
+          className={`mobile-ctrl-jump w-13 h-13 rounded-2xl border-2 flex flex-col items-center justify-center transition-transform ${
             jumpActive 
               ? 'bg-pink-600 border-pink-300 translate-y-1 shadow-inner' 
               : 'bg-[#831843]/95 border-pink-500 shadow-lg shadow-pink-900/50'
