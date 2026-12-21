@@ -264,6 +264,61 @@
   }
 }
 
+/* ========================================================================= */
+/* FEATURED "PLAY PIXELVERSE" CTA SPOTLIGHT (GPU-smooth glow + glossy sheen)  */
+/* ========================================================================= */
+@keyframes playCtaGlow {
+  0%, 100% {
+    box-shadow:
+      0 5px 0 #92400e,
+      0 0 22px rgba(250, 204, 21, 0.72),
+      0 0 42px rgba(245, 158, 11, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 5px 0 #92400e,
+      0 0 34px rgba(253, 224, 71, 0.98),
+      0 0 64px rgba(236, 72, 153, 0.48);
+  }
+}
+
+@keyframes playCtaSheen {
+  0%, 62% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(180%) skewX(-22deg);
+  }
+}
+
+.play-cta-highlight {
+  box-shadow:
+    0 5px 0 #92400e,
+    0 0 24px rgba(250, 204, 21, 0.78),
+    0 0 46px rgba(245, 158, 11, 0.38);
+  animation: playCtaGlow 2.4s ease-in-out infinite;
+}
+
+.play-cta-highlight:active {
+  box-shadow:
+    0 2px 0 #92400e,
+    0 0 18px rgba(250, 204, 21, 0.65);
+}
+
+.play-cta-sheen {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 28%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.08) 72%,
+    transparent 100%
+  );
+  width: 55%;
+  animation: playCtaSheen 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* Mobile & phone-landscape gameplay layout helpers */
 .mobile-controls-bar {
   display: none;

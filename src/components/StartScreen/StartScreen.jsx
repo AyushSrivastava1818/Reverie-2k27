@@ -322,23 +322,24 @@ export function StartScreen({
           <span className="drop-shadow">EXPLORE EVENTS</span>
         </button>
 
-        {/* BUTTON 2: SECONDARY CTA — PLAY PIXELVERSE (Center) */}
+        {/* BUTTON 2: FEATURED PRIMARY CTA — PLAY PIXELVERSE (Center Spotlight) */}
         <button
           type="button"
           onClick={handlePressStart}
           onMouseEnter={() => soundEngine.playBlip()}
-          className="absolute z-40 rounded-full font-display font-black tracking-widest uppercase text-yellow-300 hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer bg-linear-to-r from-[#2a1052] via-[#3b1275] to-[#2a1052] hover:from-[#3c1775] hover:to-[#4e199c] border-2 border-yellow-400 hover:border-yellow-200 shadow-[0_5px_0_#78350f,0_10px_20px_rgba(250,204,21,0.6)] hover:shadow-[0_8px_0_#78350f,0_14px_28px_rgba(250,204,21,0.9)] hover:-translate-y-1 hover:scale-[1.02] active:translate-y-1.5 active:shadow-[0_2px_0_#78350f,0_4px_10px_rgba(250,204,21,0.5)] active:scale-[0.98]"
+          className="play-cta-highlight absolute z-40 rounded-full font-display font-black tracking-widest uppercase text-[#1a0633] flex items-center justify-center gap-2 transition-all cursor-pointer overflow-hidden bg-linear-to-r from-yellow-300 via-amber-400 to-yellow-300 hover:from-yellow-200 hover:via-amber-300 hover:to-yellow-200 border-2 border-white hover:-translate-y-1.5 hover:scale-[1.045] active:translate-y-1.5 active:scale-[0.98]"
           style={{
             left: '40.8%',
             top: '69.0%',
             width: '23.0%',
             height: '7.8%',
-            fontSize: 'clamp(9px, 0.9vw, 13px)',
+            fontSize: 'clamp(9.5px, 0.96vw, 13.5px)',
             cursor: 'pointer'
           }}
         >
-          <Play size={16} fill="currentColor" className="text-yellow-400 shrink-0" />
-          <span className="drop-shadow">PLAY PIXELVERSE</span>
+          <span className="play-cta-sheen pointer-events-none absolute inset-0" aria-hidden="true" />
+          <Play size={16} fill="currentColor" className="relative z-10 text-[#1a0633] shrink-0" />
+          <span className="relative z-10">PLAY PIXELVERSE</span>
         </button>
 
         {/* BUTTON 3: ARCADE MIXTAPE (Right) */}
@@ -525,15 +526,16 @@ export function StartScreen({
             <span className="drop-shadow">EXPLORE EVENTS (18)</span>
           </button>
 
-          {/* SECONDARY: PLAY PIXELVERSE */}
+          {/* FEATURED: PLAY PIXELVERSE (Spotlight CTA) */}
           <button
             type="button"
             onClick={handlePressStart}
             onMouseEnter={() => soundEngine.playBlip()}
-            className="w-full min-h-11 py-2.5 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-cyan-100 flex items-center justify-center gap-2 transition-all cursor-pointer bg-[#130a30]/95 border-2 border-cyan-400 shadow-[0_4px_0_#0e7490,0_8px_18px_rgba(6,182,212,0.4)] active:translate-y-1 active:shadow-[0_1px_0_#0e7490]"
+            className="play-cta-highlight relative overflow-hidden w-full min-h-11 py-3 px-5 rounded-full font-display text-xs font-black tracking-widest uppercase text-[#1a0633] flex items-center justify-center gap-2 transition-all cursor-pointer bg-linear-to-r from-yellow-300 via-amber-400 to-yellow-300 border-2 border-white active:translate-y-1"
           >
-            <Play size={16} fill="currentColor" className="text-cyan-400 shrink-0" />
-            <span className="drop-shadow">PLAY PIXELVERSE</span>
+            <span className="play-cta-sheen pointer-events-none absolute inset-0" aria-hidden="true" />
+            <Play size={16} fill="currentColor" className="relative z-10 text-[#1a0633] shrink-0" />
+            <span className="relative z-10">PLAY PIXELVERSE</span>
           </button>
 
           {/* ARCADE STAGES */}

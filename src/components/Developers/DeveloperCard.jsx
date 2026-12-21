@@ -201,36 +201,7 @@ function InvaderEmblem({ className = 'w-9 h-7', uid = 'inv' }) {
   );
 }
 
-/* Official real brand SVG icons downloaded from Devicon (served locally from /assets/developers/icons/) */
-const TECH_LABELS = {
-  html: 'HTML5',
-  css: 'CSS3',
-  react: 'React',
-  tailwind: 'Tailwind CSS',
-  js: 'JavaScript',
-  ts: 'TypeScript',
-  node: 'Node.js',
-  mongo: 'MongoDB',
-  postgres: 'PostgreSQL',
-  python: 'Python',
-  figma: 'Figma',
-  git: 'Git'
-};
-
-function TechLogo({ id, sizeClass = 'w-10 h-10' }) {
-  const label = TECH_LABELS[id];
-  if (!label) return null;
-  return (
-    <img
-      src={`/assets/developers/icons/${id}.svg`}
-      alt={label}
-      title={label}
-      loading="lazy"
-      decoding="async"
-      className={`${sizeClass} object-contain select-none`}
-    />
-  );
-}
+/* Clean SVG social icons */
 
 function GitHubIcon({ className = 'w-5 h-5' }) {
   return (
@@ -363,7 +334,7 @@ export function DeveloperCard({ developer, isFlipped, onToggle, index = 0 }) {
                 <div className="pointer-events-none absolute inset-[5px] dev-card-chamfer border border-white/15" />
 
                 {/* Portrait with golden chamfered frame */}
-                <div className="relative z-10 w-full h-[224px] sm:h-[234px] lg:h-[240px] p-[3px] bg-linear-to-b from-[#fef08a] via-[#f59e0b] to-[#b45309] dev-portrait-chamfer shadow-[0_0_20px_rgba(250,204,21,0.3)]">
+                <div className="relative z-10 w-full h-[256px] sm:h-[268px] lg:h-[274px] p-[3px] bg-linear-to-b from-[#fef08a] via-[#f59e0b] to-[#b45309] dev-portrait-chamfer shadow-[0_0_20px_rgba(250,204,21,0.3)]">
                   <div className="relative w-full h-full bg-[#070312] dev-portrait-chamfer overflow-hidden">
                     <PortraitSparkle />
                     {developer.avatar ? (
@@ -384,39 +355,32 @@ export function DeveloperCard({ developer, isFlipped, onToggle, index = 0 }) {
                   </div>
                 </div>
 
-                {/* Developer Name + Glowing Role Badge */}
-                <div className="relative z-10 w-full pt-1.5 flex flex-col items-center gap-2">
-                  <h3 className="font-['Press_Start_2P',monospace] text-[10.5px] leading-[1.35] text-[#fef08a] uppercase text-center min-h-[1.9rem] flex items-center justify-center [text-shadow:0_2px_0_#3b0764,0_0_12px_rgba(250,204,21,0.38)]">
+                {/* Developer Name + Two-Line Council Designation Badge */}
+                <div className="relative z-10 w-full pt-2 flex flex-col items-center gap-2.5">
+                  <h3 className="font-['Press_Start_2P',monospace] text-[10.5px] leading-[1.38] text-[#fef08a] uppercase text-center min-h-[1.95rem] flex items-center justify-center [text-shadow:0_2px_0_#3b0764,0_0_12px_rgba(250,204,21,0.38)]">
                     {developer.name}
                   </h3>
 
                   <span
-                    className="dev-badge-chamfer inline-flex p-[1.5px] shadow-[0_0_14px_rgba(168,85,247,0.45)]"
+                    className="dev-badge-chamfer w-[94%] inline-flex p-[1.5px] shadow-[0_0_16px_rgba(168,85,247,0.45)]"
                     style={{ background: accent.badgeBorder }}
                   >
                     <span
-                      className="dev-badge-chamfer inline-block px-5 py-1 text-white font-display text-[11px] font-black tracking-[0.16em] uppercase"
+                      className="dev-badge-chamfer w-full flex flex-col items-center justify-center px-3 py-1.5 text-center"
                       style={{ background: accent.badgeBg }}
                     >
-                      {developer.role}
+                      <span className="font-display text-[11px] sm:text-[11.5px] font-black tracking-[0.06em] uppercase text-white leading-tight whitespace-nowrap">
+                        {developer.roleTitle}
+                      </span>
+                      <span className="font-body text-[10.5px] sm:text-[11px] font-bold tracking-[0.1em] uppercase text-yellow-200 leading-tight mt-0.5 whitespace-nowrap">
+                        {developer.roleOrg}
+                      </span>
                     </span>
                   </span>
                 </div>
 
-                {/* Standalone Official Tech Logos Row (larger & evenly filling card width) */}
-                <div className="relative z-10 w-full flex items-center justify-evenly px-0.5 xl:px-1 py-1.5">
-                  {developer.techStack.map((techId) => (
-                    <span
-                      key={techId}
-                      className="inline-flex items-center justify-center p-1 rounded-lg bg-white/[0.04] drop-shadow-[0_3px_8px_rgba(0,0,0,0.8)] transition-transform duration-200 group-hover:scale-110"
-                    >
-                      <TechLogo id={techId} sizeClass="w-9 h-9 lg:w-8 lg:h-8 xl:w-10 xl:h-10" />
-                    </span>
-                  ))}
-                </div>
-
                 {/* Divider + GitHub | LinkedIn */}
-                <div className="relative z-10 w-full flex flex-col items-center gap-2">
+                <div className="relative z-10 w-full flex flex-col items-center gap-2.5 pt-1">
                   <div className="w-[88%] h-px bg-linear-to-r from-transparent via-purple-300/65 to-transparent" />
                   <div className="flex items-center justify-center gap-3.5 text-white">
                     {renderSocial(developer.github, 'GitHub', GitHubIcon)}
@@ -439,43 +403,37 @@ export function DeveloperCard({ developer, isFlipped, onToggle, index = 0 }) {
               <div className="dev-card-chamfer relative w-full h-full bg-[radial-gradient(circle_at_80%_18%,#2e1065_0%,#12092e_48%,#080418_100%)] px-4 py-5 flex flex-col justify-between overflow-hidden">
                 <div className="pointer-events-none absolute inset-0 opacity-35 bg-[linear-gradient(rgba(168,85,247,0.34)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.24)_1px,transparent_1px)] bg-size-[22px_22px]" />
 
-                <div className="relative z-10 flex items-start justify-between gap-2">
-                  <div className="flex flex-col items-start gap-2.5">
-                    <h3 className="font-['Press_Start_2P',monospace] text-[12.5px] leading-[1.4] text-[#fef08a] uppercase text-left [text-shadow:0_2px_0_#3b0764,0_0_12px_rgba(250,204,21,0.38)]">
+                <div className="relative z-10 flex flex-col items-start gap-3">
+                  <div className="w-full flex items-start justify-between gap-2">
+                    <h3 className="font-['Press_Start_2P',monospace] text-[12px] leading-[1.42] text-[#fef08a] uppercase text-left [text-shadow:0_2px_0_#3b0764,0_0_12px_rgba(250,204,21,0.38)]">
                       {developer.name}
                     </h3>
+                    <InvaderEmblem
+                      uid={developer.id}
+                      className="w-8 h-6 shrink-0 mt-0.5 drop-shadow-[0_0_12px_rgba(192,132,252,0.75)]"
+                    />
+                  </div>
+                  <span
+                    className="dev-badge-chamfer w-full inline-flex p-[1.5px]"
+                    style={{ background: accent.badgeBorder }}
+                  >
                     <span
-                      className="dev-badge-chamfer inline-flex p-[1.5px]"
-                      style={{ background: accent.badgeBorder }}
+                      className="dev-badge-chamfer w-full flex flex-col items-start justify-center px-3.5 py-1.5 text-left"
+                      style={{ background: accent.badgeBg }}
                     >
-                      <span
-                        className="dev-badge-chamfer inline-block px-4 py-1 text-white font-display text-[11px] font-black tracking-[0.16em] uppercase"
-                        style={{ background: accent.badgeBg }}
-                      >
-                        {developer.role}
+                      <span className="font-display text-[11px] font-black tracking-[0.06em] uppercase text-white leading-tight whitespace-nowrap">
+                        {developer.roleTitle}
+                      </span>
+                      <span className="font-body text-[10.5px] font-bold tracking-[0.1em] uppercase text-yellow-200 leading-tight mt-0.5 whitespace-nowrap">
+                        {developer.roleOrg}
                       </span>
                     </span>
-                  </div>
-                  <InvaderEmblem
-                    uid={developer.id}
-                    className="w-9 h-7 shrink-0 mt-1 drop-shadow-[0_0_12px_rgba(192,132,252,0.75)]"
-                  />
+                  </span>
                 </div>
 
-                <p className="relative z-10 font-mono text-[12px] leading-[1.6] text-slate-100 text-left my-2">
+                <p className="relative z-10 font-mono text-[12.5px] leading-[1.7] text-slate-100 text-left my-3">
                   {developer.bio}
                 </p>
-
-                <div className="relative z-10 w-full flex items-center justify-evenly px-0.5 xl:px-1 py-2">
-                  {developer.techStack.map((techId) => (
-                    <span
-                      key={techId}
-                      className="inline-flex items-center justify-center p-1 rounded-lg bg-white/[0.04] drop-shadow-[0_3px_8px_rgba(0,0,0,0.8)]"
-                    >
-                      <TechLogo id={techId} sizeClass="w-9 h-9 lg:w-8 lg:h-8 xl:w-10 xl:h-10" />
-                    </span>
-                  ))}
-                </div>
 
                 <div className="relative z-10 w-full h-px bg-linear-to-r from-purple-400/20 via-yellow-300/80 to-cyan-400/20" />
 

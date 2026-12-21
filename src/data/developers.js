@@ -3,15 +3,13 @@
  * -------------------------------------------------------------------------
  * Update any developer's details in this single array:
  * - name:        Full display name (uppercase yellow pixel typography)
- * - role:        Sample role badge text (replace once roles are finalized)
+ * - roleTitle:   First line of designation badge (e.g. 'Senior IT Executive')
+ * - roleOrg:     Second line of designation badge (e.g. 'Techknow Council')
  * - bio:         Short biography shown on the back side of the card
  * - avatar:      Image path/URL (e.g. '/assets/devs/ayush.jpg'), or null
  *                for the temporary stylized portrait placeholder
  * - avatarTheme: Background lighting preset for the placeholder portrait
  *                ('warm' | 'amber' | 'cool' | 'indigo')
- * - techStack:   Array of tech icon ids (clean colorful SVG icons)
- *                Supported: 'html' | 'css' | 'react' | 'tailwind' | 'js' | 'ts'
- *                           'node' | 'mongo' | 'postgres' | 'python' | 'figma' | 'git'
  * - github:      Full GitHub profile URL, or null for placeholder state
  * - githubText:  Placeholder display label on card back when github is null
  * - linkedin:    Full LinkedIn profile URL, or null for placeholder state
@@ -21,11 +19,11 @@ export const developersData = [
   {
     id: 'ayush-srivastava',
     name: 'Ayush Srivastava',
-    role: 'FRONTEND',
+    roleTitle: 'Senior IT Executive',
+    roleOrg: 'Techknow Council',
     bio: 'Placeholder bio — builds fast, responsive interfaces and smooth pixel interactions across the festival web experience.',
     avatar: null,
     avatarTheme: 'warm',
-    techStack: ['html', 'css', 'react', 'tailwind'],
     github: null,
     githubText: 'github.com/pending',
     linkedin: null,
@@ -34,11 +32,11 @@ export const developersData = [
   {
     id: 'parth-garg',
     name: 'Parth Garg',
-    role: 'UI UX',
+    roleTitle: 'Senior IT Executive',
+    roleOrg: 'Techknow Council',
     bio: 'Placeholder bio — crafts retro arcade aesthetics, interactive layouts, and crisp visual systems for the fest.',
     avatar: null,
     avatarTheme: 'amber',
-    techStack: ['figma', 'html', 'css', 'react'],
     github: null,
     githubText: 'github.com/pending',
     linkedin: null,
@@ -47,11 +45,11 @@ export const developersData = [
   {
     id: 'utkarsh-kannaujiya',
     name: 'Utkarsh Kannaujiya',
-    role: 'BACKEND',
+    roleTitle: 'Junior IT Executive',
+    roleOrg: 'Techknow Council',
     bio: 'Placeholder bio — maintains the systems that keep the festival running smoothly: APIs, data, and performance tuning.',
     avatar: null,
     avatarTheme: 'cool',
-    techStack: ['js', 'mongo', 'postgres', 'python'],
     github: null,
     githubText: 'github.com/pending',
     linkedin: null,
@@ -60,11 +58,11 @@ export const developersData = [
   {
     id: 'jahnavi-gupta',
     name: 'Jahnavi Gupta',
-    role: 'FULL STACK',
+    roleTitle: 'Junior IT Executive',
+    roleOrg: 'Techknow Council',
     bio: 'Placeholder bio — connects frontend polish with reliable architecture across routes, modals, and mobile screens.',
     avatar: null,
     avatarTheme: 'indigo',
-    techStack: ['react', 'js', 'mongo', 'ts'],
     github: null,
     githubText: 'github.com/pending',
     linkedin: null,
