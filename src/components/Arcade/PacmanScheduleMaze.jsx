@@ -89,7 +89,7 @@ function createInitialState() {
   };
 }
 
-export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSelectEvent }) {
+export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSelectEvent, isSuspended = false }) {
   const canvasRef = useRef(null);
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
@@ -122,6 +122,7 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
 
   // Keyboard Controls
   useEffect(() => {
+    if (isSuspended) return;
     const onKeyDown = (e) => {
       if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
         e.preventDefault();
@@ -142,7 +143,7 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [setDirection]);
+  }, [setDirection, isSuspended]);
 
   // 60fps Game Loop
   useEffect(() => {
@@ -570,11 +571,11 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
       </div>
 
       {/* MOBILE TOUCH D-PAD (hidden on desktop lg+) */}
-      <div className="flex lg:hidden items-center justify-center gap-2 shrink-0">
-        <button type="button" onPointerDown={(e) => { e.preventDefault(); setDirection('left'); }} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold cursor-pointer">◀</button>
-        <button type="button" onPointerDown={(e) => { e.preventDefault(); setDirection('up'); }} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold cursor-pointer">▲</button>
-        <button type="button" onPointerDown={(e) => { e.preventDefault(); setDirection('down'); }} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold cursor-pointer">▼</button>
-        <button type="button" onPointerDown={(e) => { e.preventDefault(); setDirection('right'); }} className="min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold cursor-pointer">▶</button>
+      <div className="grid lg:hidden grid-cols-3 gap-2 w-fit mx-auto shrink-0">
+        <button type="button" onPointerDown={(e) => { e.preventDefault(); setDirection('up'); }} className="col-start-2 min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold cursor-pointer">▲</button>
+        <button type="button" onPointerDown={(e) => { e.preventDefault(); setDirection('left'); }} className="row-start-2 col-start-1 min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold cursor-pointer">◀</button>
+        <button type="button" onPointerDown={(e) => { e.preventDefault(); setDirection('down'); }} className="row-start-2 col-start-2 min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold cursor-pointer">▼</button>
+        <button type="button" onPointerDown={(e) => { e.preventDefault(); setDirection('right'); }} className="row-start-2 col-start-3 min-w-11 min-h-11 rounded-xl bg-slate-800 border border-purple-500 font-bold cursor-pointer">▶</button>
       </div>
 
       {/* BOTTOM ACTIVE EVENT DOSSIER & CONTROLS HINT */}
@@ -601,7 +602,10 @@ export function PacmanScheduleMaze({ onAdvanceStage, onClose, onBackToMap, onSel
               type="button"
               onClick={() => {
                 const full = eventsData.find((e) => e.id === activeEvent.eventId);
-                if (full) onSelectEvent(full);
+                if (full) {
+                  setPaused(true);
+                  onSelectEvent(full);
+                }
               }}
               className="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-display text-xs font-black uppercase cursor-pointer"
             >
