@@ -627,6 +627,11 @@ export class BaseKingdomScene extends Phaser.Scene {
       this.player.update(this.cursors, this.keys, delta);
     }
     const dtFactor = Math.min(delta, 50) / 16.6667;
+    // Frame-rate-independent smooth camera follow
+    if (this.cameras && this.cameras.main) {
+      const lerpAlpha = 1 - Math.pow(1 - 0.09, dtFactor);
+      this.cameras.main.setLerp(lerpAlpha, lerpAlpha);
+    }
     // Drift clouds across sky at framerate-independent speed
     if (this.clouds && this.clouds.length > 0) {
       for (const cloud of this.clouds) {

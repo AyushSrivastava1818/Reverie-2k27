@@ -18,14 +18,20 @@ export function GameCanvas() {
     gameRef.current = game;
     window.__PHASER_GAME__ = game;
 
-    // Use ResizeObserver for accurate container dimensions
+    // rAF-throttled ResizeObserver for accurate container dimensions without WebGL thrashing
+    let resizeRaf = null;
     const resizeIfChanged = (w, h) => {
       if (w > 0 && h > 0 && game && game.scale) {
         const rw = Math.round(w);
         const rh = Math.round(h);
         if (game.scale.width !== rw || game.scale.height !== rh) {
-          game.scale.resize(rw, rh);
-          game.scale.refresh();
+          if (resizeRaf) cancelAnimationFrame(resizeRaf);
+          resizeRaf = requestAnimationFrame(() => {
+            if (game && game.scale) {
+              game.scale.resize(rw, rh);
+              game.scale.refresh();
+            }
+          });
         }
       }
     };
@@ -83,6 +89,7 @@ export function GameCanvas() {
       document.removeEventListener('visibilitychange', handleVisibility);
       unbindPause?.();
       window.removeEventListener('resize', handleWindowResize);
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
       if (resizeObserver) {
         resizeObserver.disconnect();
       }
