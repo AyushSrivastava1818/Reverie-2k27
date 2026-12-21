@@ -269,9 +269,46 @@
   display: none;
 }
 
-@media (max-width: 767px), ((pointer: coarse) and (max-width: 1024px)) {
+.mobile-controls-bar,
+.mobile-controls-bar *,
+#phaser-game-container,
+#phaser-game-container canvas {
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  touch-action: none !important;
+}
+
+@media (max-width: 767px), (pointer: coarse), (any-pointer: coarse) {
   .mobile-controls-bar {
     display: flex;
+  }
+}
+
+/* When a phone enables "Desktop Site" (layout width >= 768px on a touch device),
+   scale touch controls up so their physical thumb size stays large & comfortable */
+@media ((pointer: coarse) or (any-pointer: coarse)) and (min-width: 768px) {
+  .mobile-controls-bar {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-ctrl-btn {
+    width: 4.75rem !important;
+    height: 4.75rem !important;
+    border-radius: 1.25rem !important;
+  }
+
+  .mobile-ctrl-jump {
+    width: 5.25rem !important;
+    height: 5.25rem !important;
+    border-radius: 1.35rem !important;
+  }
+
+  .mobile-ctrl-pill {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.85rem !important;
   }
 }
 

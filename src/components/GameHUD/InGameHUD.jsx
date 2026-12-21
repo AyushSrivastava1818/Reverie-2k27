@@ -38,7 +38,7 @@ export function InGameHUD({ currentZone, coinCount, nearPrompt, onOpenQuests, on
             ← <span className="hidden sm:inline">Main </span>Menu
           </button>
         )}
-        <div className="bg-[#100724]/95 border-2 border-cyan-400/80 px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-xl shadow-xl shadow-cyan-950/60 backdrop-blur-md flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <div className="bg-[#100724]/95 border-2 border-cyan-400/80 px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-xl shadow-xl shadow-cyan-950/60 flex items-center gap-1.5 sm:gap-2 min-w-0">
           <span className="font-display text-[10px] sm:text-xs text-cyan-300 font-extrabold uppercase tracking-wider truncate max-w-[125px] sm:max-w-none">
             {currentZone || 'Starting Stage'}
           </span>
@@ -55,7 +55,7 @@ export function InGameHUD({ currentZone, coinCount, nearPrompt, onOpenQuests, on
           <button
             type="button"
             onClick={onOpenQuests}
-            className="bg-[#150a2e]/95 hover:bg-purple-900 border-2 border-purple-500/70 hover:border-yellow-400 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1 sm:gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0"
+            className="bg-[#150a2e]/95 hover:bg-purple-900 border-2 border-purple-500/70 hover:border-yellow-400 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl shadow-lg flex items-center gap-1 sm:gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0"
             title="View Quests & Achievements"
           >
             <Sparkles size={13} className="text-yellow-400 shrink-0" />
@@ -66,7 +66,7 @@ export function InGameHUD({ currentZone, coinCount, nearPrompt, onOpenQuests, on
         )}
 
         {/* Live Coin Counter */}
-        <div className="bg-[#1a0e36]/95 border-2 border-yellow-400 px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-xl shadow-xl shadow-yellow-500/20 backdrop-blur-md flex items-center gap-1 sm:gap-2 whitespace-nowrap shrink-0">
+        <div className="bg-[#1a0e36]/95 border-2 border-yellow-400 px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-xl shadow-xl shadow-yellow-500/20 flex items-center gap-1 sm:gap-2 whitespace-nowrap shrink-0">
           <img 
             src="/assets/sprites/coin.png" 
             alt="Coin" 

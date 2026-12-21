@@ -208,15 +208,25 @@ export class BaseKingdomScene extends Phaser.Scene {
     });
   }
 
-  getCameraMetrics(height) {
+  getCameraMetrics(height, width) {
     const h = height || this.scale.height || window.innerHeight;
-    const isMobile = window.innerWidth < 768;
+    const w = width || this.scale.width || window.innerWidth;
+    const isMobile = w < 768;
     const isShortLandscape = h < 500;
-    const zoom = isShortLandscape
-      ? Math.min(0.85, Math.max(0.42, h / 520))
-      : isMobile
-        ? Math.min(1.15, Math.max(0.85, h / 580))
-        : Math.min(1.25, Math.max(0.95, h / 560));
+    const isTallPortrait = w < h && h > this.worldHeight;
+
+    let zoom;
+    if (isShortLandscape) {
+      zoom = Math.min(0.85, Math.max(0.42, h / 520));
+    } else if (isTallPortrait) {
+      // Handles tall portrait viewports (including phones in "Desktop Site" mode)
+      // so the 720px world fills vertically without black voids or horizontal clipping
+      zoom = Math.min(2.2, Math.max(1.0, h / this.worldHeight));
+    } else if (isMobile) {
+      zoom = Math.min(1.15, Math.max(0.85, h / 580));
+    } else {
+      zoom = Math.min(1.25, Math.max(0.95, h / 560));
+    }
     return {
       zoom,
       followOffsetY: isShortLandscape ? 12 : 65
@@ -224,7 +234,7 @@ export class BaseKingdomScene extends Phaser.Scene {
   }
 
   setupCamera() {
-    const { zoom, followOffsetY } = this.getCameraMetrics(this.scale.height);
+    const { zoom, followOffsetY } = this.getCameraMetrics(this.scale.height, this.scale.width);
 
     this.cameras.main.setBounds(0, 0, this.worldWidth, this.worldHeight);
     this.cameras.main.setZoom(zoom);
@@ -235,7 +245,10 @@ export class BaseKingdomScene extends Phaser.Scene {
 
   handleResize(gameSize) {
     if (this.cameras && this.cameras.main) {
-      const { zoom, followOffsetY } = this.getCameraMetrics(gameSize ? gameSize.height : this.scale.height);
+      const { zoom, followOffsetY } = this.getCameraMetrics(
+        gameSize ? gameSize.height : this.scale.height,
+        gameSize ? gameSize.width : this.scale.width
+      );
       this.cameras.main.setZoom(zoom);
       if (this.cameras.main.followOffset) {
         this.cameras.main.followOffset.y = followOffsetY;
@@ -627,6 +640,11 @@ export class BaseKingdomScene extends Phaser.Scene {
       this.player.update(this.cursors, this.keys, delta);
     }
     const dtFactor = Math.min(delta, 50) / 16.6667;
+    // Frame-rate-independent smooth camera follow
+    if (this.cameras && this.cameras.main) {
+      const lerpAlpha = 1 - Math.pow(1 - 0.09, dtFactor);
+      this.cameras.main.setLerp(lerpAlpha, lerpAlpha);
+    }
     // Drift clouds across sky at framerate-independent speed
     if (this.clouds && this.clouds.length > 0) {
       for (const cloud of this.clouds) {
