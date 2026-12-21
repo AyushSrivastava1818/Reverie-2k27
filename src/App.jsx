@@ -17,6 +17,7 @@ import { lazyWithRetry } from './utils/lazyWithRetry';
 
 const GameCanvas = lazyWithRetry(() => import('./components/GameCanvas/GameCanvas').then(m => ({ default: m.GameCanvas })));
 const AboutFaqModal = lazyWithRetry(() => import('./components/Modals/AboutFaqModal').then(m => ({ default: m.AboutFaqModal })));
+const DevelopersModal = lazyWithRetry(() => import('./components/Developers/DevelopersModal').then(m => ({ default: m.DevelopersModal })));
 
 const EventModal = lazyWithRetry(() => import('./components/EventModal/EventModal').then(m => ({ default: m.EventModal })));
 const StatsModal = lazyWithRetry(() => import('./components/Modals/StatsModal').then(m => ({ default: m.StatsModal })));
@@ -72,6 +73,7 @@ export function App() {
   const [kotaBotState, setKotaBotState] = useState({ open: false, zone: 'StartingKingdomScene', sceneName: 'Starting Kingdom' });
   const [warpTunnelData, setWarpTunnelData] = useState(null);
   const [aboutFaqState, setAboutFaqState] = useState({ open: false, tab: 'about' });
+  const [developersOpen, setDevelopersOpen] = useState(false);
   const [notFoundPath, setNotFoundPath] = useState(null);
   const [returnToArcade, setReturnToArcade] = useState(false);
 
@@ -95,6 +97,7 @@ export function App() {
     arcadeAdventureOpen ||
     kotaBotState.open ||
     aboutFaqState.open ||
+    developersOpen ||
     notFoundPath ||
     warpTunnelData
   );
@@ -106,7 +109,7 @@ export function App() {
   }, [hasOpenModal, returnToArcade]);
 
   useEffect(() => {
-    if (hasOpenModal && !gameStarted) {
+    if (hasOpenModal && !gameStarted && !developersOpen) {
       const prevBodyOverflow = document.body.style.overflow;
       const prevHtmlOverflow = document.documentElement.style.overflow;
       document.body.style.overflow = 'hidden';
@@ -116,7 +119,7 @@ export function App() {
         document.documentElement.style.overflow = prevHtmlOverflow;
       };
     }
-  }, [hasOpenModal, gameStarted]);
+  }, [hasOpenModal, gameStarted, developersOpen]);
 
   const closeAllModals = useCallback(() => {
     setActiveEvent(null);
@@ -132,6 +135,7 @@ export function App() {
     setArcadeAdventureOpen(false);
     setKotaBotState(prev => ({ ...prev, open: false }));
     setAboutFaqState(prev => ({ ...prev, open: false }));
+    setDevelopersOpen(false);
     setNotFoundPath(null);
     setReturnToArcade(false);
   }, []);
@@ -170,6 +174,9 @@ export function App() {
       case 'faq':
       case 'team':
         setAboutFaqState({ open: true, tab: route.tab });
+        break;
+      case 'developers':
+        setDevelopersOpen(true);
         break;
       case 'contact':
         achievementSystem.recordFestivalInfo();
@@ -470,9 +477,11 @@ export function App() {
           onOpenSponsors={() => applyRoute('/sponsors', { push: true })}
           onOpenAboutFaq={() => applyRoute('/about', { push: true })}
           onOpenTeam={() => applyRoute('/team', { push: true })}
+          onOpenDevelopers={() => applyRoute('/developers', { push: true })}
           onOpenContacts={() => applyRoute('/contact', { push: true })}
           onOpenMap={() => applyRoute('/map', { push: true })}
           onOpenArcade={() => handleOpenArcadeAdventure(1)}
+          activeRoute={developersOpen ? 'developers' : aboutFaqState.open ? aboutFaqState.tab : ''}
         />
       </div>
 
@@ -506,8 +515,19 @@ export function App() {
           </>
         )}
 
-        {/* Start Screen & Persistent Footer (when browsing without game) */}
-        {!gameStarted && (
+        {/* Meet the Dev Squad — rendered in normal flow directly below header (zero homepage bleed!) */}
+        {!gameStarted && developersOpen && (
+          <Suspense fallback={<div className="w-full min-h-[calc(100dvh-4rem)] flex items-center justify-center bg-[#060417] text-yellow-300 font-['Press_Start_2P',monospace] text-xs">LOADING DEV SQUAD...</div>}>
+            <DevelopersModal
+              coinCount={coinCount}
+              onNavigate={(p) => applyRoute(p, { push: true })}
+              onClose={handleCloseToHome}
+            />
+          </Suspense>
+        )}
+
+        {/* Start Screen & Persistent Footer (when browsing without game or Developers page) */}
+        {!gameStarted && !developersOpen && (
           <>
             <StartScreen 
               isModalOpen={hasOpenModal}
@@ -678,6 +698,17 @@ export function App() {
           onNavigate={(p) => navigateTo(p)}
           onClose={handleCloseToHome}
         />
+      )}
+
+      {/* 13b. Meet the Dev Squad Overlay (only when opened while inside the Phaser game) */}
+      {gameStarted && developersOpen && (
+        <div className="fixed inset-0 z-50 overflow-y-auto overflow-x-clip overscroll-contain bg-[#060417]">
+          <DevelopersModal
+            coinCount={coinCount}
+            onNavigate={(p) => applyRoute(p, { push: true })}
+            onClose={handleCloseToHome}
+          />
+        </div>
       )}
 
       {/* 14. Themed 404 View */}

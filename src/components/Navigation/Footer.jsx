@@ -42,6 +42,7 @@ export function Footer({ onNavigate }) {
               { label: 'Gallery', path: '/gallery' },
               { label: 'About & FAQ', path: '/about' },
               { label: 'Team', path: '/team' },
+              { label: 'Developers', path: '/developers' },
               { label: 'Contact', path: '/contact' },
               { label: 'Pixelverse Map', path: '/map' }
             ].map((item) => (

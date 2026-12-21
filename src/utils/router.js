@@ -20,6 +20,7 @@ export function parseRoute(pathname = window.location.pathname) {
   if (clean === '/about') return { type: 'about', tab: 'about' };
   if (clean === '/faq') return { type: 'faq', tab: 'faq' };
   if (clean === '/team') return { type: 'team', tab: 'team' };
+  if (clean === '/developers') return { type: 'developers' };
   if (clean === '/contact') return { type: 'contact' };
   if (clean === '/arcade') return { type: 'arcade' };
   if (clean === '/map') return { type: 'map' };
@@ -70,6 +71,9 @@ export function updateDocumentMeta(route) {
       break;
     case 'team':
       title = 'Team & Secretariat | REVERIE 2K27 — IIIT Kota';
+      break;
+    case 'developers':
+      title = 'Meet the Dev Squad | REVERIE 2K27 — IIIT Kota';
       break;
     case 'contact':
       title = 'Contact (Box Office) | REVERIE 2K27 — IIIT Kota';
