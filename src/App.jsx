@@ -73,6 +73,7 @@ export function App() {
   const [warpTunnelData, setWarpTunnelData] = useState(null);
   const [aboutFaqState, setAboutFaqState] = useState({ open: false, tab: 'about' });
   const [notFoundPath, setNotFoundPath] = useState(null);
+  const [returnToArcade, setReturnToArcade] = useState(false);
 
   // Proximity flags for mobile action button & HUD E prompt
   const [isPipeNear, setIsPipeNear] = useState(false);
@@ -98,9 +99,11 @@ export function App() {
     warpTunnelData
   );
   const hasOpenModalRef = useRef(hasOpenModal);
+  const returnToArcadeRef = useRef(returnToArcade);
   useEffect(() => {
     hasOpenModalRef.current = hasOpenModal;
-  }, [hasOpenModal]);
+    returnToArcadeRef.current = returnToArcade;
+  }, [hasOpenModal, returnToArcade]);
 
   useEffect(() => {
     if (hasOpenModal && !gameStarted) {
@@ -130,6 +133,7 @@ export function App() {
     setKotaBotState(prev => ({ ...prev, open: false }));
     setAboutFaqState(prev => ({ ...prev, open: false }));
     setNotFoundPath(null);
+    setReturnToArcade(false);
   }, []);
 
   const applyRoute = useCallback((pathname, { push = false } = {}) => {
@@ -236,6 +240,25 @@ export function App() {
     navigateTo(`/events/${ev.id}`);
     updateDocumentMeta({ type: 'event', event: ev });
   }, [closeAllModals]);
+
+  const handleSelectEventFromArcade = useCallback((ev) => {
+    if (!ev) return;
+    setReturnToArcade(true);
+    setActiveEvent(ev);
+    navigateTo(`/events/${ev.id}`);
+    updateDocumentMeta({ type: 'event', event: ev });
+  }, []);
+
+  const handleCloseEventModal = useCallback(() => {
+    if (returnToArcade) {
+      setActiveEvent(null);
+      setReturnToArcade(false);
+      navigateTo('/arcade');
+      updateDocumentMeta({ type: 'arcade' });
+      return;
+    }
+    handleCloseToHome();
+  }, [returnToArcade, handleCloseToHome]);
 
   const handleOpenDirectory = useCallback((cat = 'all') => {
     setDirectoryCategory(cat || 'all');
@@ -402,7 +425,14 @@ export function App() {
     // Global ESC Key Close Handler for all modals
     const handleGlobalKeyDown = (e) => {
       if (e.key === 'Escape' && !e.defaultPrevented && hasOpenModalRef.current) {
-        handleCloseToHome();
+        if (returnToArcadeRef.current) {
+          setActiveEvent(null);
+          setReturnToArcade(false);
+          navigateTo('/arcade');
+          updateDocumentMeta({ type: 'arcade' });
+        } else {
+          handleCloseToHome();
+        }
       }
     };
     window.addEventListener('keydown', handleGlobalKeyDown);
@@ -520,11 +550,13 @@ export function App() {
 
       {/* 1. Event Dossier Modal */}
       {activeEvent && (
-        <EventModal
-          event={activeEvent}
-          isInGame={gameStarted}
-          onClose={handleCloseToHome}
-        />
+        <div className={returnToArcade ? 'relative z-60' : undefined}>
+          <EventModal
+            event={activeEvent}
+            isInGame={gameStarted || returnToArcade}
+            onClose={handleCloseEventModal}
+          />
+        </div>
       )}
 
       {/* 2. Unified Stats & Leaderboard Modal (Stats, Scores, Quests, Impact) */}
@@ -630,9 +662,10 @@ export function App() {
           initialStage={arcadeAdventureStage}
           initialView={arcadeAdventureView}
           isInGame={gameStarted}
+          isEventOpen={Boolean(activeEvent)}
           onClose={handleCloseToHome}
           onMainMenu={handleExitToMenu}
-          onSelectEvent={handleSelectEventWithRoute}
+          onSelectEvent={handleSelectEventFromArcade}
           onOpenFullDirectory={() => handleOpenDirectory('all')}
           onOpenRewards={() => applyRoute('/sponsors', { push: true })}
         />

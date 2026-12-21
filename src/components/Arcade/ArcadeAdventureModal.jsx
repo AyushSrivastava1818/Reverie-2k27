@@ -12,6 +12,7 @@ export function ArcadeAdventureModal({
   initialStage = 1,
   initialView = 'world-map',
   isInGame = false,
+  isEventOpen = false,
   onClose,
   onMainMenu,
   onSelectEvent,
@@ -149,6 +150,7 @@ export function ArcadeAdventureModal({
               onBackToMap={() => setCurrentView('world-map')}
               onSelectEvent={onSelectEvent}
               onOpenFullDirectory={onOpenFullDirectory}
+              isSuspended={isEventOpen}
             />
           )}
 
