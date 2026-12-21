@@ -1,5 +1,6 @@
 import React from 'react';
 import { AlertTriangle, Home, RotateCcw } from 'lucide-react';
+import { isChunkLoadError } from '../../utils/lazyWithRetry';
 
 export class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -25,9 +26,18 @@ export class ErrorBoundary extends React.Component {
     }
   };
 
+  handleRetry = () => {
+    if (isChunkLoadError(this.state.error) && typeof window !== 'undefined') {
+      window.location.reload();
+      return;
+    }
+    this.setState({ hasError: false, error: null });
+  };
+
   render() {
     if (this.state.hasError) {
       const isModal = Boolean(this.props.isModal);
+      const isChunkError = isChunkLoadError(this.state.error);
       return (
         <div
           role="alert"
@@ -45,7 +55,9 @@ export class ErrorBoundary extends React.Component {
               {this.props.label ? `${this.props.label} Unavailable` : 'Something Went Wrong'}
             </h2>
             <p className="font-body text-sm text-slate-300">
-              An unexpected error occurred while rendering this view. No progress was lost.
+              {isChunkError
+                ? 'A newer version of the site is available. Reload to load the latest view.'
+                : 'An unexpected error occurred while rendering this view. No progress was lost.'}
             </p>
             {this.state.error?.message && (
               <p className="font-mono text-[11px] text-rose-300/80 bg-black/40 border border-rose-500/30 rounded-lg px-3 py-1.5 wrap-break-word">
@@ -63,11 +75,11 @@ export class ErrorBoundary extends React.Component {
               </button>
               <button
                 type="button"
-                onClick={() => this.setState({ hasError: false, error: null })}
+                onClick={this.handleRetry}
                 className="px-4 py-2.5 min-h-11 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-display text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer"
               >
                 <RotateCcw size={15} />
-                <span>Retry</span>
+                <span>{isChunkError ? 'Reload Page' : 'Retry'}</span>
               </button>
             </div>
           </div>
