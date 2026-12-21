@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Phaser from 'phaser';
 import { createGameConfig } from '../../game/GameConfig';
+import { getSafeGameDpr } from '../../game/assets';
 import { eventBus } from '../../game/EventBus';
 
 export function GameCanvas() {
@@ -13,23 +14,40 @@ export function GameCanvas() {
     const container = containerRef.current;
     if (!container || gameRef.current) return;
 
-    const config = createGameConfig(container);
+    const initW = container.clientWidth || window.innerWidth;
+    const initH = container.clientHeight || window.innerHeight;
+    const initDpr = getSafeGameDpr(initW, initH);
+    const config = createGameConfig(container, initDpr);
     const game = new Phaser.Game(config);
+    game.__gameDpr = initDpr;
+    if (game.canvas) {
+      game.canvas.style.display = 'block';
+      game.canvas.style.width = `${initW}px`;
+      game.canvas.style.height = `${initH}px`;
+    }
     gameRef.current = game;
     window.__PHASER_GAME__ = game;
 
-    // rAF-throttled ResizeObserver for accurate container dimensions without WebGL thrashing
+    // rAF-throttled ResizeObserver for accurate DPR-scaled container dimensions without WebGL thrashing
     let resizeRaf = null;
     const resizeIfChanged = (w, h) => {
       if (w > 0 && h > 0 && game && game.scale) {
         const rw = Math.round(w);
         const rh = Math.round(h);
-        if (game.scale.width !== rw || game.scale.height !== rh) {
+        const dpr = getSafeGameDpr(rw, rh);
+        const bw = Math.max(1, Math.round(rw * dpr));
+        const bh = Math.max(1, Math.round(rh * dpr));
+        if (game.scale.width !== bw || game.scale.height !== bh || game.__gameDpr !== dpr) {
           if (resizeRaf) cancelAnimationFrame(resizeRaf);
           resizeRaf = requestAnimationFrame(() => {
             if (game && game.scale) {
-              game.scale.resize(rw, rh);
-              game.scale.refresh();
+              game.__gameDpr = dpr;
+              game.scale.setZoom(1 / dpr);
+              game.scale.resize(bw, bh);
+              if (game.canvas) {
+                game.canvas.style.width = `${rw}px`;
+                game.canvas.style.height = `${rh}px`;
+              }
             }
           });
         }

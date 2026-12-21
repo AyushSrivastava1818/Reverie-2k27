@@ -3,16 +3,75 @@ import { ArrowLeft, ArrowRight, ArrowUp, Sparkles, Menu, Compass } from 'lucide-
 import { eventBus } from '../../game/EventBus';
 import { soundEngine } from '../../game/systems/SoundEngine';
 
+function computeTouchControlScale() {
+  if (typeof window === 'undefined') return 1;
+  const isCoarse = Boolean(
+    window.matchMedia?.('(pointer: coarse)').matches ||
+    window.matchMedia?.('(any-pointer: coarse)').matches
+  );
+  const w = window.innerWidth || 0;
+  const h = window.innerHeight || 0;
+  if (!isCoarse || w < 768) return 1;
+  // Normal short phone landscape stays compact so controls don't cover the world
+  if (h < 500 && w > h) return 1;
+
+  const scrW = window.screen?.width || w;
+  const scrH = window.screen?.height || h;
+  const shortScreenEdge = Math.min(scrW, scrH);
+  const longScreenEdge = Math.max(scrW, scrH);
+  const vpScale = window.visualViewport?.scale || 1;
+  const maxFit = w <= 768
+    ? Math.max(1, (w - 96) / 342)
+    : Math.max(1, Math.min((w - 96) / 342, (w - 357) / 208));
+  const aspectRatio = h / Math.max(1, w);
+
+  // Phone in "Desktop Site" portrait mode (handles both unspoofed screen.width AND
+  // Android Chrome spoofing screen.width=980 by checking tall phone aspect ratio / viewport scale)
+  const isDesktopSitePortrait =
+    h > w && (w > shortScreenEdge * 1.15 || vpScale < 0.85 || (w >= 900 && aspectRatio >= 1.52));
+  if (isDesktopSitePortrait) {
+    return Math.min(2.65, Math.max(1.95, w / 375), maxFit);
+  }
+  // Phone in "Desktop Site" landscape mode
+  if (w > h && (w > longScreenEdge * 1.15 || vpScale < 0.85)) {
+    return Math.min(1.75, Math.max(1.3, w / 600), maxFit);
+  }
+  // Regular touch tablet (iPad / Android tablet)
+  return Math.min(1.35, maxFit);
+}
+
 export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEventNear, isNpcNear }) {
   const [leftActive, setLeftActive] = useState(false);
   const [rightActive, setRightActive] = useState(false);
   const [jumpActive, setJumpActive] = useState(false);
+  const [ctrlScale, setCtrlScale] = useState(() => computeTouchControlScale());
   const dpadRef = useRef(null);
   const dpadPointerId = useRef(null);
+  const dpadMidXRef = useRef(0);
+  const dpadDirRef = useRef(null);
+
+  useEffect(() => {
+    let rafId = null;
+    const updateScale = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const next = computeTouchControlScale();
+        setCtrlScale((prev) => (Math.abs(prev - next) > 0.02 ? next : prev));
+      });
+    };
+    window.addEventListener('resize', updateScale, { passive: true });
+    window.addEventListener('orientationchange', updateScale, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', updateScale);
+      window.removeEventListener('orientationchange', updateScale);
+    };
+  }, []);
 
   useEffect(() => {
     const resetAll = () => {
       dpadPointerId.current = null;
+      dpadDirRef.current = null;
       setLeftActive(false);
       setRightActive(false);
       setJumpActive(false);
@@ -29,9 +88,10 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
   }, []);
 
   const updateDpadFromPointer = (clientX) => {
-    if (!dpadRef.current) return;
-    const rect = dpadRef.current.getBoundingClientRect();
-    const isLeft = clientX < rect.left + rect.width / 2;
+    const nextDir = clientX < dpadMidXRef.current ? 'left' : 'right';
+    if (nextDir === dpadDirRef.current) return;
+    dpadDirRef.current = nextDir;
+    const isLeft = nextDir === 'left';
     setLeftActive(isLeft);
     setRightActive(!isLeft);
     eventBus.emit('mobile-input', { left: isLeft, right: !isLeft });
@@ -41,6 +101,10 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
     e.preventDefault();
     dpadPointerId.current = e.pointerId;
     e.currentTarget.setPointerCapture?.(e.pointerId);
+    if (dpadRef.current) {
+      const rect = dpadRef.current.getBoundingClientRect();
+      dpadMidXRef.current = rect.left + rect.width / 2;
+    }
     updateDpadFromPointer(e.clientX);
   };
 
@@ -54,6 +118,7 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
     if (dpadPointerId.current !== e.pointerId && e.type !== 'lostpointercapture') return;
     e.preventDefault();
     dpadPointerId.current = null;
+    dpadDirRef.current = null;
     setLeftActive(false);
     setRightActive(false);
     eventBus.emit('mobile-input', { left: false, right: false });
@@ -100,12 +165,18 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
         onPointerCancel={handleDpadUp}
         onLostPointerCapture={handleDpadUp}
         onContextMenu={(e) => e.preventDefault()}
-        style={{ touchAction: 'none', WebkitTouchCallout: 'none' }}
+        style={{
+          touchAction: 'none',
+          WebkitTouchCallout: 'none',
+          transform: ctrlScale > 1.01 ? `scale(${ctrlScale})` : undefined,
+          transformOrigin: 'bottom left',
+          willChange: 'transform'
+        }}
         className="flex items-center gap-1.5 pointer-events-auto shrink-0"
       >
         <button
           type="button"
-          className={`mobile-ctrl-btn w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-transform pointer-events-none ${
+          className={`mobile-ctrl-btn w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-transform duration-75 pointer-events-none ${
             leftActive 
               ? 'bg-purple-600 border-pink-400 translate-y-1 shadow-inner' 
               : 'bg-[#181133]/95 border-purple-500/60 shadow-lg shadow-purple-900/40'
@@ -117,7 +188,7 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
 
         <button
           type="button"
-          className={`mobile-ctrl-btn w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-transform pointer-events-none ${
+          className={`mobile-ctrl-btn w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-transform duration-75 pointer-events-none ${
             rightActive 
               ? 'bg-purple-600 border-pink-400 translate-y-1 shadow-inner' 
               : 'bg-[#181133]/95 border-purple-500/60 shadow-lg shadow-purple-900/40'
@@ -129,7 +200,18 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
       </div>
 
       {/* CENTER CLUSTER: Compact Quick Mobile Directory & Map (hidden on short landscape to avoid overlap) */}
-      <div className="mobile-controls-center flex flex-col sm:flex-row items-center gap-1 pointer-events-auto min-w-0 shrink">
+      <div
+        className="mobile-controls-center flex flex-col sm:flex-row items-center gap-1 pointer-events-auto min-w-0 shrink"
+        style={
+          ctrlScale > 1.01
+            ? {
+                transform: `scale(${Math.min(ctrlScale, 1.95)})`,
+                transformOrigin: 'bottom center',
+                willChange: 'transform'
+              }
+            : undefined
+        }
+      >
         <button
           type="button"
           onClick={onOpenDirectory}
@@ -149,14 +231,25 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
       </div>
 
       {/* RIGHT CLUSTER: Action Buttons (Jump & Interact) */}
-      <div className="flex items-center gap-1.5 pointer-events-auto shrink-0">
+      <div
+        className="flex items-center gap-1.5 pointer-events-auto shrink-0"
+        style={
+          ctrlScale > 1.01
+            ? {
+                transform: `scale(${ctrlScale})`,
+                transformOrigin: 'bottom right',
+                willChange: 'transform'
+              }
+            : undefined
+        }
+      >
         {/* INTERACT / ENTER PIPE BUTTON */}
         <button
           type="button"
           onPointerDown={handleInteract}
           onContextMenu={(e) => e.preventDefault()}
           style={{ touchAction: 'none', WebkitTouchCallout: 'none' }}
-          className={`mobile-ctrl-btn w-12 h-12 rounded-2xl border-2 flex flex-col items-center justify-center transition-transform active:scale-95 ${
+          className={`mobile-ctrl-btn w-12 h-12 rounded-2xl border-2 flex flex-col items-center justify-center transition-transform duration-75 active:scale-95 ${
             isPipeNear || isEventNear || isNpcNear
               ? 'bg-amber-500 border-yellow-300 animate-pulse shadow-lg shadow-amber-500/50'
               : 'bg-[#181133]/95 border-amber-500/40 shadow-lg shadow-purple-900/40'
@@ -178,7 +271,7 @@ export function MobileControls({ onOpenDirectory, onOpenMap, isPipeNear, isEvent
           onLostPointerCapture={handleJumpUp}
           onContextMenu={(e) => e.preventDefault()}
           style={{ touchAction: 'none', WebkitTouchCallout: 'none' }}
-          className={`mobile-ctrl-jump w-13 h-13 rounded-2xl border-2 flex flex-col items-center justify-center transition-transform ${
+          className={`mobile-ctrl-jump w-13 h-13 rounded-2xl border-2 flex flex-col items-center justify-center transition-transform duration-75 ${
             jumpActive 
               ? 'bg-pink-600 border-pink-300 translate-y-1 shadow-inner' 
               : 'bg-[#831843]/95 border-pink-500 shadow-lg shadow-pink-900/50'

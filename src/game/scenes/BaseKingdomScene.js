@@ -146,6 +146,27 @@ export class BaseKingdomScene extends Phaser.Scene {
       zoneKey: this.sceneKey,
       zoneName: zoneName
     });
+
+    // Apply LINEAR filtering only to Text textures after subclass create() finishes
+    // so text stays smooth & legible while pixel-art sprites keep crisp NEAREST filtering
+    this.time.delayedCall(0, () => {
+      if (this.children && this.children.list) {
+        this.applyCrispTextFiltering(this.children.list);
+      }
+    });
+  }
+
+  applyCrispTextFiltering(list) {
+    if (!list) return;
+    for (let i = 0; i < list.length; i++) {
+      const child = list[i];
+      if (!child) continue;
+      if (child.type === 'Text' && child.texture && typeof child.texture.setFilter === 'function') {
+        child.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
+      } else if (child.list && Array.isArray(child.list)) {
+        this.applyCrispTextFiltering(child.list);
+      }
+    }
   }
 
   createAmbientEffects(theme) {
@@ -211,26 +232,27 @@ export class BaseKingdomScene extends Phaser.Scene {
   }
 
   getCameraMetrics(height, width) {
-    const h = height || this.scale.height || window.innerHeight;
-    const w = width || this.scale.width || window.innerWidth;
+    const dpr = (this.game && this.game.__gameDpr) || (this.scale && this.scale.zoom ? 1 / this.scale.zoom : 1) || 1;
+    const h = (height || this.scale.height || window.innerHeight) / dpr;
+    const w = (width || this.scale.width || window.innerWidth) / dpr;
     const isMobile = w < 768;
     const isShortLandscape = h < 500;
     const isTallPortrait = w < h && h > this.worldHeight;
 
-    let zoom;
+    let cssZoom;
     if (isShortLandscape) {
-      zoom = Math.min(0.85, Math.max(0.42, h / 520));
+      cssZoom = Math.min(0.85, Math.max(0.46, h / 500));
     } else if (isTallPortrait) {
       // Handles tall portrait viewports (including phones in "Desktop Site" mode)
       // so the 720px world fills vertically without black voids or horizontal clipping
-      zoom = Math.min(2.2, Math.max(1.0, h / this.worldHeight));
+      cssZoom = Math.min(2.2, Math.max(1.0, h / this.worldHeight));
     } else if (isMobile) {
-      zoom = Math.min(1.15, Math.max(0.85, h / 580));
+      cssZoom = Math.min(1.15, Math.max(0.85, h / 580));
     } else {
-      zoom = Math.min(1.25, Math.max(0.95, h / 560));
+      cssZoom = Math.min(1.25, Math.max(0.95, h / 560));
     }
     return {
-      zoom,
+      zoom: cssZoom * dpr,
       followOffsetY: isShortLandscape ? 12 : 65
     };
   }

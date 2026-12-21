@@ -23,6 +23,18 @@ export const PLAYER_SKINS = [
   'player_special'
 ];
 
+export function getSafeGameDpr(cssWidth, cssHeight) {
+  if (typeof window === 'undefined') return 1;
+  const rawDpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+  const area = Math.max(1, (cssWidth || 1) * (cssHeight || 1));
+  // Cap backbuffer to ~2.3M pixels so mobile GPUs stay locked at 60fps
+  const MAX_PIXELS = 2_300_000;
+  if (area * rawDpr * rawDpr <= MAX_PIXELS) {
+    return rawDpr;
+  }
+  return Math.max(1, Math.sqrt(MAX_PIXELS / area));
+}
+
 let pendingStartZone = null;
 
 export function setPendingStartZone(sceneKey) {
