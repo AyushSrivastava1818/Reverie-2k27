@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Volume2, VolumeX, Maximize2, Minimize2, List,
   Image as ImageIcon, HeartHandshake, Phone,
-  Menu, X, Radio, Gamepad2, HelpCircle, Users, Compass
+  Menu, X, Radio, Gamepad2, HelpCircle, Users, Compass, Code2
 } from 'lucide-react';
 import { soundEngine } from '../../game/systems/SoundEngine';
 import { eventBus } from '../../game/EventBus';
@@ -15,9 +15,11 @@ export function WebsiteHeader({
   onOpenSponsors,
   onOpenAboutFaq,
   onOpenTeam,
+  onOpenDevelopers,
   onOpenContacts,
   onOpenArcade,
-  onOpenMap
+  onOpenMap,
+  activeRoute = ''
 }) {
   const [muted, setMuted] = useState(soundEngine.muted);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -110,8 +112,9 @@ export function WebsiteHeader({
     { label: 'Gallery (Glimpses)', icon: ImageIcon, color: 'text-indigo-300', border: 'border-indigo-500/60 hover:border-indigo-400 bg-indigo-950/60 text-indigo-100', action: onOpenGallery },
     { label: 'Sponsors', icon: HeartHandshake, color: 'text-emerald-400', border: 'border-emerald-500/70 hover:border-emerald-400 bg-emerald-950/70 text-emerald-100', action: onOpenSponsors },
     { label: 'About & FAQ', icon: HelpCircle, color: 'text-cyan-400', border: 'border-cyan-500/60 hover:border-cyan-400 bg-cyan-950/60 text-cyan-100', action: onOpenAboutFaq },
-    { label: 'Team', icon: Users, color: 'text-amber-300', border: 'border-amber-500/60 hover:border-amber-400 bg-amber-950/60 text-amber-100', action: onOpenTeam },
-    { label: 'Contact', icon: Phone, color: 'text-teal-300', border: 'border-teal-500/60 hover:border-teal-400 bg-teal-950/60 text-teal-100', action: onOpenContacts },
+    { id: 'team', label: 'Team', icon: Users, color: 'text-amber-300', border: 'border-amber-500/60 hover:border-amber-400 bg-amber-950/60 text-amber-100', action: onOpenTeam },
+    { id: 'developers', label: 'Developers', icon: Code2, color: 'text-purple-300', border: 'border-purple-400/80 hover:border-purple-300 bg-purple-950/70 text-purple-100', action: onOpenDevelopers },
+    { id: 'contact', label: 'Contact', icon: Phone, color: 'text-teal-300', border: 'border-teal-500/60 hover:border-teal-400 bg-teal-950/60 text-teal-100', action: onOpenContacts },
     { label: 'Pixelverse Map', icon: Compass, color: 'text-yellow-300', border: 'border-yellow-500/60 hover:border-yellow-400 bg-yellow-950/60 text-yellow-100', action: onOpenMap },
     { label: 'Arcade', icon: Gamepad2, color: 'text-fuchsia-300', border: 'border-fuchsia-500/70 hover:border-fuchsia-300 bg-purple-950/80 text-fuchsia-100', action: onOpenArcade }
   ];
@@ -149,12 +152,16 @@ export function WebsiteHeader({
       <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1 flex-nowrap justify-center">
         {NAV_ITEMS.map((item) => {
           const IconComp = item.icon;
+          const isActive = Boolean(item.id && activeRoute === item.id);
           return (
             <button
               key={item.label}
               type="button"
               onClick={() => handleNavClick(item.action)}
-              className={`px-2 py-1.5 min-h-9 rounded-xl border ${item.border} hover:text-white font-display text-[11px] font-bold tracking-wide whitespace-nowrap flex items-center gap-1 transition cursor-pointer shadow-sm`}
+              aria-current={isActive ? 'page' : undefined}
+              className={`px-2 py-1.5 min-h-9 rounded-xl border ${item.border} hover:text-white font-display text-[11px] font-bold tracking-wide whitespace-nowrap flex items-center gap-1 transition cursor-pointer shadow-sm ${
+                isActive ? 'ring-2 ring-purple-300/90 shadow-[0_0_16px_rgba(168,85,247,0.75)] brightness-125 text-white' : ''
+              }`}
             >
               <IconComp size={13} className={`${item.color} shrink-0`} />
               <span>{item.label}</span>
@@ -233,12 +240,16 @@ export function WebsiteHeader({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {NAV_ITEMS.map((item) => {
               const IconComp = item.icon;
+              const isActive = Boolean(item.id && activeRoute === item.id);
               return (
                 <button
                   key={item.label}
                   type="button"
                   onClick={() => handleNavClick(item.action)}
-                  className={`px-4 py-3 min-h-12 rounded-xl border ${item.border} font-display text-sm font-bold flex items-center gap-3 transition text-left cursor-pointer`}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`px-4 py-3 min-h-12 rounded-xl border ${item.border} font-display text-sm font-bold flex items-center gap-3 transition text-left cursor-pointer ${
+                    isActive ? 'ring-2 ring-purple-300/90 shadow-[0_0_16px_rgba(168,85,247,0.75)] brightness-125 text-white' : ''
+                  }`}
                 >
                   <IconComp size={18} className={item.color} />
                   <span>{item.label}</span>

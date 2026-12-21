@@ -264,6 +264,61 @@
   }
 }
 
+/* ========================================================================= */
+/* FEATURED "PLAY PIXELVERSE" CTA SPOTLIGHT (GPU-smooth glow + glossy sheen)  */
+/* ========================================================================= */
+@keyframes playCtaGlow {
+  0%, 100% {
+    box-shadow:
+      0 5px 0 #92400e,
+      0 0 22px rgba(250, 204, 21, 0.72),
+      0 0 42px rgba(245, 158, 11, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 5px 0 #92400e,
+      0 0 34px rgba(253, 224, 71, 0.98),
+      0 0 64px rgba(236, 72, 153, 0.48);
+  }
+}
+
+@keyframes playCtaSheen {
+  0%, 62% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(180%) skewX(-22deg);
+  }
+}
+
+.play-cta-highlight {
+  box-shadow:
+    0 5px 0 #92400e,
+    0 0 24px rgba(250, 204, 21, 0.78),
+    0 0 46px rgba(245, 158, 11, 0.38);
+  animation: playCtaGlow 2.4s ease-in-out infinite;
+}
+
+.play-cta-highlight:active {
+  box-shadow:
+    0 2px 0 #92400e,
+    0 0 18px rgba(250, 204, 21, 0.65);
+}
+
+.play-cta-sheen {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 28%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.08) 72%,
+    transparent 100%
+  );
+  width: 55%;
+  animation: playCtaSheen 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* Mobile & phone-landscape gameplay layout helpers */
 .mobile-controls-bar {
   display: none;
@@ -316,5 +371,215 @@
 
   .hud-near-prompt {
     bottom: 0.5rem !important;
+  }
+}
+
+/* ========================================================================= */
+/* MEET THE DEV SQUAD — Exact Reference Match (Chamfered Holo Cards + Grid)   */
+/* ========================================================================= */
+.dev-squad-floor-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(34, 211, 238, 0.22) 0%, rgba(124, 58, 237, 0.14) 40%, transparent 72%);
+}
+
+.dev-squad-grid-floor {
+  position: absolute;
+  inset: -15% -35% 0;
+  height: 170%;
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.42) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.48) 1.5px, transparent 1.5px);
+  background-size: 56px 32px;
+  transform: perspective(290px) rotateX(69deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 30%, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 30%, #000 100%);
+}
+
+@keyframes devSparkleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-9px) scale(1.2);
+    opacity: 1;
+  }
+}
+
+.dev-pixel-sparkle {
+  animation: devSparkleFloat 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.dev-card-scene {
+  perspective: 1200px;
+}
+
+.dev-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.dev-card-scene:hover .dev-card-inner:not(.is-flipped) {
+  transform: translateY(-7px);
+}
+
+.dev-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.dev-card-scene:hover .dev-card-inner.is-flipped {
+  transform: rotateY(180deg) translateY(-7px);
+}
+
+.dev-card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.dev-card-front {
+  transform: rotateY(0deg);
+}
+
+.dev-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Crisp 45-degree chamfered octagonal arcade frames */
+.dev-card-chamfer {
+  clip-path: polygon(
+    14px 0, calc(100% - 14px) 0,
+    100% 14px, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 14px 100%,
+    0 calc(100% - 14px), 0 14px
+  );
+}
+
+.dev-portrait-chamfer {
+  clip-path: polygon(
+    10px 0, calc(100% - 10px) 0,
+    100% 10px, 100% calc(100% - 10px),
+    calc(100% - 10px) 100%, 10px 100%,
+    0 calc(100% - 10px), 0 10px
+  );
+}
+
+.dev-badge-chamfer {
+  clip-path: polygon(
+    8px 0, calc(100% - 8px) 0,
+    100% 50%, calc(100% - 8px) 100%,
+    8px 100%, 0 50%
+  );
+}
+
+@keyframes devHoloShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.dev-holo-wrap {
+  background: var(--card-border-grad, linear-gradient(180deg, #a855f7 0%, #7c3aed 50%, #9333ea 100%));
+  transition: filter 0.25s ease;
+}
+
+.dev-card-scene:hover .dev-holo-wrap,
+.dev-card-inner:focus-visible .dev-holo-wrap {
+  background: linear-gradient(
+    130deg,
+    #22d3ee 0%,
+    #ffffff 16%,
+    #ff00a8 34%,
+    #fde047 52%,
+    #34d399 68%,
+    #60a5fa 84%,
+    #22d3ee 100%
+  );
+  background-size: 320% 320%;
+  animation: devHoloShift 2.4s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.65)) drop-shadow(0 0 28px rgba(236, 72, 153, 0.45));
+}
+
+/* Glossy diagonal holographic foil sheen on hover */
+.dev-foil-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.04) 36%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(34, 211, 238, 0.14) 56%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dev-card-scene:hover .dev-foil-sheen {
+  transform: translateX(120%);
+}
+
+/* Corner star glints appearing on hover */
+.dev-holo-flare {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+  background: radial-gradient(circle, #ffffff 0%, #fde047 35%, rgba(34, 211, 238, 0.7) 55%, transparent 72%);
+  transition: opacity 0.22s ease;
+}
+
+.dev-card-scene:hover .dev-holo-flare,
+.dev-card-inner:focus-visible .dev-holo-flare {
+  opacity: 1;
+}
+
+@keyframes devCrestSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.dev-crest-ring {
+  animation: devCrestSpin 22s linear infinite;
+  transform-origin: center;
+}
+
+/* Hide scrollbar on mobile swipe carousel while keeping smooth momentum scrolling */
+.dev-carousel {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dev-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-card-inner {
+    transition-duration: 0.01ms !important;
+  }
+  .dev-card-scene:hover .dev-card-inner:not(.is-flipped) {
+    transform: none;
+  }
+  .dev-card-scene:hover .dev-card-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+  .dev-holo-wrap,
+  .dev-pixel-sparkle,
+  .dev-crest-ring {
+    animation: none !important;
   }
 }
