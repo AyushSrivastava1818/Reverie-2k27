@@ -17,6 +17,12 @@ export function createGameConfig(parentContainer) {
     backgroundColor: '#0a0614',
     pixelArt: true,
     roundPixels: true,
+    render: {
+      pixelArt: true,
+      roundPixels: true,
+      antialias: false,
+      powerPreference: 'high-performance'
+    },
     physics: {
       default: 'arcade',
       arcade: {

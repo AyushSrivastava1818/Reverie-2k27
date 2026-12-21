@@ -158,7 +158,9 @@ export class BaseKingdomScene extends Phaser.Scene {
     };
     const colors = particleColors[theme] || particleColors.grass;
 
-    for (let i = 0; i < 24; i++) {
+    const isTouchOrNarrow = window.innerWidth < 768 || window.matchMedia?.('(pointer: coarse)')?.matches;
+    const particleCount = isTouchOrNarrow ? 12 : 24;
+    for (let i = 0; i < particleCount; i++) {
       const px = Phaser.Math.Between(0, this.worldWidth);
       const py = Phaser.Math.Between(100, this.groundY);
       const col = Phaser.Utils.Array.GetRandom(colors);
@@ -391,20 +393,20 @@ export class BaseKingdomScene extends Phaser.Scene {
     }
 
     // -------------------------------------------------------------------------
-    // 3. Ambient Cosmic Starfield (Shared subtle stars)
+    // 3. Ambient Cosmic Starfield (Single TileSprite draw call)
     // -------------------------------------------------------------------------
-    for (let x = 0; x < this.worldWidth; x += 800) {
-      const stars = this.add.image(x, 0, 'bg_stars').setOrigin(0, 0);
-      stars.setScrollFactor(0.04, 0.04);
-      stars.setDepth(-19);
-      stars.setAlpha(0.65);
-    }
+    this.add.tileSprite(0, 0, this.worldWidth, this.worldHeight, 'bg_stars')
+      .setOrigin(0, 0)
+      .setScrollFactor(0.04, 0.04)
+      .setDepth(-19)
+      .setAlpha(0.65);
 
     // -------------------------------------------------------------------------
     // 4. Drifting Living Pixel Clouds
     // -------------------------------------------------------------------------
     this.clouds = [];
-    for (let i = 0; i < 8; i++) {
+    const cloudCount = (window.innerWidth < 768 || window.matchMedia?.('(pointer: coarse)')?.matches) ? 5 : 8;
+    for (let i = 0; i < cloudCount; i++) {
       const cx = (i * 420) + Phaser.Math.Between(0, 80);
       const cy = Phaser.Math.Between(35, 160);
       const cloud = this.add.image(cx, cy, 'cloud_pixel');
@@ -440,11 +442,12 @@ export class BaseKingdomScene extends Phaser.Scene {
       0x0e0a1f
     ).setDepth(-2);
 
-    for (let x = 0; x < this.worldWidth; x += this.blockSize) {
-      const cx = x + this.blockSize / 2;
-      this.add.image(cx, this.groundY + this.blockSize / 2, blockKey);
-      this.add.image(cx, this.groundY + this.blockSize * 1.5, blockKey).setTint(0x334155);
-    }
+    // Two TileSprites replace 146 individual ground/bedrock image objects
+    this.add.tileSprite(0, this.groundY, this.worldWidth, this.blockSize, blockKey)
+      .setOrigin(0, 0);
+    this.add.tileSprite(0, this.groundY + this.blockSize, this.worldWidth, this.blockSize, blockKey)
+      .setOrigin(0, 0)
+      .setTint(0x334155);
   }
 
   createElevatedPlatform(x, y, widthInBlocks, theme = 'grass') {

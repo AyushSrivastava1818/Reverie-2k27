@@ -224,9 +224,9 @@ export function StartScreen({
           maxHeight: '100%'
         }}
       >
-        {/* High-Definition 2K Master Artwork Backdrop */}
+        {/* High-Definition 4K Master Artwork Backdrop */}
         <img
-          src="/assets/landing_clean_master_2k.jpg"
+          src="/assets/landing_clean_master_4k.webp"
           alt=""
           aria-hidden="true"
           fetchPriority="high"
