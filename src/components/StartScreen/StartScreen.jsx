@@ -200,86 +200,51 @@ export function StartScreen({
     <div ref={containerRef} className="relative z-20 w-full flex-1 min-h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-4rem)] sm:min-h-0 flex items-center justify-center bg-[#070216] overflow-x-clip select-none animate-fadeIn">
       
       {/* --------------------------------------------------------------------- */}
-      {/* 1. Full-Bleed Cosmic Starfield & Seamless Horizon Backdrop */}
+      {/* 1. Full-Bleed Cosmic Starfield Backdrop */}
       {/* --------------------------------------------------------------------- */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Cosmic Nebula & Horizon Glow matching the 4K Master Artwork */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 90% 55% at 50% 42%, rgba(88, 28, 135, 0.42) 0%, rgba(30, 10, 60, 0.3) 50%, rgba(7, 2, 22, 0.98) 100%)'
-          }}
-        />
         <div 
           className="absolute inset-0 opacity-65"
           style={{ backgroundImage: `url('/assets/backgrounds/bg_stars.png')`, backgroundRepeat: 'repeat' }}
         />
-        {/* Matching Horizon Neon Band & Dark Ground Extension across full widescreen */}
-        <div
-          className="hidden sm:block absolute inset-x-0 top-[57%] h-[2px] opacity-35"
-          style={{
-            background:
-              'linear-gradient(90deg, transparent 0%, #a855f7 15%, #ec4899 50%, #a855f7 85%, transparent 100%)'
-          }}
-        />
-        <div
-          className="hidden sm:block absolute inset-x-0 top-[57%] bottom-0 opacity-75"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(46, 16, 101, 0.28) 0%, rgba(11, 3, 26, 0.92) 35%, #070216 100%)'
-          }}
-        />
-        {/* Widescreen Side-Wing Arcade Framing (pure CSS, zero lag) */}
-        <div className="hidden xl:flex flex-col justify-between absolute left-5 top-10 bottom-10 w-36 opacity-55">
-          <div className="border-l-2 border-t-2 border-purple-500/50 pl-3 pt-2.5 rounded-tl-xl">
-            <div className="font-pixel text-[8px] text-purple-300 tracking-widest">REALM 01</div>
-            <div className="font-display text-[10px] text-cyan-300 font-bold mt-1">IIIT KOTA</div>
-          </div>
-          <div className="border-l-2 border-b-2 border-pink-500/40 pl-3 pb-2.5 rounded-bl-xl">
-            <div className="font-pixel text-[8px] text-pink-300 tracking-widest">18 EVENTS</div>
-            <div className="font-display text-[10px] text-purple-300 font-bold mt-1">TECH • CULTURE</div>
-          </div>
-        </div>
-        <div className="hidden xl:flex flex-col justify-between items-end text-right absolute right-5 top-10 bottom-10 w-36 opacity-55">
-          <div className="border-r-2 border-t-2 border-cyan-500/50 pr-3 pt-2.5 rounded-tr-xl">
-            <div className="font-pixel text-[8px] text-cyan-300 tracking-widest">5 KINGDOMS</div>
-            <div className="font-display text-[10px] text-yellow-300 font-bold mt-1">PIXELVERSE</div>
-          </div>
-          <div className="border-r-2 border-b-2 border-amber-500/40 pr-3 pb-2.5 rounded-br-xl">
-            <div className="font-pixel text-[8px] text-amber-300 tracking-widest">FEB 18–21</div>
-            <div className="font-display text-[10px] text-purple-300 font-bold mt-1">2K27 EDITION</div>
-          </div>
-        </div>
         <div className="crt-overlay absolute inset-0 opacity-12 pointer-events-none" />
       </div>
 
       {/* --------------------------------------------------------------------- */}
-      {/* 2. DESKTOP / TABLET: Pixel-Perfect Aspect-Locked Master Stage */}
-      {/*    Feathered side edges melt seamlessly into the widescreen backdrop. */}
+      {/* 2. DESKTOP / TABLET: Full-Bleed Seamless Master Stage + Side Wings */}
+      {/*    Left & right wings extend the exact same mountains & skyline to */}
+      {/*    both edges of the screen while keeping buttons 100% aligned. */}
       {/* --------------------------------------------------------------------- */}
-      <div 
-        className="hidden sm:block relative overflow-hidden shrink-0"
-        style={{
-          width: `${stageSize.width}px`,
-          height: `${stageSize.height}px`,
-          maxWidth: '100%',
-          maxHeight: '100%'
-        }}
-      >
-        {/* High-Definition 4K Master Artwork Backdrop with soft edge feathering */}
-        <img
-          src="/assets/landing_clean_master_4k.webp"
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 w-full h-full object-fill pointer-events-none"
+      <div className="hidden sm:flex items-center justify-center w-full h-full overflow-hidden relative z-10">
+        {/* Left Seamless Skyline/Mountain Extension */}
+        <div className="flex-1 min-w-0 relative overflow-hidden" style={{ height: `${stageSize.height}px` }}>
+          <img
+            src="/assets/landing_wing_left.webp"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className="absolute right-0 top-0 h-full w-auto max-w-none min-w-full object-cover object-right pointer-events-none"
+          />
+        </div>
+
+        <div 
+          className="relative overflow-hidden shrink-0"
           style={{
-            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 4.5%, black 95.5%, transparent 100%)',
-            maskImage: 'linear-gradient(to right, transparent 0%, black 4.5%, black 95.5%, transparent 100%)'
+            width: `${stageSize.width}px`,
+            height: `${stageSize.height}px`,
+            maxWidth: '100%',
+            maxHeight: '100%'
           }}
-        />
+        >
+          {/* High-Definition 4K Master Artwork Backdrop */}
+          <img
+            src="/assets/landing_clean_master_4k.webp"
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-fill pointer-events-none"
+          />
 
         {/* HERO DATES & VENUE PILL (Desktop) */}
         <div className="absolute top-[5.2%] inset-x-0 z-40 flex justify-center pointer-events-none">
@@ -414,6 +379,18 @@ export function StartScreen({
           Feb 18–21, 2027 • 5 Stages • 18 Events • IIIT Kota
         </div>
 
+        </div>
+
+        {/* Right Seamless Skyline/Mountain Extension */}
+        <div className="flex-1 min-w-0 relative overflow-hidden" style={{ height: `${stageSize.height}px` }}>
+          <img
+            src="/assets/landing_wing_right.webp"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className="absolute left-0 top-0 h-full w-auto max-w-none min-w-full object-cover object-left pointer-events-none"
+          />
+        </div>
       </div>
 
       {/* --------------------------------------------------------------------- */}
