@@ -28,6 +28,7 @@ export function StartScreen({
   const containerRef = useRef(null);
 
   // Mathematical aspect-locked stage sizing (native 1952x1120 artwork ratio = 1.742857)
+  // Plus explicit side-wing width so edge-to-edge mountain/star extensions never collapse
   const [stageSize, setStageSize] = useState(() => {
     if (typeof window !== 'undefined') {
       const pw = window.innerWidth;
@@ -39,9 +40,12 @@ export function StartScreen({
         h = ph;
         w = ph * targetRatio;
       }
-      return { width: Math.floor(w), height: Math.floor(h) };
+      const nextW = Math.floor(w);
+      const nextH = Math.floor(h);
+      const wingWidth = pw > nextW ? Math.ceil((pw - nextW) / 2) + 2 : 0;
+      return { width: nextW, height: nextH, wingWidth };
     }
-    return { width: 976, height: 560 };
+    return { width: 976, height: 560, wingWidth: 0 };
   });
 
   useEffect(() => {
@@ -60,8 +64,11 @@ export function StartScreen({
       }
       const nextW = Math.floor(w);
       const nextH = Math.floor(h);
+      const nextWingW = pw > nextW ? Math.ceil((pw - nextW) / 2) + 2 : 0;
       setStageSize((prev) =>
-        prev.width === nextW && prev.height === nextH ? prev : { width: nextW, height: nextH }
+        prev.width === nextW && prev.height === nextH && prev.wingWidth === nextWingW
+          ? prev
+          : { width: nextW, height: nextH, wingWidth: nextWingW }
       );
     };
 
@@ -200,63 +207,51 @@ export function StartScreen({
     <div ref={containerRef} className="relative z-20 w-full flex-1 min-h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-4rem)] sm:min-h-0 flex items-center justify-center bg-[#070216] overflow-x-clip select-none animate-fadeIn">
       
       {/* --------------------------------------------------------------------- */}
-      {/* 1. Full-Bleed Cosmic Starfield & Bottom Arcade Floor Grid Backdrop */}
+      {/* 1. Seamless Full-Bleed Cosmic Sky & Deep Horizon Backdrop (fallback) */}
       {/* --------------------------------------------------------------------- */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div 
-          className="absolute inset-0 opacity-65"
+      <div
+        className="absolute inset-0 pointer-events-none overflow-hidden"
+        style={{
+          background:
+            'linear-gradient(180deg, #13032a 0%, #18063a 30%, #21074a 52%, #15032f 70%, #09001d 90%, #060017 100%)'
+        }}
+      >
+        <div
+          className="absolute inset-0 opacity-35 sm:hidden"
           style={{ backgroundImage: `url('/assets/backgrounds/bg_stars.png')`, backgroundRepeat: 'repeat' }}
         />
-        {/* Full-bleed retro synthwave floor grid extending across the bottom button zone */}
-        <div
-          className="hidden sm:block absolute inset-x-0 top-[62%] bottom-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(16, 6, 38, 0.92) 0%, rgba(11, 3, 28, 0.98) 45%, #060212 100%)'
-          }}
-        >
-          {/* Glowing purple/pink neon horizon line */}
-          <div
-            className="absolute inset-x-0 top-0 h-[2px] opacity-55"
-            style={{
-              background:
-                'linear-gradient(90deg, transparent 0%, #a855f7 20%, #ec4899 50%, #a855f7 80%, transparent 100%)'
-            }}
-          />
-          {/* Perspective cyber-arcade grid lines */}
-          <div
-            className="absolute inset-0 opacity-25"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, rgba(168, 85, 247, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(236, 72, 153, 0.3) 1px, transparent 1px)',
-              backgroundSize: '48px 32px',
-              transform: 'perspective(500px) rotateX(45deg)',
-              transformOrigin: 'top center'
-            }}
-          />
-        </div>
         <div className="crt-overlay absolute inset-0 opacity-12 pointer-events-none" />
       </div>
 
       {/* --------------------------------------------------------------------- */}
       {/* 2. DESKTOP / TABLET: Full-Bleed Seamless Master Stage + Side Wings */}
-      {/*    Left & right wings extend the exact same mountains & skyline to */}
-      {/*    both edges of the screen while keeping buttons 100% aligned. */}
+      {/*    Explicit-width wings seamlessly continue the exact pixel-art */}
+      {/*    mountains, starry sky, pink foliage, and dark horizon band to */}
+      {/*    both edges of any screen while keeping buttons 100% aligned. */}
       {/* --------------------------------------------------------------------- */}
       <div className="hidden sm:flex items-center justify-center w-full h-full overflow-hidden relative z-10">
-        {/* Left Seamless Skyline/Mountain Extension */}
-        <div className="flex-1 min-w-0 relative overflow-hidden" style={{ height: `${stageSize.height}px` }}>
-          <img
-            src="/assets/landing_wing_left.webp"
-            alt=""
+        {/* Left Seamless Mountain & Starfield Extension */}
+        {stageSize.wingWidth > 0 && (
+          <div
             aria-hidden="true"
-            decoding="async"
-            className="absolute right-0 top-0 h-full w-auto max-w-none min-w-full object-cover object-right pointer-events-none"
-          />
-        </div>
+            className="hidden sm:block absolute top-1/2 -translate-y-1/2 pointer-events-none overflow-hidden z-0"
+            style={{
+              right: `calc(50% + ${stageSize.width / 2 - 2}px)`,
+              width: `${stageSize.wingWidth}px`,
+              height: `${stageSize.height}px`
+            }}
+          >
+            <img
+              src="/assets/hero_wing_left.jpg"
+              alt=""
+              decoding="async"
+              className="absolute right-0 top-0 h-full w-auto max-w-none min-w-full object-cover object-right select-none"
+            />
+          </div>
+        )}
 
         <div 
-          className="relative overflow-hidden shrink-0"
+          className="relative overflow-hidden shrink-0 z-10"
           style={{
             width: `${stageSize.width}px`,
             height: `${stageSize.height}px`,
@@ -409,16 +404,25 @@ export function StartScreen({
 
         </div>
 
-        {/* Right Seamless Skyline/Mountain Extension */}
-        <div className="flex-1 min-w-0 relative overflow-hidden" style={{ height: `${stageSize.height}px` }}>
-          <img
-            src="/assets/landing_wing_right.webp"
-            alt=""
+        {/* Right Seamless Mountain & Starfield Extension */}
+        {stageSize.wingWidth > 0 && (
+          <div
             aria-hidden="true"
-            decoding="async"
-            className="absolute left-0 top-0 h-full w-auto max-w-none min-w-full object-cover object-left pointer-events-none"
-          />
-        </div>
+            className="hidden sm:block absolute top-1/2 -translate-y-1/2 pointer-events-none overflow-hidden z-0"
+            style={{
+              left: `calc(50% + ${stageSize.width / 2 - 2}px)`,
+              width: `${stageSize.wingWidth}px`,
+              height: `${stageSize.height}px`
+            }}
+          >
+            <img
+              src="/assets/hero_wing_right.jpg"
+              alt=""
+              decoding="async"
+              className="absolute left-0 top-0 h-full w-auto max-w-none min-w-full object-cover object-left select-none"
+            />
+          </div>
+        )}
       </div>
 
       {/* --------------------------------------------------------------------- */}

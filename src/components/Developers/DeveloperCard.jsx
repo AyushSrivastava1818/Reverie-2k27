@@ -201,110 +201,35 @@ function InvaderEmblem({ className = 'w-9 h-7', uid = 'inv' }) {
   );
 }
 
-/* Standalone ultra-sharp colorful tech stack icons (fixed CSS3 '3' glyph!) */
-function TechLogo({ id }) {
-  switch (id) {
-    case 'html':
-      return (
-        <svg viewBox="0 0 24 24" className="w-7 h-7" role="img" aria-label="HTML5">
-          <path d="M3 2l1.6 18L12 22l7.4-2L21 2H3z" fill="#e44d26" />
-          <path d="M12 3.6v16.7l6-1.6 1.3-15.1H12z" fill="#f16529" />
-          <path d="M12 9.4H8.6l-.2-2.3H12V4.9H6l.6 6.7H12V9.4zm0 5.9l-2.5-.7-.2-1.8H7.1l.3 3.5 4.6 1.3v-2.3z" fill="#ebebeb" />
-          <path d="M12 9.4v2.2h3.1l-.3 3-2.8.7v2.3l4.6-1.3.6-6.9H12zm0-4.5v2.2h5.5l.2-2.2H12z" fill="#fff" />
-        </svg>
-      );
-    case 'css':
-      return (
-        <svg viewBox="0 0 24 24" className="w-7 h-7" role="img" aria-label="CSS3">
-          <path d="M3 2l1.6 18L12 22l7.4-2L21 2H3z" fill="#264de4" />
-          <path d="M12 3.6v16.7l6-1.6 1.3-15.1H12z" fill="#2965f1" />
-          {/* Crisp white '3' for CSS3 */}
-          <path d="M6.4 5h11.2l-.3 2.3H9.3l.2 2.1h7.5l-.6 6.6L12 17.5 7.6 16l-.3-3.2h2.2l.2 1.6 2.3.7 2.3-.7.2-2.7H7.3L6.4 5z" fill="#ffffff" />
-        </svg>
-      );
-    case 'react':
-      return (
-        <svg viewBox="0 0 24 24" className="w-7 h-7" role="img" aria-label="React">
-          <circle cx="12" cy="12" r="2.2" fill="#61dafb" />
-          <ellipse cx="12" cy="12" rx="9.5" ry="3.7" fill="none" stroke="#61dafb" strokeWidth="1.6" />
-          <ellipse cx="12" cy="12" rx="9.5" ry="3.7" fill="none" stroke="#61dafb" strokeWidth="1.6" transform="rotate(60 12 12)" />
-          <ellipse cx="12" cy="12" rx="9.5" ry="3.7" fill="none" stroke="#61dafb" strokeWidth="1.6" transform="rotate(120 12 12)" />
-        </svg>
-      );
-    case 'tailwind':
-      return (
-        <svg viewBox="0 0 24 24" className="w-7 h-7" role="img" aria-label="Tailwind CSS">
-          <path d="M12 6c-2.7 0-4.4 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.8 1.9 1.4.9.9 2 2 4.6 2 2.7 0 4.4-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.8-1.9-1.4C15.7 7.1 14.6 6 12 6zm-5 6c-2.7 0-4.4 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.8 1.9 1.4.9.9 2 2 4.6 2 2.7 0 4.4-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.8-1.9-1.4-.9-.9-2-2-4.6-2z" fill="#38bdf8" />
-        </svg>
-      );
-    case 'js':
-      return (
-        <svg viewBox="0 0 24 24" className="w-7 h-7" role="img" aria-label="JavaScript">
-          <path d="M12 2L3.5 6.8v10.4L12 22l8.5-4.8V6.8L12 2z" fill="#182b18" stroke="#68d391" strokeWidth="1.8" />
-          <text x="12" y="15.5" textAnchor="middle" fill="#bef264" style={{ fontFamily: 'Oxanium, sans-serif', fontSize: '9.5px', fontWeight: 800 }}>JS</text>
-        </svg>
-      );
-    case 'ts':
-      return (
-        <svg viewBox="0 0 24 24" className="w-7 h-7" role="img" aria-label="TypeScript">
-          <rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#3178c6" />
-          <text x="12.5" y="16.2" textAnchor="middle" fill="#ffffff" style={{ fontFamily: 'Oxanium, sans-serif', fontSize: '10.5px', fontWeight: 800 }}>TS</text>
-        </svg>
-      );
-    case 'mongo':
-      return (
-        <svg viewBox="0 0 24 24" className="w-7 h-7" role="img" aria-label="MongoDB">
-          <path d="M12 2c.2 1.7 5 5.4 5 11.4 0 4.2-2.6 6.8-4.5 8l-.5.6-.5-.6C9.6 20.2 7 17.6 7 13.4 7 7.4 11.8 3.7 12 2z" fill="#47a248" />
-          <path d="M12 2c.2 1.7 5 5.4 5 11.4 0 4.2-2.6 6.8-4.5 8l-.5.6V2z" fill="#68d391" />
-          <rect x="11.6" y="15.5" width="0.8" height="6" fill="#ecfdf5" />
-        </svg>
-      );
-    case 'postgres':
-      return (
-        <svg viewBox="0 0 24 24" className="w-7 h-7" role="img" aria-label="PostgreSQL">
-          <path d="M12 3C7.6 3 4.5 5.8 4.5 10c0 2.6 1 4.6 2.6 5.6.2 1.7.7 4 2.4 4.8 1 .4 1.9-.1 2.2-1 .3.3.8.5 1.3.5.9 0 1.6-.6 1.9-1.5 1.6-.6 2.9-1.5 3.6-2.9.6-1.2 1-3 1-5.5C19.5 5.8 16.4 3 12 3z" fill="#336791" stroke="#e2e8f0" strokeWidth="1" />
-          <circle cx="9.6" cy="9.2" r="1.15" fill="#ffffff" />
-          <circle cx="14.4" cy="9.2" r="1.15" fill="#ffffff" />
-          <path d="M11 12.2c.6 1.4 1.8 2.6 1.6 4.8-.1 1-.6 1.6-1.2 1.6" fill="none" stroke="#f1f5f9" strokeWidth="1.2" strokeLinecap="round" />
-        </svg>
-      );
-    case 'python':
-      return (
-        <svg viewBox="0 0 24 24" className="w-7 h-7" role="img" aria-label="Python">
-          <path d="M11.9 2.5C8.5 2.5 8.7 4 8.7 4v2.1h3.5v.8H7.2S4.8 6.6 4.8 10.1s2.1 3.4 2.1 3.4h1.3v-1.7s-.1-2.1 2.1-2.1h3.6s2 0 2-2V4.5s.3-2-4-2zm-1.6 1.3a.8.8 0 110 1.6.8.8 0 010-1.6z" fill="#3b82f6" />
-          <path d="M12.1 21.5c3.4 0 3.2-1.5 3.2-1.5v-2.1h-3.5v-.8h5s2.4.3 2.4-3.2-2.1-3.4-2.1-3.4h-1.3v1.7s.1 2.1-2.1 2.1h-3.6s-2 0-2 2v3.2s-.3 2 4 2zm1.6-1.3a.8.8 0 110-1.6.8.8 0 010 1.6z" fill="#facc15" />
-        </svg>
-      );
-    case 'figma':
-      return (
-        <svg viewBox="0 0 24 24" className="w-7 h-7" role="img" aria-label="Figma">
-          <path d="M8.5 3H12v6H8.5a3 3 0 010-6z" fill="#f24e1e" />
-          <path d="M12 3h3.5a3 3 0 010 6H12V3z" fill="#ff7262" />
-          <path d="M8.5 9H12v6H8.5a3 3 0 010-6z" fill="#a259ff" />
-          <circle cx="15" cy="12" r="3" fill="#1abcfe" />
-          <path d="M8.5 15H12v3a3 3 0 11-3.5-3z" fill="#0acf83" />
-        </svg>
-      );
-    case 'node':
-      return (
-        <svg viewBox="0 0 24 24" className="w-7 h-7" role="img" aria-label="Node.js">
-          <path d="M12 2L3.5 6.8v10.4L12 22l8.5-4.8V6.8L12 2z" fill="#3c873a" />
-          <text x="12" y="15.2" textAnchor="middle" fill="#fff" style={{ fontFamily: 'Oxanium, sans-serif', fontSize: '7.5px', fontWeight: 800 }}>NODE</text>
-        </svg>
-      );
-    case 'git':
-      return (
-        <svg viewBox="0 0 24 24" className="w-7 h-7" role="img" aria-label="Git">
-          <rect x="4" y="4" width="16" height="16" rx="2" transform="rotate(45 12 12)" fill="#f05032" />
-          <path d="M10.5 6.5l1.5 1.5m0 0v6m0-6l2.5 2.5" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="12" cy="8" r="1.4" fill="#fff" />
-          <circle cx="12" cy="14.5" r="1.4" fill="#fff" />
-          <circle cx="14.6" cy="10.6" r="1.4" fill="#fff" />
-        </svg>
-      );
-    default:
-      return null;
-  }
+/* Official real brand SVG icons downloaded from Devicon (served locally from /assets/developers/icons/) */
+const TECH_LABELS = {
+  html: 'HTML5',
+  css: 'CSS3',
+  react: 'React',
+  tailwind: 'Tailwind CSS',
+  js: 'JavaScript',
+  ts: 'TypeScript',
+  node: 'Node.js',
+  mongo: 'MongoDB',
+  postgres: 'PostgreSQL',
+  python: 'Python',
+  figma: 'Figma',
+  git: 'Git'
+};
+
+function TechLogo({ id, sizeClass = 'w-10 h-10' }) {
+  const label = TECH_LABELS[id];
+  if (!label) return null;
+  return (
+    <img
+      src={`/assets/developers/icons/${id}.svg`}
+      alt={label}
+      title={label}
+      loading="lazy"
+      decoding="async"
+      className={`${sizeClass} object-contain select-none`}
+    />
+  );
 }
 
 function GitHubIcon({ className = 'w-5 h-5' }) {
@@ -478,14 +403,14 @@ export function DeveloperCard({ developer, isFlipped, onToggle, index = 0 }) {
                   </span>
                 </div>
 
-                {/* Standalone Colorful Tech Logos Row */}
-                <div className="relative z-10 flex items-center justify-center gap-3 py-1">
+                {/* Standalone Official Tech Logos Row (larger & evenly filling card width) */}
+                <div className="relative z-10 w-full flex items-center justify-evenly px-0.5 xl:px-1 py-1.5">
                   {developer.techStack.map((techId) => (
                     <span
                       key={techId}
-                      className="inline-flex items-center justify-center drop-shadow-[0_3px_8px_rgba(0,0,0,0.75)] transition-transform duration-200 group-hover:scale-110"
+                      className="inline-flex items-center justify-center p-1 rounded-lg bg-white/[0.04] drop-shadow-[0_3px_8px_rgba(0,0,0,0.8)] transition-transform duration-200 group-hover:scale-110"
                     >
-                      <TechLogo id={techId} />
+                      <TechLogo id={techId} sizeClass="w-9 h-9 lg:w-8 lg:h-8 xl:w-10 xl:h-10" />
                     </span>
                   ))}
                 </div>
@@ -541,13 +466,13 @@ export function DeveloperCard({ developer, isFlipped, onToggle, index = 0 }) {
                   {developer.bio}
                 </p>
 
-                <div className="relative z-10 flex items-center justify-center gap-3.5 py-2">
+                <div className="relative z-10 w-full flex items-center justify-evenly px-0.5 xl:px-1 py-2">
                   {developer.techStack.map((techId) => (
                     <span
                       key={techId}
-                      className="inline-flex items-center justify-center drop-shadow-[0_3px_8px_rgba(0,0,0,0.75)]"
+                      className="inline-flex items-center justify-center p-1 rounded-lg bg-white/[0.04] drop-shadow-[0_3px_8px_rgba(0,0,0,0.8)]"
                     >
-                      <TechLogo id={techId} />
+                      <TechLogo id={techId} sizeClass="w-9 h-9 lg:w-8 lg:h-8 xl:w-10 xl:h-10" />
                     </span>
                   ))}
                 </div>

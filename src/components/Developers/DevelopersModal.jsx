@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, RotateCcw, RotateCw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RotateCcw, RotateCw, X } from 'lucide-react';
 import { developersData } from '../../data/developers';
 import { DeveloperCard } from './DeveloperCard';
 import { Footer } from '../Navigation/Footer';
@@ -108,7 +108,7 @@ function GoldCoinEmblem() {
   );
 }
 
-export function DevelopersModal({ coinCount = 0, onNavigate }) {
+export function DevelopersModal({ coinCount = 0, onClose, onNavigate }) {
   const [flippedIds, setFlippedIds] = useState(() => ({}));
   const [activeSlide, setActiveSlide] = useState(0);
   const carouselRef = useRef(null);
@@ -264,13 +264,30 @@ export function DevelopersModal({ coinCount = 0, onNavigate }) {
                 <TitleSparkle />
               </div>
 
-              <div className="dev-badge-chamfer inline-flex p-[2px] bg-linear-to-r from-[#a855f7] via-[#ec4899] to-[#22d3ee] shadow-[0_0_20px_rgba(168,85,247,0.45)]">
-                <div className="dev-badge-chamfer inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 bg-[#0c0722]/95">
-                  <GoldCoinEmblem />
-                  <span className="font-display text-xs sm:text-base font-black text-white tracking-wider">
-                    × {formattedCoins}
-                  </span>
+              <div className="flex items-center gap-2 shrink-0">
+                <div className="dev-badge-chamfer inline-flex p-[2px] bg-linear-to-r from-[#a855f7] via-[#ec4899] to-[#22d3ee] shadow-[0_0_20px_rgba(168,85,247,0.45)]">
+                  <div className="dev-badge-chamfer inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 bg-[#0c0722]/95">
+                    <GoldCoinEmblem />
+                    <span className="font-display text-xs sm:text-base font-black text-white tracking-wider">
+                      × {formattedCoins}
+                    </span>
+                  </div>
                 </div>
+
+                {onClose && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playBlip();
+                      onClose();
+                    }}
+                    aria-label="Close Developers and return to Main Menu"
+                    title="Return to Main Menu"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#180c36]/95 hover:bg-rose-600/90 border-2 border-purple-400/80 hover:border-rose-300 text-purple-100 hover:text-white flex items-center justify-center shadow-[0_0_16px_rgba(168,85,247,0.4)] hover:shadow-[0_0_18px_rgba(244,63,94,0.65)] transition cursor-pointer shrink-0 active:scale-95"
+                  >
+                    <X size={18} strokeWidth={2.5} />
+                  </button>
+                )}
               </div>
             </div>
 
