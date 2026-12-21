@@ -200,13 +200,41 @@ export function StartScreen({
     <div ref={containerRef} className="relative z-20 w-full flex-1 min-h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-4rem)] sm:min-h-0 flex items-center justify-center bg-[#070216] overflow-x-clip select-none animate-fadeIn">
       
       {/* --------------------------------------------------------------------- */}
-      {/* 1. Full-Bleed Cosmic Starfield Backdrop */}
+      {/* 1. Full-Bleed Cosmic Starfield & Bottom Arcade Floor Grid Backdrop */}
       {/* --------------------------------------------------------------------- */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div 
           className="absolute inset-0 opacity-65"
           style={{ backgroundImage: `url('/assets/backgrounds/bg_stars.png')`, backgroundRepeat: 'repeat' }}
         />
+        {/* Full-bleed retro synthwave floor grid extending across the bottom button zone */}
+        <div
+          className="hidden sm:block absolute inset-x-0 top-[62%] bottom-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(16, 6, 38, 0.92) 0%, rgba(11, 3, 28, 0.98) 45%, #060212 100%)'
+          }}
+        >
+          {/* Glowing purple/pink neon horizon line */}
+          <div
+            className="absolute inset-x-0 top-0 h-[2px] opacity-55"
+            style={{
+              background:
+                'linear-gradient(90deg, transparent 0%, #a855f7 20%, #ec4899 50%, #a855f7 80%, transparent 100%)'
+            }}
+          />
+          {/* Perspective cyber-arcade grid lines */}
+          <div
+            className="absolute inset-0 opacity-25"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(168, 85, 247, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(236, 72, 153, 0.3) 1px, transparent 1px)',
+              backgroundSize: '48px 32px',
+              transform: 'perspective(500px) rotateX(45deg)',
+              transformOrigin: 'top center'
+            }}
+          />
+        </div>
         <div className="crt-overlay absolute inset-0 opacity-12 pointer-events-none" />
       </div>
 
