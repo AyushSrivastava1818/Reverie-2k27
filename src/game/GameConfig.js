@@ -7,13 +7,18 @@ import { CultureKingdomScene } from './scenes/CultureKingdomScene';
 import { FlagshipScene } from './scenes/FlagshipScene';
 import { FestivalPlazaScene } from './scenes/FestivalPlazaScene';
 import { SecretBonusRoomScene } from './scenes/SecretBonusRoomScene';
+import { getSafeGameDpr } from './assets';
 
-export function createGameConfig(parentContainer) {
+export function createGameConfig(parentContainer, initialDpr) {
+  const cssWidth = parentContainer?.clientWidth || window.innerWidth;
+  const cssHeight = parentContainer?.clientHeight || window.innerHeight;
+  const dpr = initialDpr || getSafeGameDpr(cssWidth, cssHeight);
+
   return {
     type: Phaser.AUTO,
     parent: parentContainer,
-    width: parentContainer?.clientWidth || window.innerWidth,
-    height: parentContainer?.clientHeight || window.innerHeight,
+    width: Math.max(1, Math.round(cssWidth * dpr)),
+    height: Math.max(1, Math.round(cssHeight * dpr)),
     backgroundColor: '#0a0614',
     pixelArt: true,
     roundPixels: true,
@@ -31,9 +36,8 @@ export function createGameConfig(parentContainer) {
       }
     },
     scale: {
-      mode: Phaser.Scale.RESIZE,
-      width: '100%',
-      height: '100%'
+      mode: Phaser.Scale.NONE,
+      zoom: 1 / dpr
     },
     scene: [
       BootScene,

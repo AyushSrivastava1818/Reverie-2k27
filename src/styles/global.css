@@ -285,30 +285,19 @@
   }
 }
 
-/* When a phone enables "Desktop Site" (layout width >= 768px on a touch device),
-   scale touch controls up so their physical thumb size stays large & comfortable */
+/* Give touch controls comfortable outer safe-area margin on larger / Desktop Site viewports
+   (actual proportional scaling is applied cleanly via GPU transform in MobileControls.jsx) */
 @media ((pointer: coarse) or (any-pointer: coarse)) and (min-width: 768px) {
   .mobile-controls-bar {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
     padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
   }
+}
 
-  .mobile-ctrl-btn {
-    width: 4.75rem !important;
-    height: 4.75rem !important;
-    border-radius: 1.25rem !important;
-  }
-
-  .mobile-ctrl-jump {
-    width: 5.25rem !important;
-    height: 5.25rem !important;
-    border-radius: 1.35rem !important;
-  }
-
-  .mobile-ctrl-pill {
-    padding: 0.5rem 1rem !important;
-    font-size: 0.85rem !important;
+@media ((pointer: coarse) or (any-pointer: coarse)) and (min-width: 768px) and (orientation: portrait) {
+  .hud-near-prompt {
+    bottom: 7.5rem !important;
   }
 }
 
