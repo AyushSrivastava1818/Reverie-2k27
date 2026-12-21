@@ -118,7 +118,7 @@ export function WebsiteHeader({
 
   return (
     <>
-    <header className="relative z-40 w-full min-h-14 sm:min-h-16 bg-[#0c061e]/95 border-b-2 border-purple-500/50 backdrop-blur-md px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shrink-0 shadow-2xl shadow-purple-950/60 select-none">
+    <header className="relative z-40 w-full min-h-14 sm:min-h-16 bg-[#0c061e]/98 border-b-2 border-purple-500/50 px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shrink-0 shadow-2xl shadow-purple-950/60 select-none">
       {/* LEFT: Brand + Dates/Venue */}
       <button
         type="button"
