@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, useCallback, Suspense } from 'react';
 import { StartScreen } from './components/StartScreen/StartScreen';
 import { WebsiteHeader } from './components/Navigation/WebsiteHeader';
 import { Footer } from './components/Navigation/Footer';
@@ -13,23 +13,24 @@ import { achievementSystem } from './game/systems/AchievementSystem';
 import { parseRoute, navigateTo, updateDocumentMeta } from './utils/router';
 import { fireConfetti } from './utils/confetti';
 import { setPendingStartZone } from './game/assets';
+import { lazyWithRetry } from './utils/lazyWithRetry';
 
-const GameCanvas = lazy(() => import('./components/GameCanvas/GameCanvas').then(m => ({ default: m.GameCanvas })));
-const AboutFaqModal = lazy(() => import('./components/Modals/AboutFaqModal').then(m => ({ default: m.AboutFaqModal })));
+const GameCanvas = lazyWithRetry(() => import('./components/GameCanvas/GameCanvas').then(m => ({ default: m.GameCanvas })));
+const AboutFaqModal = lazyWithRetry(() => import('./components/Modals/AboutFaqModal').then(m => ({ default: m.AboutFaqModal })));
 
-const EventModal = lazy(() => import('./components/EventModal/EventModal').then(m => ({ default: m.EventModal })));
-const StatsModal = lazy(() => import('./components/Modals/StatsModal').then(m => ({ default: m.StatsModal })));
-const GalleryModal = lazy(() => import('./components/Modals/GalleryModal').then(m => ({ default: m.GalleryModal })));
-const SponsorsModal = lazy(() => import('./components/Modals/SponsorsModal').then(m => ({ default: m.SponsorsModal })));
-const ContactsModal = lazy(() => import('./components/Modals/ContactsModal').then(m => ({ default: m.ContactsModal })));
-const FastTravelModal = lazy(() => import('./components/Modals/FastTravelModal').then(m => ({ default: m.FastTravelModal })));
-const EventDirectoryModal = lazy(() => import('./components/Modals/EventDirectoryModal').then(m => ({ default: m.EventDirectoryModal })));
-const SkinsModal = lazy(() => import('./components/Modals/SkinsModal').then(m => ({ default: m.SkinsModal })));
-const KotaBotModal = lazy(() => import('./components/Modals/KotaBotModal').then(m => ({ default: m.KotaBotModal })));
-const ReverieLiveModal = lazy(() => import('./components/Modals/ReverieLiveModal').then(m => ({ default: m.ReverieLiveModal })));
+const EventModal = lazyWithRetry(() => import('./components/EventModal/EventModal').then(m => ({ default: m.EventModal })));
+const StatsModal = lazyWithRetry(() => import('./components/Modals/StatsModal').then(m => ({ default: m.StatsModal })));
+const GalleryModal = lazyWithRetry(() => import('./components/Modals/GalleryModal').then(m => ({ default: m.GalleryModal })));
+const SponsorsModal = lazyWithRetry(() => import('./components/Modals/SponsorsModal').then(m => ({ default: m.SponsorsModal })));
+const ContactsModal = lazyWithRetry(() => import('./components/Modals/ContactsModal').then(m => ({ default: m.ContactsModal })));
+const FastTravelModal = lazyWithRetry(() => import('./components/Modals/FastTravelModal').then(m => ({ default: m.FastTravelModal })));
+const EventDirectoryModal = lazyWithRetry(() => import('./components/Modals/EventDirectoryModal').then(m => ({ default: m.EventDirectoryModal })));
+const SkinsModal = lazyWithRetry(() => import('./components/Modals/SkinsModal').then(m => ({ default: m.SkinsModal })));
+const KotaBotModal = lazyWithRetry(() => import('./components/Modals/KotaBotModal').then(m => ({ default: m.KotaBotModal })));
+const ReverieLiveModal = lazyWithRetry(() => import('./components/Modals/ReverieLiveModal').then(m => ({ default: m.ReverieLiveModal })));
 import { WarpTunnelOverlay } from './components/Arcade/WarpTunnelOverlay';
-const MiniGameArcade = lazy(() => import('./components/Arcade/MiniGameArcade').then(m => ({ default: m.MiniGameArcade })));
-const ArcadeAdventureModal = lazy(() => import('./components/Arcade/ArcadeAdventureModal').then(m => ({ default: m.ArcadeAdventureModal })));
+const MiniGameArcade = lazyWithRetry(() => import('./components/Arcade/MiniGameArcade').then(m => ({ default: m.MiniGameArcade })));
+const ArcadeAdventureModal = lazyWithRetry(() => import('./components/Arcade/ArcadeAdventureModal').then(m => ({ default: m.ArcadeAdventureModal })));
 
 export function App() {
   const [gameStarted, setGameStarted] = useState(false);
