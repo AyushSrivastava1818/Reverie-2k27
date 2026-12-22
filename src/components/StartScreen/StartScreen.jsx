@@ -259,15 +259,61 @@ export function StartScreen({
             maxHeight: '100%'
           }}
         >
-          {/* High-Definition 4K Master Artwork Backdrop */}
+          {/* Clean Master Artwork Backdrop (baked cubes & shooting stars extracted below; moon untouched!) */}
           <img
-            src="/assets/landing_clean_master_4k.webp"
+            src="/assets/hero_live/backdrop_clean.jpg"
             alt=""
             aria-hidden="true"
             fetchPriority="high"
             decoding="async"
             className="absolute inset-0 w-full h-full object-fill pointer-events-none"
           />
+
+        {/* LIVE ORIGINAL ELEMENTS ONLY (zero extra elements; moon & moon clouds untouched!) */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden z-10" aria-hidden="true">
+          <img
+            src="/assets/hero_live/cube_pink.png"
+            alt=""
+            decoding="async"
+            className="hero-cube hero-cube-1 absolute select-none"
+            style={{ left: '12.109%', top: '8.167%', width: '5.495%', height: '8.212%' }}
+          />
+          <img
+            src="/assets/hero_live/cube_cyan.png"
+            alt=""
+            decoding="async"
+            className="hero-cube hero-cube-2 absolute select-none"
+            style={{ left: '4.297%', top: '23.503%', width: '4.844%', height: '6.261%' }}
+          />
+          <img
+            src="/assets/hero_live/cube_purple.png"
+            alt=""
+            decoding="async"
+            className="hero-cube hero-cube-3 absolute select-none"
+            style={{ left: '77.214%', top: '26.316%', width: '4.453%', height: '7.078%' }}
+          />
+          <img
+            src="/assets/hero_live/star_left.png"
+            alt=""
+            decoding="async"
+            className="hero-orig-star hero-orig-star-left absolute select-none"
+            style={{ left: '16.536%', top: '22.459%', width: '8.49%', height: '11.162%' }}
+          />
+          <img
+            src="/assets/hero_live/star_right.png"
+            alt=""
+            decoding="async"
+            className="hero-orig-star hero-orig-star-right absolute select-none"
+            style={{ left: '76.042%', top: '4.083%', width: '7.318%', height: '12.296%' }}
+          />
+          <img
+            src="/assets/hero_live/moon_cloud_right.png"
+            alt=""
+            decoding="async"
+            className="hero-moon-cloud hero-moon-cloud-right absolute select-none"
+            style={{ left: '87.891%', top: '16.878%', width: '11.484%', height: '6.987%' }}
+          />
+        </div>
 
         {/* HERO DATES & VENUE PILL (Desktop) */}
         <div className="absolute top-[5.2%] inset-x-0 z-40 flex justify-center pointer-events-none">

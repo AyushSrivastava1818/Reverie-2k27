@@ -319,6 +319,104 @@
   will-change: transform;
 }
 
+/* ========================================================================= */
+/* HERO LIVE ORIGINAL ELEMENTS (GPU-only transform + opacity, zero extras!)  */
+/* ========================================================================= */
+@keyframes heroOrigStarGlide {
+  0% {
+    opacity: 0.25;
+    transform: translate3d(26px, -20px, 0) scale(0.94);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(8px, -6px, 0) scale(1);
+  }
+  58% {
+    opacity: 0.95;
+    transform: translate3d(-16px, 12px, 0) scale(1.03);
+  }
+  80%, 100% {
+    opacity: 0.2;
+    transform: translate3d(-32px, 24px, 0) scale(0.92);
+  }
+}
+
+.hero-orig-star {
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 6px rgba(244, 114, 182, 0.55));
+}
+
+.hero-orig-star-left {
+  animation: heroOrigStarGlide 6.8s ease-in-out infinite;
+}
+
+.hero-orig-star-right {
+  animation: heroOrigStarGlide 8.2s ease-in-out infinite;
+  animation-delay: -3.2s;
+}
+
+@keyframes heroCubeFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(-9px) rotate(10deg);
+    opacity: 1;
+  }
+}
+
+@keyframes heroCubeFloatAlt {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(8px) rotate(-11deg);
+    opacity: 1;
+  }
+}
+
+.hero-cube {
+  will-change: transform, opacity;
+}
+
+.hero-cube-1 {
+  animation: heroCubeFloat 7.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.45));
+}
+
+.hero-cube-2 {
+  animation: heroCubeFloatAlt 6.4s ease-in-out infinite;
+  animation-delay: -1.8s;
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.45));
+}
+
+.hero-cube-3 {
+  animation: heroCubeFloat 8.1s ease-in-out infinite;
+  animation-delay: -3.1s;
+  filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.45));
+}
+
+/* Original right moon cloud gently shifting right for ~1.8s and returning */
+@keyframes heroMoonCloudRight {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14%, 0, 0);
+  }
+}
+
+.hero-moon-cloud {
+  will-change: transform;
+  image-rendering: pixelated;
+}
+
+.hero-moon-cloud-right {
+  animation: heroMoonCloudRight 3.6s ease-in-out infinite;
+}
+
 /* Mobile & phone-landscape gameplay layout helpers */
 .mobile-controls-bar {
   display: none;

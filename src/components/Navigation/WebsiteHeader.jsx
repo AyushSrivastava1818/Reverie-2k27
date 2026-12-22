@@ -90,10 +90,10 @@ export function WebsiteHeader({
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
+      document.documentElement.requestFullscreen?.().catch(() => { });
       setIsFullscreen(true);
     } else if (document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => { });
       setIsFullscreen(false);
     }
   };
@@ -105,18 +105,81 @@ export function WebsiteHeader({
     callback();
   };
 
-  // Unified desktop + mobile navigation with plain + theme labels
+  // Unified desktop + mobile navigation in requested order with high-visibility colors & hover lift
   const NAV_ITEMS = [
-    { label: 'Events', icon: List, color: 'text-pink-400', border: 'border-pink-500/60 hover:border-pink-400 bg-pink-950/60 text-pink-100', action: onOpenDirectory },
-    { label: 'Schedule', icon: Radio, color: 'text-rose-400', border: 'border-rose-500/70 hover:border-rose-400 bg-rose-950/70 text-rose-100', action: onOpenLive },
-    { label: 'Gallery (Glimpses)', icon: ImageIcon, color: 'text-indigo-300', border: 'border-indigo-500/60 hover:border-indigo-400 bg-indigo-950/60 text-indigo-100', action: onOpenGallery },
-    { label: 'Sponsors', icon: HeartHandshake, color: 'text-emerald-400', border: 'border-emerald-500/70 hover:border-emerald-400 bg-emerald-950/70 text-emerald-100', action: onOpenSponsors },
-    { label: 'About & FAQ', icon: HelpCircle, color: 'text-cyan-400', border: 'border-cyan-500/60 hover:border-cyan-400 bg-cyan-950/60 text-cyan-100', action: onOpenAboutFaq },
-    { id: 'team', label: 'Team', icon: Users, color: 'text-amber-300', border: 'border-amber-500/60 hover:border-amber-400 bg-amber-950/60 text-amber-100', action: onOpenTeam },
-    { id: 'developers', label: 'Developers', icon: Code2, color: 'text-purple-300', border: 'border-purple-400/80 hover:border-purple-300 bg-purple-950/70 text-purple-100', action: onOpenDevelopers },
-    { id: 'contact', label: 'Contact', icon: Phone, color: 'text-teal-300', border: 'border-teal-500/60 hover:border-teal-400 bg-teal-950/60 text-teal-100', action: onOpenContacts },
-    { label: 'Pixelverse Map', icon: Compass, color: 'text-yellow-300', border: 'border-yellow-500/60 hover:border-yellow-400 bg-yellow-950/60 text-yellow-100', action: onOpenMap },
-    { label: 'Arcade', icon: Gamepad2, color: 'text-fuchsia-300', border: 'border-fuchsia-500/70 hover:border-fuchsia-300 bg-purple-950/80 text-fuchsia-100', action: onOpenArcade }
+    {
+      label: 'Pixelverse Map',
+      icon: Compass,
+      color: 'text-yellow-300',
+      border: 'border-yellow-400/80 hover:border-yellow-300 bg-yellow-950/80 hover:bg-yellow-900/85 text-white hover:shadow-[0_0_12px_rgba(250,204,21,0.45)]',
+      action: onOpenMap
+    },
+    {
+      label: 'Events',
+      icon: List,
+      color: 'text-pink-300',
+      border: 'border-pink-400/80 hover:border-pink-300 bg-pink-950/80 hover:bg-pink-900/85 text-white hover:shadow-[0_0_12px_rgba(244,114,182,0.45)]',
+      action: onOpenDirectory
+    },
+    {
+      label: 'Schedule',
+      icon: Radio,
+      color: 'text-rose-300',
+      border: 'border-rose-400/85 hover:border-rose-300 bg-rose-950/85 hover:bg-rose-900/85 text-white hover:shadow-[0_0_12px_rgba(251,113,133,0.45)]',
+      action: onOpenLive
+    },
+    {
+      label: 'Arcade',
+      icon: Gamepad2,
+      color: 'text-fuchsia-300',
+      border: 'border-fuchsia-400/85 hover:border-fuchsia-300 bg-purple-950/85 hover:bg-fuchsia-950/90 text-white hover:shadow-[0_0_12px_rgba(232,121,249,0.5)]',
+      action: onOpenArcade
+    },
+    {
+      label: 'Gallery',
+      icon: ImageIcon,
+      color: 'text-indigo-200',
+      border: 'border-indigo-400/80 hover:border-indigo-300 bg-indigo-950/80 hover:bg-indigo-900/85 text-white hover:shadow-[0_0_12px_rgba(129,140,248,0.45)]',
+      action: onOpenGallery
+    },
+    {
+      id: 'team',
+      label: 'Team',
+      icon: Users,
+      color: 'text-amber-300',
+      border: 'border-amber-400/80 hover:border-amber-300 bg-amber-950/80 hover:bg-amber-900/85 text-white hover:shadow-[0_0_12px_rgba(251,191,36,0.45)]',
+      action: onOpenTeam
+    },
+    {
+      id: 'developers',
+      label: 'Developers',
+      icon: Code2,
+      color: 'text-yellow-300',
+      border: 'border-2 border-yellow-400 hover:border-yellow-200 bg-purple-900/90 hover:bg-purple-800/95 text-white shadow-[0_0_12px_rgba(250,204,21,0.5)] hover:shadow-[0_0_18px_rgba(253,224,71,0.75)]',
+      action: onOpenDevelopers
+    },
+    {
+      label: 'Sponsors',
+      icon: HeartHandshake,
+      color: 'text-emerald-300',
+      border: 'border-emerald-400/85 hover:border-emerald-300 bg-emerald-950/85 hover:bg-emerald-900/85 text-white hover:shadow-[0_0_12px_rgba(52,211,153,0.45)]',
+      action: onOpenSponsors
+    },
+    {
+      id: 'contact',
+      label: 'Contact',
+      icon: Phone,
+      color: 'text-teal-300',
+      border: 'border-teal-400/80 hover:border-teal-300 bg-teal-950/80 hover:bg-teal-900/85 text-white hover:shadow-[0_0_12px_rgba(45,212,191,0.45)]',
+      action: onOpenContacts
+    },
+    {
+      label: 'About and FAQs',
+      icon: HelpCircle,
+      color: 'text-cyan-300',
+      border: 'border-cyan-400/80 hover:border-cyan-300 bg-cyan-950/80 hover:bg-cyan-900/85 text-white hover:shadow-[0_0_12px_rgba(34,211,238,0.45)]',
+      action: onOpenAboutFaq
+    }
   ];
 
   return (
@@ -159,11 +222,11 @@ export function WebsiteHeader({
               type="button"
               onClick={() => handleNavClick(item.action)}
               aria-current={isActive ? 'page' : undefined}
-              className={`px-2 py-1.5 min-h-9 rounded-xl border ${item.border} hover:text-white font-display text-[11px] font-bold tracking-wide whitespace-nowrap flex items-center gap-1 transition cursor-pointer shadow-sm ${
-                isActive ? 'ring-2 ring-purple-300/90 shadow-[0_0_16px_rgba(168,85,247,0.75)] brightness-125 text-white' : ''
+              className={`group px-2.5 py-1.5 min-h-9 rounded-xl border ${item.border} font-display text-[11px] font-extrabold tracking-wide whitespace-nowrap flex items-center gap-1.5 transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 cursor-pointer ${
+                isActive ? 'ring-2 ring-purple-300/90 shadow-[0_0_16px_rgba(168,85,247,0.75)] brightness-125 text-white' : 'shadow-sm'
               }`}
             >
-              <IconComp size={13} className={`${item.color} shrink-0`} />
+              <IconComp size={14} strokeWidth={2.3} className={`${item.color} shrink-0 transition-transform duration-200 group-hover:scale-110`} />
               <span>{item.label}</span>
             </button>
           );
@@ -247,11 +310,11 @@ export function WebsiteHeader({
                   type="button"
                   onClick={() => handleNavClick(item.action)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`px-4 py-3 min-h-12 rounded-xl border ${item.border} font-display text-sm font-bold flex items-center gap-3 transition text-left cursor-pointer ${
+                  className={`group px-4 py-3 min-h-12 rounded-xl border ${item.border} font-display text-sm font-extrabold flex items-center gap-3 transition-all duration-200 hover:-translate-y-0.5 text-left cursor-pointer ${
                     isActive ? 'ring-2 ring-purple-300/90 shadow-[0_0_16px_rgba(168,85,247,0.75)] brightness-125 text-white' : ''
                   }`}
                 >
-                  <IconComp size={18} className={item.color} />
+                  <IconComp size={19} strokeWidth={2.3} className={`${item.color} transition-transform duration-200 group-hover:scale-110`} />
                   <span>{item.label}</span>
                 </button>
               );
