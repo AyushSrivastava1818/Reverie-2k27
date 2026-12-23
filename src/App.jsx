@@ -613,7 +613,12 @@ export function App() {
       {skinsOpen && (
         <SkinsModal
           currentSkin={currentSkin}
-          onSelectSkin={(skinId) => setCurrentSkin(skinId)}
+          onSelectSkin={(skinId) => {
+            setCurrentSkin(skinId);
+            try {
+              localStorage.setItem('reverie_skin', skinId);
+            } catch {}
+          }}
           onClose={handleCloseToHome}
         />
       )}

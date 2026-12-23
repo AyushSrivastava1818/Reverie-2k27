@@ -4,14 +4,18 @@ import { eventBus } from '../EventBus';
 
 let activePlayerSkin = null;
 
+eventBus.on('change-skin', (skinKey) => {
+  if (skinKey) activePlayerSkin = skinKey;
+});
+
 function readSavedSkin() {
-  if (activePlayerSkin) return activePlayerSkin;
   try {
     if (typeof localStorage !== 'undefined') {
       const stored = localStorage.getItem('reverie_skin');
       if (stored) return stored;
     }
   } catch {}
+  if (activePlayerSkin) return activePlayerSkin;
   return 'player_mario';
 }
 
