@@ -200,19 +200,18 @@ export class BaseKingdomScene extends Phaser.Scene {
       });
     }
 
-    // Periodic Shooting Stars across the upper atmosphere
+    // Periodic Shooting Stars across the upper atmosphere (reduced rate on mobile to avoid GC stutters)
     this.time.addEvent({
-      delay: 5500,
+      delay: isTouchOrNarrow ? 9000 : 5500,
       callback: () => {
         if (this.isGamePaused || !this.cameras || !this.cameras.main) return;
         const camX = this.cameras.main.scrollX;
         const startX = camX + Phaser.Math.Between(100, 700);
         const startY = Phaser.Math.Between(30, 110);
-        const star = this.add.circle(startX, startY, 2.5, 0xffffff, 1);
-        star.setDepth(-10);
-
-        const trail = this.add.line(0, 0, startX, startY, startX - 35, startY - 18, 0x38bdf8, 0.8);
-        trail.setLineWidth(1.5).setDepth(-10);
+        const star = this.add.rectangle(startX, startY, 5, 5, 0xffffff, 1).setDepth(-10);
+        const trail = this.add.rectangle(startX - 18, startY - 9, 36, 2, 0x38bdf8, 0.8)
+          .setRotation(0.46)
+          .setDepth(-10);
 
         this.tweens.add({
           targets: [star, trail],
@@ -380,33 +379,40 @@ export class BaseKingdomScene extends Phaser.Scene {
       }
 
     } else if (theme === 'plaza') {
-      // Recurring Celebratory Fireworks Launcher
+      // Pooled Celebratory Fireworks Launcher (reuses spark rectangles — zero GC allocations & batches cleanly on mobile!)
+      const isTouchPlaza = window.innerWidth < 768 || window.matchMedia?.('(pointer: coarse)')?.matches;
+      const sparkCount = isTouchPlaza ? 10 : 16;
+      const sparkPool = [];
+      for (let p = 0; p < sparkCount; p++) {
+        const sp = this.add.rectangle(-100, -100, 4, 4, 0xfacc15, 0).setDepth(-12).setVisible(false);
+        sparkPool.push(sp);
+      }
+      const fireworkCols = [0xfacc15, 0xec4899, 0x06b6d4, 0x10b981, 0xf97316, 0xffffff];
+
       this.time.addEvent({
-        delay: 2600,
+        delay: isTouchPlaza ? 4200 : 3000,
         callback: () => {
           if (this.isGamePaused || !this.cameras?.main) return;
           const camX = this.cameras.main.scrollX;
-          const fxX = camX + Phaser.Math.Between(80, 1000);
+          const viewW = this.cameras.main.worldView?.width || 800;
+          const fxX = camX + Phaser.Math.Between(80, Math.max(200, viewW - 80));
           const fxY = Phaser.Math.Between(80, 220);
-
-          const fireworkCols = [0xfacc15, 0xec4899, 0x06b6d4, 0x10b981, 0xf97316, 0xffffff];
           const chosenCol = Phaser.Utils.Array.GetRandom(fireworkCols);
 
-          for (let p = 0; p < 22; p++) {
-            const angle = (p / 22) * Math.PI * 2;
-            const spd = Phaser.Math.Between(35, 100);
-            const spark = this.add.circle(fxX, fxY, 2.5, chosenCol, 1);
-            spark.setDepth(-12);
-
+          for (let p = 0; p < sparkCount; p++) {
+            const angle = (p / sparkCount) * Math.PI * 2;
+            const spd = Phaser.Math.Between(35, 95);
+            const spark = sparkPool[p];
+            spark.setPosition(fxX, fxY).setFillStyle(chosenCol, 1).setAlpha(1).setScale(1).setVisible(true);
             this.tweens.add({
               targets: spark,
               x: fxX + Math.cos(angle) * spd,
               y: fxY + Math.sin(angle) * spd + 18,
               alpha: 0,
-              scale: 0.2,
-              duration: Phaser.Math.Between(600, 950),
+              scale: 0.25,
+              duration: isTouchPlaza ? 650 : 800,
               ease: 'Quad.easeOut',
-              onComplete: () => spark.destroy()
+              onComplete: () => spark.setVisible(false)
             });
           }
         },
@@ -665,10 +671,13 @@ export class BaseKingdomScene extends Phaser.Scene {
       this.player.update(this.cursors, this.keys, delta);
     }
     const dtFactor = Math.min(delta, 50) / 16.6667;
-    // Frame-rate-independent smooth camera follow
+    // Frame-rate-independent smooth camera follow (skip redundant setLerp calls)
     if (this.cameras && this.cameras.main) {
       const lerpAlpha = 1 - Math.pow(1 - 0.09, dtFactor);
-      this.cameras.main.setLerp(lerpAlpha, lerpAlpha);
+      if (this._lastLerpAlpha === undefined || Math.abs(lerpAlpha - this._lastLerpAlpha) > 0.004) {
+        this._lastLerpAlpha = lerpAlpha;
+        this.cameras.main.setLerp(lerpAlpha, lerpAlpha);
+      }
     }
     // Drift clouds across sky at framerate-independent speed
     if (this.clouds && this.clouds.length > 0) {

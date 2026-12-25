@@ -1,5 +1,4 @@
 import { BaseKingdomScene } from './BaseKingdomScene';
-import Phaser from 'phaser';
 
 export class FestivalPlazaScene extends BaseKingdomScene {
   constructor() {
@@ -13,6 +12,8 @@ export class FestivalPlazaScene extends BaseKingdomScene {
   create() {
     // 1. Initialize Base World with 'plaza' theme & 3200px width
     this.createBaseWorld('plaza', 'FESTIVAL PLAZA');
+    this.fountainDrops = [];
+    this.fountainOrigin = null;
 
     // 2. Grand Sky Banner
     const bannerX = 540;
@@ -244,21 +245,23 @@ export class FestivalPlazaScene extends BaseKingdomScene {
     this.add.rectangle(x, y - 110, 56, 12, 0x1e293b).setStrokeStyle(2, 0xfbbf24).setDepth(-1);
     this.add.circle(x, y - 120, 6, 0xfacc15).setDepth(0);
 
-    // Animated arching water spray jets & droplets
-    for (let i = 0; i < 24; i++) {
-      const spreadX = Phaser.Math.Between(-48, 48);
-      const drop = this.add.circle(x + Phaser.Math.Between(-12, 12), y - 122, Phaser.Math.Between(1.8, 3.2), i % 3 === 0 ? 0xfef08a : 0x7dd3fc, 0.95);
+    // Pooled lightweight arching water spray droplets (updated in update() only when visible on camera — zero tween overhead!)
+    const isMobile = window.innerWidth < 768 || window.matchMedia?.('(pointer: coarse)')?.matches;
+    const dropCount = isMobile ? 10 : 16;
+    this.fountainOrigin = { x, y };
+    this.fountainDrops = [];
+    for (let i = 0; i < dropCount; i++) {
+      const sz = i % 3 === 0 ? 4 : 3;
+      const drop = this.add.rectangle(x, y - 122, sz, sz, i % 3 === 0 ? 0xfef08a : 0x7dd3fc, 0.95);
       drop.setDepth(1);
-
-      this.tweens.add({
-        targets: drop,
-        y: y - Phaser.Math.Between(142, 175),
-        x: x + spreadX,
-        alpha: { from: 1, to: 0.05 },
-        duration: Phaser.Math.Between(750, 1250),
-        repeat: -1,
-        ease: 'Cubic.easeOut',
-        delay: Phaser.Math.Between(0, 1100)
+      const dur = 800 + (i * 53) % 420;
+      this.fountainDrops.push({
+        obj: drop,
+        startX: ((i % 5) - 2) * 5,
+        spreadX: ((i / Math.max(1, dropCount - 1)) - 0.5) * 96,
+        peakH: 22 + (i % 4) * 10,
+        duration: dur,
+        phase: (i / dropCount) * dur
       });
     }
 
@@ -337,39 +340,76 @@ export class FestivalPlazaScene extends BaseKingdomScene {
   }
 
   createPixelTree(x, y) {
-    // Grounded layered pixel garden tree drawn in exact coordinates (no triangle origin offset)
-    const g = this.add.graphics().setDepth(1);
+    // Bake the layered pixel garden tree once into a single cached texture (1 batched draw call per tree instead of 4 Graphics meshes)
+    const texKey = 'plaza_pixel_tree';
+    if (!this.textures.exists(texKey)) {
+      const w = 64;
+      const h = 90;
+      const cx = w / 2;
+      const base = h - 2;
+      const g = this.make.graphics({ x: 0, y: 0, add: false });
 
-    // Trunk grounded right on y (platform surface)
-    g.fillStyle(0x78350f, 1);
-    g.fillRect(x - 7, y - 28, 14, 28);
-    g.lineStyle(1.5, 0x451a03, 1);
-    g.strokeRect(x - 7, y - 28, 14, 28);
+      // Trunk grounded at bottom
+      g.fillStyle(0x78350f, 1);
+      g.fillRect(cx - 7, base - 28, 14, 28);
+      g.lineStyle(1.5, 0x451a03, 1);
+      g.strokeRect(cx - 7, base - 28, 14, 28);
 
-    // Tier 1 (bottom foliage overlapping trunk top)
-    g.fillStyle(0x065f46, 1);
-    g.fillTriangle(x, y - 52, x - 28, y - 20, x + 28, y - 20);
-    g.lineStyle(1.5, 0x10b981, 1);
-    g.strokeTriangle(x, y - 52, x - 28, y - 20, x + 28, y - 20);
+      // Tier 1 (bottom foliage)
+      g.fillStyle(0x065f46, 1);
+      g.fillTriangle(cx, base - 52, cx - 28, base - 20, cx + 28, base - 20);
+      g.lineStyle(1.5, 0x10b981, 1);
+      g.strokeTriangle(cx, base - 52, cx - 28, base - 20, cx + 28, base - 20);
 
-    // Tier 2 (middle foliage)
-    g.fillStyle(0x047857, 1);
-    g.fillTriangle(x, y - 70, x - 22, y - 40, x + 22, y - 40);
-    g.lineStyle(1.5, 0x34d399, 1);
-    g.strokeTriangle(x, y - 70, x - 22, y - 40, x + 22, y - 40);
+      // Tier 2 (middle foliage)
+      g.fillStyle(0x047857, 1);
+      g.fillTriangle(cx, base - 70, cx - 22, base - 40, cx + 22, base - 40);
+      g.lineStyle(1.5, 0x34d399, 1);
+      g.strokeTriangle(cx, base - 70, cx - 22, base - 40, cx + 22, base - 40);
 
-    // Tier 3 (top crown)
-    g.fillStyle(0x059669, 1);
-    g.fillTriangle(x, y - 84, x - 16, y - 56, x + 16, y - 56);
-    g.lineStyle(1.5, 0x6ee7b7, 1);
-    g.strokeTriangle(x, y - 84, x - 16, y - 56, x + 16, y - 56);
+      // Tier 3 (top crown)
+      g.fillStyle(0x059669, 1);
+      g.fillTriangle(cx, base - 84, cx - 16, base - 56, cx + 16, base - 56);
+      g.lineStyle(1.5, 0x6ee7b7, 1);
+      g.strokeTriangle(cx, base - 84, cx - 16, base - 56, cx + 16, base - 56);
 
-    // Warm fairy-light accents matching plaza trees
-    g.fillStyle(0xfef08a, 0.95);
-    g.fillCircle(x - 12, y - 27, 2);
-    g.fillCircle(x + 11, y - 31, 2);
-    g.fillCircle(x - 6, y - 47, 2);
-    g.fillCircle(x + 7, y - 51, 2);
-    g.fillCircle(x, y - 66, 2);
+      // Warm fairy-light accents
+      g.fillStyle(0xfef08a, 0.95);
+      g.fillCircle(cx - 12, base - 27, 2);
+      g.fillCircle(cx + 11, base - 31, 2);
+      g.fillCircle(cx - 6, base - 47, 2);
+      g.fillCircle(cx + 7, base - 51, 2);
+      g.fillCircle(cx, base - 66, 2);
+
+      g.generateTexture(texKey, w, h);
+      g.destroy();
+    }
+
+    this.add.image(x, y + 2, texKey).setOrigin(0.5, 1).setDepth(1);
+  }
+
+  update(time, delta = 16.67) {
+    super.update(time, delta);
+    if (this.isGamePaused || !this.fountainDrops?.length || !this.fountainOrigin) return;
+
+    // Skip updating fountain drops entirely when offscreen (saves mobile CPU/GPU)
+    const cam = this.cameras?.main;
+    if (cam) {
+      const view = cam.worldView;
+      if (this.fountainOrigin.x < view.left - 180 || this.fountainOrigin.x > view.right + 180) {
+        return;
+      }
+    }
+
+    const baseX = this.fountainOrigin.x;
+    const baseY = this.fountainOrigin.y - 122;
+    for (let i = 0; i < this.fountainDrops.length; i++) {
+      const d = this.fountainDrops[i];
+      const t = ((time + d.phase) % d.duration) / d.duration;
+      const ease = 1 - Math.pow(1 - t, 3);
+      d.obj.x = baseX + d.startX + d.spreadX * ease;
+      d.obj.y = baseY - d.peakH * (1 - Math.pow(2 * t - 1, 2));
+      d.obj.alpha = 1 - t * 0.92;
+    }
   }
 }

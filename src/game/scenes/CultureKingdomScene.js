@@ -142,13 +142,12 @@ export class CultureKingdomScene extends BaseKingdomScene {
     }
 
     // =========================================================================
-    // 12. FORWARD WARP PIPE TO ARCADE
+    // 12. FORWARD WARP PIPE TO FLAGSHIP KINGDOM
     // =========================================================================
     this.addWarpPipe(2860, this.groundY, {
       color: 'yellow',
-      targetScene: 'arcade',
-      isArcade: true,
-      destinationName: 'ARCADE',
+      targetScene: 'FlagshipScene',
+      destinationName: 'FLAGSHIP KINGDOM',
       spawnPoint: { x: 160, y: this.groundY - 60 }
     });
 

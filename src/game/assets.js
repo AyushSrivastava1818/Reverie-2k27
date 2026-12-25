@@ -25,10 +25,12 @@ export const PLAYER_SKINS = [
 
 export function getSafeGameDpr(cssWidth, cssHeight) {
   if (typeof window === 'undefined') return 1;
-  const rawDpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+  const isCoarse = window.matchMedia?.('(pointer: coarse)')?.matches || (cssWidth || 0) < 768;
+  const maxDpr = isCoarse ? 1.5 : 2;
+  const rawDpr = Math.max(1, Math.min(window.devicePixelRatio || 1, maxDpr));
   const area = Math.max(1, (cssWidth || 1) * (cssHeight || 1));
-  // Cap backbuffer to ~2.3M pixels so mobile GPUs stay locked at 60fps
-  const MAX_PIXELS = 2_300_000;
+  // Cap backbuffer pixels so mobile GPUs stay locked at 60fps
+  const MAX_PIXELS = isCoarse ? 1_400_000 : 2_300_000;
   if (area * rawDpr * rawDpr <= MAX_PIXELS) {
     return rawDpr;
   }
